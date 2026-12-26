@@ -10,9 +10,11 @@
     <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition/></Grid.RowDefinitions>
     <DockPanel>
       <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="0,4,4,0" Content="&#xE8BB;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10"
-              WindowChrome.IsHitTestVisibleInChrome="True" Click="OnClose" AutomationProperties.Name="Chiudi"/>
-      <Button DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="0,4,0,0" Content="&#xE921;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10"
-              WindowChrome.IsHitTestVisibleInChrome="True" Click="OnMinimize" AutomationProperties.Name="Riduci a icona"/>
+              WindowChrome.IsHitTestVisibleInChrome="True" Click="OnClose"/>
+      <Button x:Name="MinimizeButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="0,4,0,0" Content="&#xE921;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10"
+              WindowChrome.IsHitTestVisibleInChrome="True" Click="OnMinimize"/>
+      <Button x:Name="LangButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="0,4,0,0" FontSize="12"
+              WindowChrome.IsHitTestVisibleInChrome="True" Click="OnLanguage"/>
       <TextBlock Text="NYX Wave" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="20,0"/>
     </DockPanel>
 
@@ -48,7 +50,7 @@
         <TextBlock x:Name="Heading" FontSize="26" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
         <TextBlock x:Name="Body" FontSize="15" LineHeight="22" Foreground="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0"/>
         <CheckBox x:Name="Accept" Margin="0,18,0,0" HorizontalAlignment="Center" Foreground="{StaticResource Text}" FontSize="14" VerticalContentAlignment="Center"
-                  Content="Ho capito: la musica sull'iPod verrà cancellata" Checked="OnAccept" Unchecked="OnAccept"/>
+                  Checked="OnAccept" Unchecked="OnAccept"/>
       </StackPanel>
 
       <StackPanel Grid.Row="2">

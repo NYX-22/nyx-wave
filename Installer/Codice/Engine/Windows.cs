@@ -83,11 +83,11 @@ public sealed class PhysicalDisk : IDisk
         if (_h.IsInvalid)
         {
             int e = Marshal.GetLastWin32Error();
-            throw e == 5 ? new IpodException("Windows non mi lascia accedere all'iPod: avvia il programma come amministratore.")
-                         : new IOException($"Non riesco ad aprire il disco {number}", new Win32Exception(e));
+            throw e == 5 ? new IpodException(L.T("Windows non mi lascia accedere all'iPod: avvia il programma come amministratore.", "Windows won't allow access to the iPod: run this program as administrator."))
+                         : new IOException(L.T($"Non riesco ad aprire il disco {number}", $"Can't open disk {number}"), new Win32Exception(e));
         }
         var g = new byte[256];
-        if (!Native.Control(_h, Native.DiskGetGeometryEx, null, g)) { var e = new Win32Exception(); _h.Dispose(); throw new IOException("Non riesco a leggere la dimensione del disco", e); }
+        if (!Native.Control(_h, Native.DiskGetGeometryEx, null, g)) { var e = new Win32Exception(); _h.Dispose(); throw new IOException(L.T("Non riesco a leggere la dimensione del disco", "Can't read the disk size"), e); }
         SectorSize = BitConverter.ToInt32(g, 20);
         Heads = BitConverter.ToInt32(g, 12);
         SectorsPerTrack = BitConverter.ToInt32(g, 16);
@@ -103,21 +103,21 @@ public sealed class PhysicalDisk : IDisk
 
     public void Read(long offset, byte[] buffer, int index, int count) => Transfer(offset, count, (done, n) =>
     {
-        if (!Native.ReadFile(_h, _buf, n, out int got, IntPtr.Zero) || got != n) throw new IOException($"Lettura non riuscita a {offset + done:x}", new Win32Exception());
+        if (!Native.ReadFile(_h, _buf, n, out int got, IntPtr.Zero) || got != n) throw new IOException(L.T($"Lettura non riuscita a {offset + done:x}", $"Reading failed at {offset + done:x}"), new Win32Exception());
         Marshal.Copy(_buf, buffer, index + done, n);
     });
 
     public void Write(long offset, byte[] buffer, int index, int count) => Transfer(offset, count, (done, n) =>
     {
         Marshal.Copy(buffer, index + done, _buf, n);
-        if (!Native.WriteFile(_h, _buf, n, out int put, IntPtr.Zero) || put != n) throw new IOException($"Scrittura non riuscita a {offset + done:x}", new Win32Exception());
+        if (!Native.WriteFile(_h, _buf, n, out int put, IntPtr.Zero) || put != n) throw new IOException(L.T($"Scrittura non riuscita a {offset + done:x}", $"Writing failed at {offset + done:x}"), new Win32Exception());
     });
 
     void Transfer(long offset, int count, Action<int, int> chunk)
     {
         if (offset % SectorSize != 0 || count % SectorSize != 0) throw new ArgumentException("Accesso non allineato al settore");
         if (offset < 0 || offset + count > Length) throw new IOException("Accesso fuori dal disco");
-        if (!Native.SetFilePointerEx(_h, offset, out _, 0)) throw new IOException("Spostamento non riuscito", new Win32Exception());
+        if (!Native.SetFilePointerEx(_h, offset, out _, 0)) throw new IOException(L.T("Spostamento non riuscito", "Seeking failed"), new Win32Exception());
         for (int done = 0; done < count; done += BufferSize) chunk(done, Math.Min(BufferSize, count - done));
     }
 
@@ -191,11 +191,11 @@ public static class Volumes
             foreach (var v in OnDisk(disk))
             {
                 var h = Native.Open(v.Name.TrimEnd('\\'), Native.GenericRead | Native.GenericWrite);
-                if (h.IsInvalid) { h.Dispose(); throw new IpodException("Windows sta usando l'iPod. Chiudi iTunes e le finestre aperte sull'iPod, poi riprova."); }
+                if (h.IsInvalid) { h.Dispose(); throw new IpodException(L.T("Windows sta usando l'iPod. Chiudi iTunes e le finestre aperte sull'iPod, poi riprova.", "Windows is using the iPod. Close iTunes and any window showing the iPod, then try again.")); }
                 held.Handles.Add(h);
                 bool ok = false;
                 for (int i = 0; i < 20 && !(ok = Native.Control(h, Native.LockVolume)); i++) Thread.Sleep(250);
-                if (!ok) throw new IpodException("Un programma sta usando l'iPod. Chiudi iTunes e le finestre aperte sull'iPod, poi riprova.");
+                if (!ok) throw new IpodException(L.T("Un programma sta usando l'iPod. Chiudi iTunes e le finestre aperte sull'iPod, poi riprova.", "A program is using the iPod. Close iTunes and any window showing the iPod, then try again."));
                 Native.Control(h, Native.DismountVolume);
             }
             return held;
@@ -230,7 +230,7 @@ public static class Volumes
             }
             await Task.Delay(500, ct);
         }
-        throw new IpodException("Windows non mostra la memoria dell'iPod. Scollegalo, ricollegalo e riprova.");
+        throw new IpodException(L.T("Windows non mostra la memoria dell'iPod. Scollegalo, ricollegalo e riprova.", "Windows isn't showing the iPod's storage. Unplug it, plug it back in and try again."));
     }
 
     /// <summary>Rimozione sicura. Restituisce false se un programma sta ancora usando l'iPod.</summary>

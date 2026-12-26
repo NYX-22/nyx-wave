@@ -9,12 +9,12 @@
     <ApplicationIcon>Assets\nyx.ico</ApplicationIcon>
     <AssemblyName>NYXWaveInstaller</AssemblyName>
     <RootNamespace>NYXWave</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Product>NYX Wave Installer</Product>
     <AssemblyTitle>NYX Wave Installer</AssemblyTitle>
     <Copyright>NYX - GNU GPL v2 o successiva. Contiene software del progetto Rockbox.</Copyright>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
-    <SatelliteResourceLanguages>it</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en;it</SatelliteResourceLanguages>
     <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
   </PropertyGroup>
   <ItemGroup>

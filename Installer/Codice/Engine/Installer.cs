@@ -46,7 +46,7 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
             IpodInfo? info;
             try { info = Analyse(d); }
             catch (IOException) when (!d.LooksApple) { continue; }
-            catch (IOException e) { info = Bad(d, "Non riesco a leggere l'iPod. Scollegalo, ricollegalo e riprova. (" + e.Message + ")"); }
+            catch (IOException e) { info = Bad(d, L.T("Non riesco a leggere l'iPod. Scollegalo, ricollegalo e riprova. (", "The iPod can't be read. Unplug it, plug it back in and try again. (") + e.Message + ")"); }
             if (info is { State: not IpodState.Unsupported }) return info;
             fallback ??= info;
         }
@@ -61,14 +61,14 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
         var layout = IpodLayout.TryRead(disk);
         var fw = layout == null ? null : Firmware.Peek(disk, layout);
         if (layout == null || fw == null)
-            return d.LooksApple ? Bad(d, "Su questo iPod manca il sistema originale Apple. Ripristinalo con iTunes su Windows, poi torna qui.") : null;
+            return d.LooksApple ? Bad(d, L.T("Su questo iPod manca il sistema originale Apple. Ripristinalo con iTunes su Windows, poi torna qui.", "Apple's original system is missing from this iPod. Restore it with iTunes on Windows, then come back here.")) : null;
         if (fw.Value.Version != Firmware.VideoVersion)
-            return Bad(d, "NYX Wave funziona solo sugli iPod Video di quinta generazione (30, 60 e 80 GB). Questo è un altro modello.");
+            return Bad(d, L.T("NYX Wave funziona solo sugli iPod Video di quinta generazione (30, 60 e 80 GB). Questo è un altro modello.", "NYX Wave only works on the 5th generation iPod Video (30, 60 and 80 GB). This is a different model."));
 
         if (layout.Format != DataFormat.Fat32)
         {
             if (!Fat32.CanFormat(layout))
-                return Bad(d, "Questo iPod non è formattato per Windows e il programma non può convertirlo. Ripristinalo con iTunes su Windows, poi torna qui.");
+                return Bad(d, L.T("Questo iPod non è formattato per Windows e il programma non può convertirlo. Ripristinalo con iTunes su Windows, poi torna qui.", "This iPod isn't formatted for Windows and can't be converted here. Restore it with iTunes on Windows, then come back here."));
             return new IpodInfo { Disk = d, State = IpodState.NeedsFormat, Format = layout.Format, HasBootloader = fw.Value.HasBootloader };
         }
         var root = Volumes.OnDisk(d.Number).Select(v => v.Root).FirstOrDefault(r => r != null);
@@ -92,38 +92,38 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
         var boot = Firmware.UnpackBootloader(bootloaderFile);
         if (ipod.State == IpodState.Unsupported) throw new IpodException(ipod.Problem);
 
-        progress.Report(new("Controllo l'iPod", 0));
+        progress.Report(new(L.T("Controllo l'iPod", "Checking the iPod"), 0));
         IpodLayout layout;
         using (var disk = OpenSame(ipod, write: false))
         {
-            layout = IpodLayout.TryRead(disk) ?? throw new IpodException("Non riconosco più l'iPod. Ricollegalo e riprova.");
-            var fw = Firmware.Read(disk, layout, Part(progress, "Faccio una copia di sicurezza", 0, 0.25));
+            layout = IpodLayout.TryRead(disk) ?? throw new IpodException(L.T("Non riconosco più l'iPod. Ricollegalo e riprova.", "The iPod is no longer recognised. Plug it back in and try again."));
+            var fw = Firmware.Read(disk, layout, Part(progress, L.T("Faccio una copia di sicurezza", "Making a backup"), 0, 0.25));
             fw.AddBootloader(boot);     // prova a vuoto: se non ci sta, ci si ferma prima di toccare l'iPod
             SaveBackup(ipod, fw.Original);
         }
 
         if (layout.Format != DataFormat.Fat32)
         {
-            if (!eraseMusic) throw new IpodException("Per formattare l'iPod serve la tua conferma.");
-            progress.Report(new("Formatto l'iPod per Windows", 0.25));
+            if (!eraseMusic) throw new IpodException(L.T("Per formattare l'iPod serve la tua conferma.", "Formatting the iPod needs your confirmation."));
+            progress.Report(new(L.T("Formatto l'iPod per Windows", "Formatting for Windows"), 0.25));
             using (Volumes.LockAll(ipod.Disk.Number))
             using (var disk = OpenSame(ipod, write: true))
             {
-                Fat32.Format(disk, layout, (uint)Random.Shared.NextInt64(1, uint.MaxValue), Part(progress, "Formatto l'iPod per Windows", 0.25, 0.4), disk.SectorsPerTrack, disk.Heads);
+                Fat32.Format(disk, layout, (uint)Random.Shared.NextInt64(1, uint.MaxValue), Part(progress, L.T("Formatto l'iPod per Windows", "Formatting for Windows"), 0.25, 0.4), disk.SectorsPerTrack, disk.Heads);
                 disk.Refresh();
             }
         }
 
-        progress.Report(new("Aspetto che Windows mostri l'iPod", 0.4));
+        progress.Report(new(L.T("Aspetto che Windows mostri l'iPod", "Waiting for Windows"), 0.4));
         var root = await Volumes.WaitForRoot(ipod.Disk.Number);
         if (layout.Format != DataFormat.Fat32) try { new DriveInfo(root).VolumeLabel = "IPOD"; } catch (IOException) { }
 
-        progress.Report(new("Copio NYX Wave", 0.45));
-        CopyFiles(package, root, Part(progress, "Copio NYX Wave", 0.45, 0.75));
+        progress.Report(new(L.T("Copio NYX Wave", "Copying NYX Wave"), 0.45));
+        CopyFiles(package, root, Part(progress, L.T("Copio NYX Wave", "Copying NYX Wave"), 0.45, 0.75));
 
-        progress.Report(new("Installo il bootloader", 0.75));
-        ChangeFirmware(ipod, fw => fw.AddBootloader(boot), Part(progress, "Installo il bootloader", 0.75, 1));
-        progress.Report(new("Fatto", 1));
+        progress.Report(new(L.T("Installo il bootloader", "Installing the bootloader"), 0.75));
+        ChangeFirmware(ipod, fw => fw.AddBootloader(boot), Part(progress, L.T("Installo il bootloader", "Installing the bootloader"), 0.75, 1));
+        progress.Report(new(L.T("Fatto", "Done"), 1));
     }
 
     /// <summary>Toglie NYX Wave e lascia l'iPod com'era in origine. La musica resta.</summary>
@@ -131,23 +131,23 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
     {
         using (var disk = OpenSame(ipod, write: false))
         {
-            var layout = IpodLayout.TryRead(disk) ?? throw new IpodException("Non riconosco più l'iPod. Ricollegalo e riprova.");
-            SaveBackup(ipod, Firmware.Read(disk, layout, Part(progress, "Faccio una copia di sicurezza", 0, 0.4)).Original);
+            var layout = IpodLayout.TryRead(disk) ?? throw new IpodException(L.T("Non riconosco più l'iPod. Ricollegalo e riprova.", "The iPod is no longer recognised. Plug it back in and try again."));
+            SaveBackup(ipod, Firmware.Read(disk, layout, Part(progress, L.T("Faccio una copia di sicurezza", "Making a backup"), 0, 0.4)).Original);
         }
-        ChangeFirmware(ipod, fw => fw.RemoveBootloader(), Part(progress, "Rimetto l'avvio originale Apple", 0.4, 0.8));
+        ChangeFirmware(ipod, fw => fw.RemoveBootloader(), Part(progress, L.T("Rimetto l'avvio originale Apple", "Restoring Apple's startup"), 0.4, 0.8));
         var root = await Volumes.WaitForRoot(ipod.Disk.Number);
         if (WhatIsInstalled(root) == Installed.NyxWave)
         {
-            progress.Report(new("Tolgo i file di NYX Wave", 0.8));
+            progress.Report(new(L.T("Tolgo i file di NYX Wave", "Removing NYX Wave's files"), 0.8));
             Directory.Delete(Path.Combine(root, Folder), true);
         }
-        progress.Report(new("Fatto", 1));
+        progress.Report(new(L.T("Fatto", "Done"), 1));
     }
 
     /// <summary>Rimette sull'iPod una copia di sicurezza della partizione di sistema.</summary>
     public void Restore(IpodInfo ipod, string backupFile, IProgress<Step> progress)
     {
-        progress.Report(new("Leggo la copia", 0));
+        progress.Report(new(L.T("Leggo la copia", "Reading the backup"), 0));
         byte[] data;
         try
         {
@@ -156,15 +156,15 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
             gz.CopyTo(ms);
             data = ms.ToArray();
         }
-        catch (InvalidDataException e) { throw new IpodException("Questo file non è una copia fatta da NYX Wave.", e); }
-        ChangeFirmware(ipod, fw => fw.Replace(data), Part(progress, "Ripristino la copia", 0.1, 1));
-        progress.Report(new("Fatto", 1));
+        catch (InvalidDataException e) { throw new IpodException(L.T("Questo file non è una copia fatta da NYX Wave.", "This file isn't a backup made by NYX Wave."), e); }
+        ChangeFirmware(ipod, fw => fw.Replace(data), Part(progress, L.T("Ripristino la copia", "Restoring the backup"), 0.1, 1));
+        progress.Report(new(L.T("Fatto", "Done"), 1));
     }
 
     static void ChangeFirmware(IpodInfo ipod, Action<Firmware> change, IProgress<double> progress)
     {
         using var disk = OpenSame(ipod, write: true);
-        var layout = IpodLayout.TryRead(disk) ?? throw new IpodException("Non riconosco più l'iPod. Ricollegalo e riprova.");
+        var layout = IpodLayout.TryRead(disk) ?? throw new IpodException(L.T("Non riconosco più l'iPod. Ricollegalo e riprova.", "The iPod is no longer recognised. Plug it back in and try again."));
         var fw = Firmware.Read(disk, layout);
         change(fw);
         fw.Write(disk, layout, progress);
@@ -173,7 +173,7 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
     /// <summary>Riapre il disco solo se è ancora lo stesso di prima: il numero potrebbe essere passato a un altro.</summary>
     static PhysicalDisk OpenSame(IpodInfo ipod, bool write)
     {
-        if (!Disks.External().Contains(ipod.Disk)) throw new IpodException("L'iPod è stato scollegato. Ricollegalo e riprova.");
+        if (!Disks.External().Contains(ipod.Disk)) throw new IpodException(L.T("L'iPod è stato scollegato. Ricollegalo e riprova.", "The iPod was unplugged. Plug it back in and try again."));
         return new PhysicalDisk(ipod.Disk.Number, write);
     }
 
@@ -184,7 +184,7 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
         string tmp = name + ".tmp";
         using (var gz = new GZipStream(File.Create(tmp), CompressionLevel.Fastest)) gz.Write(data);
         using (var gz = new GZipStream(File.OpenRead(tmp), CompressionMode.Decompress))
-            if (!SHA256.HashData(gz).AsSpan().SequenceEqual(SHA256.HashData(data))) throw new IpodException("La copia di sicurezza non è venuta bene: non tocco l'iPod.");
+            if (!SHA256.HashData(gz).AsSpan().SequenceEqual(SHA256.HashData(data))) throw new IpodException(L.T("La copia di sicurezza non è venuta bene: non tocco l'iPod.", "The backup didn't come out right, so the iPod was left untouched."));
         File.Move(tmp, name + ".nyxbackup", true);
         File.WriteAllText(name + ".json", JsonSerializer.Serialize(new { ipod.Disk.Product, ipod.Disk.Serial, ipod.Disk.Size, Date = DateTime.Now }));
     }
@@ -196,7 +196,7 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
     public static void CopyFiles(byte[] package, string root, IProgress<double>? progress = null)
     {
         string final = Path.Combine(root, Folder), fresh = Path.Combine(root, ".rockbox-nuovo");
-        if (new DriveInfo(root).AvailableFreeSpace < NeededBytes) throw new IpodException("Sull'iPod non c'è abbastanza spazio: servono 40 MB liberi.");
+        if (new DriveInfo(root).AvailableFreeSpace < NeededBytes) throw new IpodException(L.T("Sull'iPod non c'è abbastanza spazio: servono 40 MB liberi.", "There isn't enough space on the iPod: 40 MB must be free."));
         var installed = WhatIsInstalled(root);
         if (Directory.Exists(fresh)) Directory.Delete(fresh, true);
         string target = installed == Installed.NyxWave ? final : fresh;
@@ -206,15 +206,15 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
             var files = zip.Entries.Where(e => !e.FullName.EndsWith('/')).ToList();
             for (int i = 0; i < files.Count; i++)
             {
-                if (!files[i].FullName.StartsWith(Folder + "/", StringComparison.Ordinal)) throw new IpodException("Il pacchetto NYX Wave non è valido.");
+                if (!files[i].FullName.StartsWith(Folder + "/", StringComparison.Ordinal)) throw new IpodException(L.T("Il pacchetto NYX Wave non è valido.", "The NYX Wave package isn't valid."));
                 string path = Path.GetFullPath(Path.Combine(target, files[i].FullName[(Folder.Length + 1)..]));
-                if (!path.StartsWith(Path.GetFullPath(target) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IpodException("Il pacchetto NYX Wave non è valido.");
+                if (!path.StartsWith(Path.GetFullPath(target) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)) throw new IpodException(L.T("Il pacchetto NYX Wave non è valido.", "The NYX Wave package isn't valid."));
                 Directory.CreateDirectory(Path.GetDirectoryName(path)!);
                 using var ms = new MemoryStream();
                 using (var s = files[i].Open()) s.CopyTo(ms);
                 var data = ms.ToArray();
                 using (var f = new FileStream(path, FileMode.Create, FileAccess.Write, FileShare.None, 65536, FileOptions.WriteThrough)) f.Write(data);
-                if (!File.ReadAllBytes(path).AsSpan().SequenceEqual(data)) throw new IpodException("Un file non è stato copiato bene sull'iPod. Riprova.");
+                if (!File.ReadAllBytes(path).AsSpan().SequenceEqual(data)) throw new IpodException(L.T("Un file non è stato copiato bene sull'iPod. Riprova.", "A file wasn't copied correctly to the iPod. Try again."));
                 progress?.Report((i + 1) / (double)files.Count);
             }
         }

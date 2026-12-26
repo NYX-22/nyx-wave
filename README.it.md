@@ -32,11 +32,13 @@ Le schermate vengono dal simulatore di Rockbox, con artisti e album inventati.
 2. Collega l'iPod e apri il programma.
 3. Premi **Installa NYX Wave**.
 
-<img src="Immagini/installatore.png" width="860" alt="Le schermate dell'installatore">
+<img src="Immagini/installatore-it.png" width="860" alt="Le schermate dell'installatore">
 
 Prima di ogni modifica il programma salva sul PC una copia del sistema dell'iPod. Se l'iPod è formattato per Mac propone di convertirlo: **questa operazione cancella la musica** e parte solo dopo la conferma.
 
 L'installatore è stato provato su dischi virtuali e su un iPod Video vero da 30 GB. Gli altri tagli non sono ancora stati provati: tieni una copia della tua musica.
+
+L'installatore e il firmware sono in italiano e in inglese. L'installatore segue la lingua di Windows e si può cambiare in alto nella finestra.
 
 **Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB).
 

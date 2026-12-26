@@ -14,7 +14,7 @@ namespace NYXWave;
 
 public partial class MainWindow : Window
 {
-    static readonly string Backups = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "NYX Wave", "Copie iPod");
+    static readonly string Backups = BackupFolder();
 
     readonly Installer _installer = new(Load("pacchetto"), Load("bootloader"), Backups);
     readonly DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(2) };
@@ -22,14 +22,39 @@ public partial class MainWindow : Window
     List<UsbDisk> _seen = [];
     bool _searching, _busy, _watch = true;
     Action? _main, _second, _third;
+    Action? _page;      // la schermata da ridisegnare quando si cambia lingua; null se non si può
 
     public MainWindow()
     {
         InitializeComponent();
+        ApplyLanguage();
         ShowSearch();
         _timer.Tick += async (_, _) => await Look();
         Loaded += async (_, _) => { _timer.Start(); await Look(); };
         Closing += OnClosing;
+    }
+
+    /// <summary>La versione 1.0 usava "Copie iPod": chi ce l'ha continua a trovare lì le sue copie.</summary>
+    static string BackupFolder()
+    {
+        string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "NYX Wave"), old = Path.Combine(dir, "Copie iPod");
+        return Directory.Exists(old) ? old : Path.Combine(dir, "iPod backups");
+    }
+
+    void ApplyLanguage()
+    {
+        LangButton.Content = L.T("English", "Italiano");        // il nome della lingua a cui si passa
+        Accept.Content = L.T("Ho capito: la musica sull'iPod verrà cancellata", "I understand: the music on the iPod will be erased");
+        System.Windows.Automation.AutomationProperties.SetName(CloseButton, L.T("Chiudi", "Close"));
+        System.Windows.Automation.AutomationProperties.SetName(MinimizeButton, L.T("Riduci a icona", "Minimize"));
+    }
+
+    void OnLanguage(object s, RoutedEventArgs e)
+    {
+        if (_busy || _page == null) return;
+        L.Italian = !L.Italian;
+        ApplyLanguage();
+        _page();
     }
 
     static byte[] Load(string name)
@@ -85,65 +110,90 @@ public partial class MainWindow : Window
         MenuText.Foreground = keys ? accent : (Brush)FindResource("Muted");
         Center.Stroke = keys ? accent : Brushes.Transparent;
         CloseButton.IsEnabled = true;
+        LangButton.Visibility = _page == null ? Visibility.Collapsed : Visibility.Visible;
 
         static void Set(Button b, string? text) { b.Content = text; b.Visibility = text == null ? Visibility.Collapsed : Visibility.Visible; }
     }
 
-    void ShowSearch() => Page("Collega il tuo iPod", "Usa il cavo USB e aspetta qualche secondo. Se iTunes si apre da solo, chiudilo.\nFunziona con gli iPod Video di quinta generazione.");
+    void ShowSearch()
+    {
+        _page = ShowSearch;
+        Page(L.T("Collega il tuo iPod", "Connect your iPod"), L.T("Usa il cavo USB e aspetta qualche secondo. Se iTunes si apre da solo, chiudilo.\nFunziona con gli iPod Video di quinta generazione.", "Use the USB cable and wait a few seconds. If iTunes opens by itself, close it.\nWorks with the 5th generation iPod Video."));
+    }
 
     void ShowIpod()
     {
+        // il motivo di un iPod non adatto nasce con la ricerca: per tradurlo si cerca di nuovo
+        _page = _ipod is { State: IpodState.Unsupported } ? SearchAgain : ShowIpod;
         switch (_ipod)
         {
             case null: ShowSearch(); break;
-            case { State: IpodState.Unsupported } i: Page("Questo iPod non va bene", i.Problem, "\uE783", "Riprova", SearchAgain); break;
+            case { State: IpodState.Unsupported } i: Page(L.T("Questo iPod non va bene", "This iPod isn't supported"), i.Problem, "\uE783", L.T("Riprova", "Try again"), SearchAgain); break;
             case { State: IpodState.NeedsFormat } i:
-                Page("Va prima formattato", i.Format == DataFormat.Mac
-                        ? $"Il tuo iPod da {i.Capacity} è formattato per Mac. NYX Wave ha bisogno del formato Windows: lo converto io.\nSe la musica ti serve, copiala prima sul computer."
-                        : $"La memoria del tuo iPod da {i.Capacity} non è nel formato giusto: la formatto io.\nSe ci sono file che ti servono, copiali prima sul computer.",
-                    "\uE7BA", "Formatta e installa", () => Install(true), "Altre opzioni", ShowOptions, accept: true);
+                Page(L.T("Va prima formattato", "It needs formatting first"), i.Format == DataFormat.Mac
+                        ? L.T($"Il tuo iPod da {i.Capacity} è formattato per Mac. NYX Wave ha bisogno del formato Windows: lo converto io.\nSe la musica ti serve, copiala prima sul computer.", $"Your {i.Capacity} iPod is formatted for Mac. NYX Wave needs the Windows format, and this program can convert it.\nIf you need the music, copy it to your computer first.")
+                        : L.T($"La memoria del tuo iPod da {i.Capacity} non è nel formato giusto: la formatto io.\nSe ci sono file che ti servono, copiali prima sul computer.", $"The storage of your {i.Capacity} iPod isn't in the right format, and this program can format it.\nIf you need any files on it, copy them to your computer first."),
+                    "\uE7BA", L.T("Formatta e installa", "Format and install"), () => Install(true), L.T("Altre opzioni", "More options"), ShowOptions, accept: true);
                 break;
             case { Installed: Installed.NyxWave, HasBootloader: true } i:
-                Page("NYX Wave c'è già", $"Sul tuo iPod da {i.Capacity} NYX Wave è già installato. Puoi aggiornarlo: musica e impostazioni restano.",
-                    "", "Aggiorna NYX Wave", () => Install(false), "Altre opzioni", ShowOptions);
+                Page(L.T("NYX Wave c'è già", "NYX Wave is already here"), L.T($"Sul tuo iPod da {i.Capacity} NYX Wave è già installato. Puoi aggiornarlo: musica e impostazioni restano.", $"NYX Wave is already installed on your {i.Capacity} iPod. You can update it: music and settings stay."),
+                    "", L.T("Aggiorna NYX Wave", "Update NYX Wave"), () => Install(false), L.T("Altre opzioni", "More options"), ShowOptions);
                 break;
             case var i:
-                Page("iPod trovato", $"iPod Video da {i.Capacity}, pronto. La musica resta dov'è e il sistema originale Apple rimane disponibile."
-                        + (i.Installed == Installed.OtherRockbox ? "\nIl Rockbox che c'è adesso viene messo da parte." : ""),
-                    "", "Installa NYX Wave", () => Install(false), "Altre opzioni", ShowOptions);
+                Page(L.T("iPod trovato", "iPod found"), L.T($"iPod Video da {i.Capacity}, pronto. La musica resta dov'è e il sistema originale Apple rimane disponibile.", $"{i.Capacity} iPod Video, ready. Your music stays where it is and Apple's original system remains available.")
+                        + (i.Installed == Installed.OtherRockbox ? L.T("\nIl Rockbox che c'è adesso viene messo da parte.", "\nThe Rockbox that is there now will be set aside.") : ""),
+                    "", L.T("Installa NYX Wave", "Install NYX Wave"), () => Install(false), L.T("Altre opzioni", "More options"), ShowOptions);
                 break;
         }
     }
 
     void ShowOptions()
     {
+        _page = ShowOptions;
         _watch = false;
         bool removable = _ipod is { HasBootloader: true, State: IpodState.Ready, Installed: Installed.NyxWave };
-        Page("Altre opzioni", removable
-                ? "Puoi togliere NYX Wave e tornare al solo sistema Apple, oppure rimettere una copia di sicurezza se qualcosa è andato storto."
-                : "Se qualcosa è andato storto puoi rimettere la copia di sicurezza del sistema dell'iPod.",
-            "\uE713", removable ? "Rimuovi NYX Wave" : "Ripristina una copia", removable ? ShowRemove : Restore,
-            removable ? "Ripristina una copia" : "Indietro", removable ? Restore : SearchAgain,
-            removable ? "Indietro" : null, SearchAgain);
+        Page(L.T("Altre opzioni", "More options"), removable
+                ? L.T("Puoi togliere NYX Wave e tornare al solo sistema Apple, oppure rimettere una copia di sicurezza se qualcosa è andato storto.", "You can remove NYX Wave and go back to Apple's system only, or restore a backup if something went wrong.")
+                : L.T("Se qualcosa è andato storto puoi rimettere la copia di sicurezza del sistema dell'iPod.", "If something went wrong, you can restore the backup of the iPod's system."),
+            "\uE713", removable ? L.T("Rimuovi NYX Wave", "Remove NYX Wave") : L.T("Ripristina una copia", "Restore a backup"), removable ? ShowRemove : Restore,
+            removable ? L.T("Ripristina una copia", "Restore a backup") : L.T("Indietro", "Back"), removable ? Restore : SearchAgain,
+            removable ? L.T("Indietro", "Back") : null, SearchAgain);
     }
 
-    void ShowRemove() => Page("Rimuovere NYX Wave?", "L'iPod tornerà ad avviare solo il sistema originale Apple. La musica resta, le impostazioni di NYX Wave vengono cancellate.",
-        "\uE74D", "Rimuovi", () => Run(p => _installer.Remove(_ipod!, p), ShowRemoved), "Annulla", SearchAgain);
+    void ShowRemove()
+    {
+        _page = ShowRemove;
+        Page(L.T("Rimuovere NYX Wave?", "Remove NYX Wave?"), L.T("L'iPod tornerà ad avviare solo il sistema originale Apple. La musica resta, le impostazioni di NYX Wave vengono cancellate.", "The iPod will start only Apple's original system again. Music stays, NYX Wave's settings are deleted."),
+        "\uE74D", L.T("Rimuovi", "Remove"), () => Run(p => _installer.Remove(_ipod!, p), ShowRemoved), L.T("Annulla", "Cancel"), SearchAgain);
+    }
 
-    void ShowRemoved() => Page("NYX Wave rimosso", "L'iPod avvia di nuovo solo il sistema Apple. Prima di staccare il cavo, premi Scollega.",
-        "\uE73E", "Scollega l'iPod", () => Eject(false), "Chiudi", Close);
+    void ShowRemoved()
+    {
+        _page = ShowRemoved;
+        Page(L.T("NYX Wave rimosso", "NYX Wave removed"), L.T("L'iPod avvia di nuovo solo il sistema Apple. Prima di staccare il cavo, premi Scollega.", "The iPod starts only Apple's system again. Before you unplug the cable, press Eject."),
+        "\uE73E", L.T("Scollega l'iPod", "Eject the iPod"), () => Eject(false), L.T("Chiudi", "Close"), Close);
+    }
 
-    void ShowDone() => Page("NYX Wave è installato", "Manca solo il riavvio dell'iPod. Prima di staccare il cavo, premi Scollega.",
-        "\uE73E", "Scollega l'iPod", () => Eject(true));
+    void ShowDone()
+    {
+        _page = ShowDone;
+        Page(L.T("NYX Wave è installato", "NYX Wave is installed"), L.T("Manca solo il riavvio dell'iPod. Prima di staccare il cavo, premi Scollega.", "All that's left is restarting the iPod. Before you unplug the cable, press Eject."),
+        "\uE73E", L.T("Scollega l'iPod", "Eject the iPod"), () => Eject(true));
+    }
 
-    void ShowRestart() => Page("Riavvia l'iPod", "Stacca il cavo, poi tieni premuti insieme Menu e il tasto centrale finché compare la mela.\nPer aprire il sistema Apple, tieni premuto Menu mentre l'iPod si accende.",
-        "", "Fine", Close, "Installa su un altro iPod", SearchAgain, keys: true);
+    void ShowRestart()
+    {
+        _page = ShowRestart;
+        Page(L.T("Riavvia l'iPod", "Restart the iPod"), L.T("Stacca il cavo, poi tieni premuti insieme Menu e il tasto centrale finché compare la mela.\nPer aprire il sistema Apple, tieni premuto Menu mentre l'iPod si accende.", "Unplug the cable, then hold Menu and the centre button together until the apple appears.\nTo open Apple's system, hold Menu while the iPod starts."),
+        "", L.T("Fine", "Done"), Close, L.T("Installa su un altro iPod", "Install on another iPod"), SearchAgain, keys: true);
+    }
 
     void ShowError(Exception e)
     {
+        _page = null;
         string text = e is IpodException ? e.Message
-            : "Si è verificato un problema con l'iPod. Scollegalo, ricollegalo e riprova.\n(" + (e.InnerException?.Message ?? e.Message) + ")";
-        Page("Qualcosa non è andato", text, "\uE783", "Riprova", SearchAgain, "Apri le copie di sicurezza", OpenBackups);
+            : L.T("Si è verificato un problema con l'iPod. Scollegalo, ricollegalo e riprova.\n(", "There was a problem with the iPod. Unplug it, plug it back in and try again.\n(") + (e.InnerException?.Message ?? e.Message) + ")";
+        Page(L.T("Qualcosa non è andato", "Something went wrong"), text, "\uE783", L.T("Riprova", "Try again"), SearchAgain, L.T("Apri le copie di sicurezza", "Open the backups folder"), OpenBackups);
     }
 
     void ShowProgress(Step s)
@@ -155,7 +205,8 @@ public partial class MainWindow : Window
 
     void ShowWorking(Step s)
     {
-        Page(s.Text, "Non staccare il cavo e non spegnere il computer.");
+        _page = null;
+        Page(s.Text, L.T("Non staccare il cavo e non spegnere il computer.", "Don't unplug the cable or turn off the computer."));
         PodLogo.Visibility = Visibility.Collapsed;
         PodProgress.Visibility = Visibility.Visible;
         CloseButton.IsEnabled = false;
@@ -169,17 +220,17 @@ public partial class MainWindow : Window
     void Restore()
     {
         if (_ipod == null) return;
-        var d = new OpenFileDialog { Title = "Scegli la copia di sicurezza di questo iPod", Filter = "Copia NYX Wave|*.nyxbackup" };
+        var d = new OpenFileDialog { Title = L.T("Scegli la copia di sicurezza di questo iPod", "Choose this iPod's backup"), Filter = L.T("Copia NYX Wave", "NYX Wave backup") + "|*.nyxbackup" };
         if (Directory.Exists(Backups)) d.InitialDirectory = Backups;
         if (d.ShowDialog(this) != true) return;
         Run(p => { _installer.Restore(_ipod, d.FileName, p); return Task.CompletedTask; }, () =>
-            Page("Copia ripristinata", "Il sistema dell'iPod è tornato come in quella copia. Prima di staccare il cavo, premi Scollega.", "\uE73E", "Scollega l'iPod", () => Eject(false), "Chiudi", Close));
+            Page(L.T("Copia ripristinata", "Backup restored"), L.T("Il sistema dell'iPod è tornato come in quella copia. Prima di staccare il cavo, premi Scollega.", "The iPod's system is back as it was in that backup. Before you unplug the cable, press Eject."), "\uE73E", L.T("Scollega l'iPod", "Eject the iPod"), () => Eject(false), L.T("Chiudi", "Close"), Close));
     }
 
     async void Run(Func<IProgress<Step>, Task> work, Action then)
     {
         _busy = true; _watch = false;
-        ShowWorking(new("Comincio", 0));
+        ShowWorking(new(L.T("Comincio", "Starting"), 0));
         var progress = new Progress<Step>(s => { if (_busy) ShowProgress(s); });
         try { await Task.Run(() => work(progress)); _busy = false; then(); }
         catch (Exception e) { _busy = false; ShowError(e); }
@@ -188,12 +239,14 @@ public partial class MainWindow : Window
     async void Eject(bool installed)
     {
         Main.IsEnabled = false;
+        _page = null;
+        LangButton.Visibility = Visibility.Collapsed;
         int n = _ipod!.Disk.Number;
         bool ok = await Task.Run(() => Volumes.Eject(n));
-        if (!ok) Page("Windows sta ancora usando l'iPod", "Chiudi le finestre aperte sull'iPod e riprova. In alternativa usa \"Rimozione sicura dell'hardware\" accanto all'orologio.",
-            "\uE783", "Riprova", () => Eject(installed), "Ho già scollegato l'iPod", () => { if (installed) ShowRestart(); else Close(); });
+        if (!ok) Page(L.T("Windows sta ancora usando l'iPod", "Windows is still using the iPod"), L.T("Chiudi le finestre aperte sull'iPod e riprova. In alternativa usa \"Rimozione sicura dell'hardware\" accanto all'orologio.", "Close any window showing the iPod and try again. Or use \"Safely Remove Hardware\" next to the clock."),
+            "\uE783", L.T("Riprova", "Try again"), () => Eject(installed), L.T("Ho già scollegato l'iPod", "I've already ejected it"), () => { if (installed) ShowRestart(); else Close(); });
         else if (installed) ShowRestart();
-        else Page("Puoi staccare il cavo", "Se l'iPod non riparte da solo, tieni premuti insieme Menu e il tasto centrale finché compare la mela.", "", "Fine", Close, keys: true);
+        else Page(L.T("Puoi staccare il cavo", "You can unplug the cable"), L.T("Se l'iPod non riparte da solo, tieni premuti insieme Menu e il tasto centrale finché compare la mela.", "If the iPod doesn't restart by itself, hold Menu and the centre button together until the apple appears."), "", L.T("Fine", "Done"), Close, keys: true);
     }
 
     static void OpenBackups()
@@ -238,10 +291,17 @@ public partial class MainWindow : Window
         Shot("trovato", () => As(I(IpodState.Ready, i: Installed.OtherRockbox), ShowIpod));
         Shot("formatta", () => As(I(IpodState.NeedsFormat, DataFormat.Mac), ShowIpod));
         Shot("aggiorna", () => As(I(IpodState.Ready, i: Installed.NyxWave, b: true), ShowIpod));
-        Shot("lavoro", () => ShowWorking(new("Installo il bootloader", 0.62)));
+        Shot("lavoro", () => ShowWorking(new(L.T("Installo il bootloader", "Installing the bootloader"), 0.62)));
         Shot("riavvia", ShowRestart);
         Shot("opzioni", ShowOptions);
-        Shot("non-adatto", () => As(I(IpodState.Unsupported, p: "NYX Wave funziona solo sugli iPod Video di quinta generazione (30, 60 e 80 GB). Questo è un altro modello."), ShowIpod));
+        Shot("non-adatto", () => As(I(IpodState.Unsupported, p: L.T("NYX Wave funziona solo sugli iPod Video di quinta generazione (30, 60 e 80 GB). Questo è un altro modello.", "NYX Wave only works on the 5th generation iPod Video (30, 60 and 80 GB). This is a different model.")), ShowIpod));
+        Shot("togli", ShowRemove);
+        Shot("tolto", ShowRemoved);
+        Shot("fatto", ShowDone);
+        Shot("errore", () => ShowError(new IOException("x")));
+        Shot("memoria", () => As(I(IpodState.NeedsFormat, DataFormat.NotFat32), ShowIpod));
+        Shot("trovato2", () => As(I(IpodState.Ready), ShowIpod));
+        Shot("cambio-lingua", () => OnLanguage(this, new RoutedEventArgs()));
         Application.Current.Shutdown();
     }
 #endif

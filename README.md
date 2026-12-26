@@ -41,13 +41,13 @@ Screens come from the Rockbox simulator, with invented artists and albums.
 
 1. Download **NYX Wave Installer** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 or 11, 64-bit).
 2. Connect the iPod and open the installer.
-3. Press **Installa NYX Wave**.
+3. Press **Install NYX Wave**.
 
-<img src="Immagini/installatore.png" width="860" alt="The installer's screens">
+<img src="Immagini/installatore-en.png" width="860" alt="The installer's screens">
 
 It recognises the iPod, saves a copy of its system partition on the PC, copies NYX Wave and installs the Rockbox 4.0 bootloader. It reads back what it writes, and undoes the change if something does not match. If the iPod is formatted for Mac it offers to convert it: **this erases the music**, so it asks first. NYX Wave can be removed from the same program.
 
-The interface is currently in Italian. The firmware is in Italian and English.
+The installer and the firmware are both in English and Italian. The installer follows the language of Windows, and you can switch it at the top of the window.
 
 **Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). Other iPods are not supported.
 

@@ -26,10 +26,10 @@ public static class Fat32
 
     public static void Format(IDisk disk, IpodLayout l, uint volumeId, IProgress<double>? progress = null, int sectorsPerTrack = 63, int heads = 255)
     {
-        if (!CanFormat(l)) throw new IpodException("Questo iPod usa settori da 2048 byte: va ripristinato da iTunes per Windows, poi si può installare NYX Wave.");
+        if (!CanFormat(l)) throw new IpodException(L.T("Questo iPod usa settori da 2048 byte: va ripristinato da iTunes per Windows, poi si può installare NYX Wave.", "This iPod uses 2048-byte sectors. Restore it with iTunes on Windows first, then install NYX Wave."));
         var p = Target(disk, l);
-        if (p.Size < 1024 * 1024) throw new IpodException("La memoria dell'iPod è troppo piccola.");
-        if (p.Size > uint.MaxValue || p.Start > uint.MaxValue) throw new IpodException("La memoria dell'iPod supera i 2 TB: FAT32 non basta.");
+        if (p.Size < 1024 * 1024) throw new IpodException(L.T("La memoria dell'iPod è troppo piccola.", "The iPod's storage is too small."));
+        if (p.Size > uint.MaxValue || p.Start > uint.MaxValue) throw new IpodException(L.T("La memoria dell'iPod supera i 2 TB: FAT32 non basta.", "The iPod's storage is over 2 TB, more than FAT32 can handle."));
 
         const int bps = 512;
         uint total = (uint)p.Size;
@@ -91,7 +91,7 @@ public static class Fat32
         mbr[510] = 0x55; mbr[511] = 0xaa;
         disk.Write(0, mbr, 0, bps);
         if (!disk.ReadBytes(0, bps).AsSpan().SequenceEqual(mbr) || !disk.ReadBytes(basePos, 2 * bps).AsSpan().SequenceEqual(b))
-            throw new IpodException("La formattazione non è riuscita: quello che rileggo non è quello che ho scritto.");
+            throw new IpodException(L.T("La formattazione non è riuscita: quello che rileggo non è quello che ho scritto.", "Formatting failed: the data read back doesn't match what was written."));
     }
 
     static void PutPart(byte[] mbr, int i, byte type, Partition p)

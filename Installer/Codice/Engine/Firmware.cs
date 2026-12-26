@@ -49,7 +49,7 @@ public sealed class Firmware
 
     public static Firmware Read(IDisk disk, IpodLayout layout, IProgress<double>? progress = null)
     {
-        if (layout.FirmwareBytes > MaxPartition) throw new IpodException("La partizione di sistema dell'iPod ha una dimensione insolita.");
+        if (layout.FirmwareBytes > MaxPartition) throw new IpodException(L.T("La partizione di sistema dell'iPod ha una dimensione insolita.", "The iPod's system partition has an unusual size."));
         var data = new byte[(int)layout.FirmwareBytes];
         Chunks(data.Length, (pos, n) =>
         {
@@ -81,16 +81,16 @@ public sealed class Firmware
         {
             var m = _images[i];
             if (_base + (long)m.DevOffset + m.Length > _data.Length || m.EntryOffset > m.Length || (i > 0 && m.DevOffset < ososEnd))
-                throw new IpodException("Il firmware Apple su questo iPod ha una struttura insolita: per sicurezza non lo modifico.");
+                throw new IpodException(L.T("Il firmware Apple su questo iPod ha una struttura insolita: per sicurezza non lo modifico.", "The Apple firmware on this iPod has an unusual layout. To be safe, it won't be changed."));
         }
     }
 
     static (List<Image>, int Dir, int Base) ParseDirectory(byte[] d, int ss)
     {
         if (d.Length < 0x200 || !d.AsSpan(0, StopSign.Length).SequenceEqual(StopSign) || !d.AsSpan(0x100, 4).SequenceEqual("]ih["u8))
-            throw new IpodException("Non trovo il firmware Apple su questo iPod.");
+            throw new IpodException(L.T("Non trovo il firmware Apple su questo iPod.", "Apple's firmware wasn't found on this iPod."));
         int version = BinaryPrimitives.ReadUInt16LittleEndian(d.AsSpan(0x10a));
-        if (version is not (2 or 3)) throw new IpodException("Il firmware Apple su questo iPod ha una versione sconosciuta.");
+        if (version is not (2 or 3)) throw new IpodException(L.T("Il firmware Apple su questo iPod ha una versione sconosciuta.", "The Apple firmware on this iPod is an unknown version."));
 
         long dir = BinaryPrimitives.ReadUInt32LittleEndian(d.AsSpan(0x104)) + 0x200L;
         var images = new List<Image>();
@@ -103,10 +103,10 @@ public sealed class Firmware
             images.Add(new Image(type, U(12), U(16), U(24), U(28), U(32)));
         }
         if (images.Count == 0 || images[0].Type != "osos")
-            throw new IpodException("Non trovo il sistema originale Apple su questo iPod.");
+            throw new IpodException(L.T("Non trovo il sistema originale Apple su questo iPod.", "Apple's original system wasn't found on this iPod."));
         // La directory sta tutta in un settore, come si aspetta il bootloader Apple.
         if (dir / ss != (dir + images.Count * EntrySize - 1) / ss)
-            throw new IpodException("Il firmware Apple su questo iPod ha una struttura insolita: per sicurezza non lo modifico.");
+            throw new IpodException(L.T("Il firmware Apple su questo iPod ha una struttura insolita: per sicurezza non lo modifico.", "The Apple firmware on this iPod has an unusual layout. To be safe, it won't be changed."));
         return (images, (int)dir, version == 2 && images.Count > 1 ? 0 : ss);
     }
 
@@ -114,17 +114,17 @@ public sealed class Firmware
     public static byte[] UnpackBootloader(byte[] file)
     {
         if (file.Length <= 8 || Encoding.ASCII.GetString(file, 4, 4) != VideoModelName)
-            throw new IpodException("Il bootloader non è quello per iPod Video.");
+            throw new IpodException(L.T("Il bootloader non è quello per iPod Video.", "The bootloader isn't the one for iPod Video."));
         var body = file[8..];
         if (Sum(body, 0, body.Length) + VideoModelNumber != BinaryPrimitives.ReadUInt32BigEndian(file))
-            throw new IpodException("Il bootloader dentro il programma è danneggiato.");
+            throw new IpodException(L.T("Il bootloader dentro il programma è danneggiato.", "The bootloader inside this program is damaged."));
         return body;
     }
 
     /// <summary>Accoda il bootloader al sistema Apple, che resta intero e avviabile.</summary>
     public void AddBootloader(byte[] boot)
     {
-        if (!IsVideo) throw new IpodException("Questo iPod non è un iPod Video di quinta generazione.");
+        if (!IsVideo) throw new IpodException(L.T("Questo iPod non è un iPod Video di quinta generazione.", "This isn't a 5th generation iPod Video."));
         var osos = _images[0];
         int entry = osos.EntryOffset != 0 ? (int)osos.EntryOffset : Align((int)osos.Length);
         int padded = Align(boot.Length);
@@ -137,11 +137,11 @@ public sealed class Firmware
             delta = (int)(end - next) + _ss;
             int from = (int)next + _base - _ss;
             int to = Align((int)_images.Skip(1).Max(i => (long)i.DevOffset + i.Length) + _base);
-            if ((long)to + delta > _data.Length) throw new IpodException("Nella partizione di sistema dell'iPod non c'è abbastanza spazio.");
+            if ((long)to + delta > _data.Length) throw new IpodException(L.T("Nella partizione di sistema dell'iPod non c'è abbastanza spazio.", "There isn't enough space in the iPod's system partition."));
             Buffer.BlockCopy(_data, from, _data, from + delta, to - from);
         }
         int pos = _base + (int)osos.DevOffset;
-        if ((long)pos + entry + padded > _data.Length) throw new IpodException("Nella partizione di sistema dell'iPod non c'è abbastanza spazio.");
+        if ((long)pos + entry + padded > _data.Length) throw new IpodException(L.T("Nella partizione di sistema dell'iPod non c'è abbastanza spazio.", "There isn't enough space in the iPod's system partition."));
 
         Array.Clear(_data, pos + entry, padded);
         boot.CopyTo(_data, pos + entry);
@@ -168,8 +168,8 @@ public sealed class Firmware
     /// <summary>Riporta in memoria una copia di sicurezza fatta su questo stesso iPod.</summary>
     public void Replace(byte[] backup)
     {
-        if (backup.Length != _original.Length) throw new IpodException("Questa copia appartiene a un altro iPod: la dimensione non corrisponde.");
-        if (!new Firmware(backup, _ss).IsVideo) throw new IpodException("Questa copia non viene da un iPod Video.");
+        if (backup.Length != _original.Length) throw new IpodException(L.T("Questa copia appartiene a un altro iPod: la dimensione non corrisponde.", "This backup belongs to another iPod: the size doesn't match."));
+        if (!new Firmware(backup, _ss).IsVideo) throw new IpodException(L.T("Questa copia non viene da un iPod Video.", "This backup doesn't come from an iPod Video."));
         _data = (byte[])backup.Clone();
         Parse();
     }
@@ -194,10 +194,10 @@ public sealed class Firmware
             }
             catch (Exception)
             {
-                throw new IpodException("La scrittura si è interrotta e non sono riuscito a rimettere tutto com'era. "
-                    + "Ricollega l'iPod e usa \"Ripristina una copia\": la copia di sicurezza è sul PC.", e);
+                throw new IpodException(L.T("La scrittura si è interrotta e non sono riuscito a rimettere tutto com'era. ", "Writing was interrupted and the previous state couldn't be put back. ")
+                    + L.T("Ricollega l'iPod e usa \"Ripristina una copia\": la copia di sicurezza è sul PC.", "Plug the iPod back in and use \"Restore a backup\": the backup is on your PC."), e);
             }
-            throw new IpodException("La scrittura non è riuscita: ho rimesso il sistema dell'iPod com'era prima.", e);
+            throw new IpodException(L.T("La scrittura non è riuscita: ho rimesso il sistema dell'iPod com'era prima.", "Writing failed. The iPod's system has been put back as it was."), e);
         }
     }
 
@@ -221,7 +221,7 @@ public sealed class Firmware
         Chunks(expected.Length, (pos, n) =>
         {
             disk.Read(l.FirmwareOffset + pos, buf, 0, n);
-            if (!buf.AsSpan(0, n).SequenceEqual(expected.AsSpan(pos, n))) throw new IOException($"Verifica fallita a {pos:x}");
+            if (!buf.AsSpan(0, n).SequenceEqual(expected.AsSpan(pos, n))) throw new IOException(L.T($"Verifica fallita a {pos:x}", $"Verification failed at {pos:x}"));
         });
     }
 
