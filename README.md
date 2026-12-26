@@ -55,16 +55,16 @@ The interface is currently in Italian. The firmware is in Italian and English.
 
 | Folder | Contents |
 |---|---|
-| `Build/` | Changes to Rockbox as a patch, build script, ready package |
-| `Tema/` | Python generators for themes, icons and fonts |
-| `Grafica/` | Boot logo |
+| `Firmware/` | Changes to Rockbox as a patch, build script, ready package, bootloader |
+| `Firmware/Tema/` | Python generators for themes, icons and fonts |
+| `Firmware/Grafica/` | Boot logo |
 | `Installer/Codice/` | Windows installer (C#, .NET 8, WPF) |
 | `Installer/Prove/` | Tests on simulated iPods |
 
 Firmware (Linux or WSL, with the Rockbox ARM toolchain in `PATH`):
 
 ```bash
-Build/compila.sh ~/nyx-wave
+Firmware/compila.sh ~/nyx-wave
 ```
 
 Installer (Windows, .NET 8 SDK or later):

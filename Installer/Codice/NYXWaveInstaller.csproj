@@ -20,7 +20,7 @@
   <ItemGroup>
     <Resource Include="Assets\logo.png" />
     <Resource Include="Assets\nyx.ico" />
-    <EmbeddedResource Include="Payload\nyx-wave-ipodvideo.zip" LogicalName="pacchetto" />
-    <EmbeddedResource Include="Payload\bootloader-ipodvideo.ipod" LogicalName="bootloader" />
+    <EmbeddedResource Include="..\..\Firmware\nyx-wave-ipodvideo.zip" LogicalName="pacchetto" />
+    <EmbeddedResource Include="..\..\Firmware\bootloader-ipodvideo.ipod" LogicalName="bootloader" />
   </ItemGroup>
 </Project>

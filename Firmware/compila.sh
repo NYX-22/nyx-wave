@@ -1,6 +1,6 @@
 #!/bin/bash
 # Compila NYX Wave per iPod Video partendo dai sorgenti di Rockbox.
-# Uso: Build/compila.sh CARTELLA_DI_LAVORO [CLONE_DI_ROCKBOX]
+# Uso: Firmware/compila.sh CARTELLA_DI_LAVORO [CLONE_DI_ROCKBOX]
 # Servono: git, python3 con Pillow e fonttools, zip, il carattere Inter (pacchetto fonts-inter)
 # e il compilatore arm-elf-eabi di Rockbox (tools/rockboxdev.sh) nel PATH.
 set -e
@@ -14,7 +14,7 @@ mkdir -p "$LAVORO"; LAVORO=$(cd "$LAVORO" && pwd)
 git clone -q --no-checkout "$SORGENTE" "$LAVORO/rockbox"
 cd "$LAVORO/rockbox"
 git -c advice.detachedHead=false checkout -q "$BASE"
-git apply --whitespace=nowarn "$QUI/Build/nyx-wave-modifiche.patch"
+git apply --whitespace=nowarn "$QUI/Firmware/nyx-wave-modifiche.patch"
 
 mkdir "$LAVORO/build"; cd "$LAVORO/build"
 ../rockbox/tools/configure --target=ipodvideo --type=n
@@ -22,8 +22,8 @@ make -j"$(nproc)"; make zip
 
 mkdir "$LAVORO/pacchetto"; cd "$LAVORO/pacchetto"
 unzip -q ../build/rockbox.zip
-python3 "$QUI/Tema/genera_caratteri.py" .rockbox/fonts
-python3 "$QUI/Tema/genera_tema.py" .rockbox ../rockbox/icons/tango_icons.16x16.bmp
-python3 "$QUI/Tema/alleggerisci_pacchetto.py" "$PWD/.rockbox"
+python3 "$QUI/Firmware/Tema/genera_caratteri.py" .rockbox/fonts
+python3 "$QUI/Firmware/Tema/genera_tema.py" .rockbox ../rockbox/icons/tango_icons.16x16.bmp
+python3 "$QUI/Firmware/Tema/alleggerisci_pacchetto.py" "$PWD/.rockbox"
 zip -qr "$LAVORO/nyx-wave-ipodvideo.zip" .rockbox
 echo "Pronto: $LAVORO/nyx-wave-ipodvideo.zip"
