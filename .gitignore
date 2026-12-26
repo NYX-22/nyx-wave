@@ -1,0 +1,13 @@
+# Dati personali: copie dell'iPod ed elenco della musica
+/Backup iPod/
+*.nyxbackup
+
+# Risultati di compilazione e pacchetti (vanno nelle Release)
+bin/
+obj/
+/Installer/Release/
+
+# Versioni e schermate superate, Rockbox originale
+/Build/versione-iPod-*/
+/Build/rockbox-originale-ipodvideo.zip
+/schermate-*.png

@@ -1,0 +1,105 @@
+"""Genera apps/nyx_icons.h: icone (maschere alfa a 8 bit) della Home di NYX Wave.
+uso: genera_icone_home.py <logo_alpha_110x110.raw> <uscita.h>"""
+import sys, math
+N, SS = 24, 6
+
+def rrect(x, y, x0, y0, x1, y1, r):
+    dx = max(x0 + r - x, 0, x - (x1 - r)); dy = max(y0 + r - y, 0, y - (y1 - r))
+    return x0 <= x <= x1 and y0 <= y <= y1 and dx*dx + dy*dy <= r*r
+def circ(x, y, cx, cy, r): return (x-cx)**2 + (y-cy)**2 <= r*r
+def seg(x, y, ax, ay, bx, by, w):
+    t = max(0, min(1, ((x-ax)*(bx-ax) + (y-ay)*(by-ay)) / ((bx-ax)**2 + (by-ay)**2)))
+    return (x-ax-t*(bx-ax))**2 + (y-ay-t*(by-ay))**2 <= w*w
+
+def play(x, y):
+    ring = circ(x, y, 12, 12, 10.5) and not circ(x, y, 12, 12, 8.6)
+    return ring or (9.4 <= x <= 16.4 and abs(y-12) <= (16.4-x)*0.62)
+def music(x, y):
+    beam = 8.2 <= x <= 19.6 and 0 <= y - (5.6 - (x-8.2)*0.2) <= 3.2
+    return beam or seg(x, y, 9.1, 6, 9.1, 18, .95) or seg(x, y, 18.7, 4, 18.7, 16, .95) \
+        or circ(x, y, 6.7, 18.2, 3.3) or circ(x, y, 16.3, 16.2, 3.3)
+def covers(x, y):
+    c = rrect(x, y, 6.5, 5, 17.5, 19, 2) and not rrect(x, y, 8.3, 6.8, 15.7, 17.2, .8)
+    return c or circ(x, y, 12, 12, 1.9) or seg(x, y, 3.9, 7.5, 3.9, 16.5, .9) \
+        or seg(x, y, 20.1, 7.5, 20.1, 16.5, .9) or seg(x, y, 1.4, 9.5, 1.4, 14.5, .7) or seg(x, y, 22.6, 9.5, 22.6, 14.5, .7)
+def plist(x, y):
+    return seg(x, y, 3, 6, 20, 6, 1) or seg(x, y, 3, 11.5, 13, 11.5, 1) or seg(x, y, 3, 17, 10, 17, 1) \
+        or (15 <= x <= 22 and abs(y-15.5) <= (22-x)*0.62)
+def folder(x, y):
+    o = rrect(x, y, 2.5, 7, 21.5, 19.5, 2) or rrect(x, y, 2.5, 4.5, 11, 12, 2)
+    i = rrect(x, y, 4.3, 9.6, 19.7, 17.7, .7)
+    return o and not i
+def sliders(x, y):
+    for cx, cy in ((5, 15), (12, 8), (19, 13)):
+        if circ(x, y, cx, cy, 2.7): return not circ(x, y, cx, cy, 1.1)
+        if seg(x, y, cx, 4, cx, 20, .9): return True
+    return False
+def gear(x, y):
+    dx, dy = x-12, y-12; r = math.hypot(dx, dy); a = math.degrees(math.atan2(dy, dx)) % 45
+    a = min(a, 45-a)
+    body = r <= 7.6 or (r <= 10.6 and a <= 12.5 - (r-7.6)*1.2)
+    return body and r >= 3.5
+
+def arrow(x, y, ax, ay, d, l=4.6, h=3.6):
+    k = (x-ax)*d
+    return 0 <= k <= l and abs(y-ay) <= (l-k)*h/l
+def shuffle(x, y):
+    for a, b in ((7, 17), (17, 7)):
+        if seg(x, y, 2.6, a, 6.5, a, 1) or seg(x, y, 6.5, a, 14, b, 1) or seg(x, y, 14, b, 17.5, b, 1) \
+           or arrow(x, y, 17.4, b, 1): return True
+    return False
+def repeat(x, y):
+    o = rrect(x, y, 2.4, 5.6, 21.6, 18.4, 5) and not rrect(x, y, 4.4, 7.6, 19.6, 16.4, 3)
+    if 12 <= x <= 18.4 and y < 9 or 5.6 <= x <= 12 and y > 15: o = False
+    return o or arrow(x, y, 11.4, 6.6, 1, 5, 4) or arrow(x, y, 12.6, 17.4, -1, 5, 4)
+def repeat_one(x, y):
+    return repeat(x, y) or seg(x, y, 12.4, 10, 12.4, 14, .8) or seg(x, y, 11, 10.9, 12.4, 10, .7)
+def heart_full(x, y):
+    return circ(x, y, 7.5, 8.6, 4.9) or circ(x, y, 16.5, 8.6, 4.9) or (10.6 <= y <= 21.4 and abs(x-12) <= (21.4-y)*.85) \
+        or (abs(x-12) <= 4.5 and 8 <= y <= 12)
+def heart(x, y):
+    return heart_full(x, y) and not heart_full(12+(x-12)/.77, 12+(y-11.7)/.77)
+def wave(x, y):
+    return any(seg(x, y, a, 12-h, a, 12+h, 1.05) for a, h in ((3.6, 2.2), (7.8, 5.4), (12, 8.6), (16.2, 4.6), (20.4, 2.2)))
+
+def chevron(x, y): return seg(x, y, 8.5, 4.5, 16, 12, 1.7) or seg(x, y, 16, 12, 8.5, 19.5, 1.7)
+def check(x, y): return seg(x, y, 4.2, 12.8, 9.6, 18.2, 1.6) or seg(x, y, 9.6, 18.2, 19.8, 6, 1.6)
+def artist(x, y):
+    return circ(x, y, 12, 7.4, 4.5) or (y <= 20.8 and ((x-12)/8.6)**2 + ((y-21)/7.4)**2 <= 1)
+def album(x, y):
+    c = rrect(x, y, 2.8, 8, 21.2, 21.6, 2.8) and not rrect(x, y, 4.6, 9.8, 19.4, 19.8, 1.2)
+    return c or seg(x, y, 5.6, 5.2, 18.4, 5.2, .9) or seg(x, y, 8, 2.4, 16, 2.4, .9) or circ(x, y, 12, 14.8, 2.4)
+def genre(x, y):
+    return any(rrect(x, y, a, b, a+8, b+8, 2.2) and not rrect(x, y, a+1.8, b+1.8, a+6.2, b+6.2, .8) for a in (3, 13) for b in (3, 13))
+def clock(x, y):
+    ring = circ(x, y, 12, 12, 10.2) and not circ(x, y, 12, 12, 8.4)
+    return ring or seg(x, y, 12, 6.4, 12, 12.4, .95) or seg(x, y, 12, 12.4, 16, 14.6, .95)
+def search(x, y):
+    return (circ(x, y, 10, 10, 7.6) and not circ(x, y, 10, 10, 5.7)) or seg(x, y, 15.6, 15.6, 20.4, 20.4, 1.35)
+
+def raster(f):
+    out = []
+    for j in range(N):
+        for i in range(N):
+            c = sum(f(i+(u+.5)/SS, j+(v+.5)/SS) for u in range(SS) for v in range(SS))
+            out.append(round(255*c/(SS*SS)))
+    return out
+
+def dump(vals):
+    return "\n".join("    " + ",".join(map(str, vals[k:k+24])) + "," for k in range(0, len(vals), 24))
+
+raw = open(sys.argv[1], 'rb').read(); assert len(raw) == 110*110
+L = 72; logo = []
+for j in range(L):
+    for i in range(L):
+        s = [raw[int((j+(v+.5)/4)*110/L)*110 + int((i+(u+.5)/4)*110/L)] for u in range(4) for v in range(4)]
+        logo.append(round(sum(s)/16))
+with open(sys.argv[2], 'w', newline='\n') as o:
+    o.write("/* Generated by genera_icone_home.py: 8 bit alpha masks. Do not edit. */\n")
+    o.write(f"#define NYX_ICON_SIZE {N}\n#define NYX_LOGO_SIZE {L}\n\n")
+    o.write("static const unsigned char nyx_icons[][NYX_ICON_SIZE*NYX_ICON_SIZE] = {\n")
+    for f in (play, music, covers, plist, folder, sliders, gear,
+              shuffle, repeat, repeat_one, heart, heart_full, wave,
+              chevron, check, artist, album, genre, clock, search):
+        o.write(f"  {{ /* {f.__name__} */\n{dump(raster(f))}\n  }},\n")
+    o.write("};\n\nstatic const unsigned char nyx_logo[NYX_LOGO_SIZE*NYX_LOGO_SIZE] = {\n" + dump(logo) + "\n};\n")
