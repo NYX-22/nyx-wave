@@ -6,7 +6,7 @@
 
 [Italiano](README.it.md) · Based on [Rockbox](https://www.rockbox.org) · GPL v2 or later
 
-<img src="Immagini/nyx-wave.png" width="760" alt="NYX Wave: home, now playing, library, equalizer and settings, in light and dark themes">
+<img src="Immagini/nyx-wave-en.png" width="860" alt="NYX Wave in its light and dark themes (illustration with real screens)">
 
 </div>
 
@@ -22,16 +22,28 @@ NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that fee
 - **Menu twice** takes you Home from anywhere
 - **Apple's original firmware stays** on the iPod: hold Menu while it starts
 
+## Screens
+
+<div align="center">
+
+<img src="Immagini/demo-en.gif" width="300" alt="Animation: recent albums, now playing, covers and equalizer">
+
+<img src="Immagini/schermate-en.png" width="860" alt="Home, albums, settings, now playing, equalizer and covers">
+
+</div>
+
+Screens come from the Rockbox simulator, with invented artists and albums.
+
 ## Install
 
 > [!WARNING]
-> The installer has been tested on virtual disks, not yet on a range of real iPods. Keep a copy of your music.
+> Tested on virtual disks and on one real iPod Video (30 GB). Other sizes have not been tried yet, so keep a copy of your music.
 
-1. Download **NYX Wave Installer** from the Releases page (Windows 10 or 11, 64-bit).
+1. Download **NYX Wave Installer** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 or 11, 64-bit).
 2. Connect the iPod and open the installer.
 3. Press **Installa NYX Wave**.
 
-<img src="Immagini/installer.png" width="760" alt="The installer's screens">
+<img src="Immagini/installatore.png" width="860" alt="The installer's screens">
 
 It recognises the iPod, saves a copy of its system partition on the PC, copies NYX Wave and installs the Rockbox 4.0 bootloader. It reads back what it writes, and undoes the change if something does not match. If the iPod is formatted for Mac it offers to convert it: **this erases the music**, so it asks first. NYX Wave can be removed from the same program.
 

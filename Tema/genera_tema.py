@@ -37,7 +37,7 @@ SBS = '''%wd
 %Vl(bar,47,219,206,15,4)%Vf(@DIM)%Vb(@BAR)
 %s%al%?ia<%ia|%?iA<%iA|%d(2)>>
 %Vl(bar,256,212,48,15,4)%Vf(@DIM)%Vb(@BAR)
-%ar%?mp<|-%pr|Pausa|-%pr|-%pr>
+%ar%?mp<|-%pr|%Sx(Pause)|-%pr|-%pr>
 '''
 WPS = '''%wd
 %Fl(2,12-Inter-SemiBold.fnt)
@@ -46,7 +46,7 @@ WPS = '''%wd
 %Fl(6,12-Inter-Medium.fnt)
 %?C<%Vd(art)|%Vd(noart)>
 %V(14,9,150,15,2)%Vf(@DIM)%Vb(@BG)
-%al%?mp<|%pp di %pe|In pausa|%pp di %pe|%pp di %pe>
+%al%?mp<|%pp / %pe|%Sx(Pause)|%pp / %pe|%pp / %pe>
 %V(188,9,122,15,2)%Vf(@DIM)%Vb(@BG)
 %ar%?mh<HOLD  >%cH:%cM  %bl%%
 %Vl(art,14,34,144,144,-)%Vf(@TXT)%Vb(@BG)

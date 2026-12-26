@@ -7600,6 +7600,23 @@ index 0000000000..dbf9e2935b
 +const unsigned char *nyx_logo_mask(void);
 +
 +#endif /* _NYX_UI_H_ */
+diff --git a/apps/playback.c b/apps/playback.c
+index 3b8ad021db..1ad0fa88f0 100644
+--- a/apps/playback.c
++++ b/apps/playback.c
+@@ -1097,6 +1097,12 @@ static void audio_reset_buffer(void)
+         core_free(audiobuf_handle);
+         audiobuf_handle = 0;
+     }
++#ifdef HAVE_TAGCACHE
++    /* NYX Wave: the memory comes back when the database has been written */
++    while (tagcache_holds_memory() && core_allocatable() <
++           pcmbuf_size_reqd() + scratch_mem_size() + AUDIO_BUFFER_RESERVE)
++        sleep(HZ/10);
++#endif
+     if (core_allocatable() < pcmbuf_size_reqd())
+         talk_buffer_set_policy(TALK_BUFFER_LOOSE); /* back off voice buffer */
+     audiobuf_handle = core_alloc_maximum(&filebuflen, &ops);
 diff --git a/apps/playlist_viewer.c b/apps/playlist_viewer.c
 index 8be3207806..3c180bf5a2 100644
 --- a/apps/playlist_viewer.c
@@ -9118,10 +9135,39 @@ index 20b311eae5..9204420f8f 100644
                    qs_is_changed, qs_set_default),
     OFFON_SETTING(0, shortcuts_replaces_qs, LANG_USE_SHORTCUTS_INSTEAD_OF_QS,
 diff --git a/apps/tagcache.c b/apps/tagcache.c
-index bc9030d94d..5091b84d83 100644
+index bc9030d94d..e736f8c9bb 100644
 --- a/apps/tagcache.c
 +++ b/apps/tagcache.c
-@@ -2295,7 +2295,7 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
+@@ -778,6 +778,14 @@ static bool do_timed_yield(void)
+ }
+ #endif /* __PCTOOL__ */
+ 
++#define TEMPBUF_AUDIO_RESERVE (2 * 1024 * 1024)
++
++/* True while the database holds (nearly) all the free memory */
++bool tagcache_holds_memory(void)
++{
++    return tempbuf_size > 0;
++}
++
+ static void allocate_tempbuf(void)
+ {
+     /* Yeah, malloc would be really nice now :) */
+@@ -796,6 +804,13 @@ static void allocate_tempbuf(void)
+     if (tempbuf_handle > 0)
+     {
+         tempbuf = core_get_data(tempbuf_handle);
++#ifndef PLUGIN
++        /* NYX Wave: leave room for playback, or starting a track while the
++         * database is being written finds no memory and panics */
++        if (size > 3 * TEMPBUF_AUDIO_RESERVE &&
++            core_shrink(tempbuf_handle, tempbuf, size - TEMPBUF_AUDIO_RESERVE))
++            size -= TEMPBUF_AUDIO_RESERVE;
++#endif
+         tempbuf_size = size;
+     }
+ #endif /* __PCTOOL__ */
+@@ -2295,7 +2310,7 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
      char tracknumfix[3];
      int offset = 0;
      int path_length = strlen(path);
@@ -9130,7 +9176,7 @@ index bc9030d94d..5091b84d83 100644
      bool has_grouping;
  
      DB_LOG("file", path);
-@@ -2386,8 +2386,9 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
+@@ -2386,8 +2401,9 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
      entry.tag_offset[tag_mtime] = mtime;
  
      /* String tags. */
@@ -9142,7 +9188,7 @@ index bc9030d94d..5091b84d83 100644
      has_grouping = id3.grouping != NULL
          && strlen(id3.grouping) > 0;
  
-@@ -2399,13 +2400,13 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
+@@ -2399,13 +2415,13 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
      ADD_TAG(entry, tag_composer, &id3.composer);
      ADD_TAG(entry, tag_comment, &id3.comment);
      ADD_TAG(entry, tag_albumartist, &id3.albumartist);
@@ -9159,7 +9205,7 @@ index bc9030d94d..5091b84d83 100644
      }
      if (has_grouping)
      {
-@@ -2429,13 +2430,13 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
+@@ -2429,13 +2445,13 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
      write_item(id3.composer);
      write_item(id3.comment);
      write_item(id3.albumartist);
@@ -9176,7 +9222,7 @@ index bc9030d94d..5091b84d83 100644
      }
      if (has_grouping)
      {
-@@ -3480,6 +3481,14 @@ static bool commit(void)
+@@ -3480,6 +3496,14 @@ static bool commit(void)
  
          allocate_tempbuf();
      }
@@ -9191,7 +9237,7 @@ index bc9030d94d..5091b84d83 100644
  #endif /* HAVE_DIRCACHE */
  
  #ifdef HAVE_TC_RAMCACHE
-@@ -3615,14 +3624,30 @@ commit_error:
+@@ -3615,14 +3639,30 @@ commit_error:
          free_tempbuf();
          dircache_resume();
      }
@@ -9222,7 +9268,7 @@ index bc9030d94d..5091b84d83 100644
      tc_stat.ready_state = TC_READYSTATE_VERIFYING;
      if (check_all_headers())
          tc_stat.ready_state = TC_READYSTATE_READY;
-@@ -5395,6 +5420,23 @@ static void tagcache_thread(void)
+@@ -5395,6 +5435,23 @@ static void tagcache_thread(void)
                  check_done = false;
                  /* fallthrough */
              case SYS_TIMEOUT:
@@ -9247,14 +9293,15 @@ index bc9030d94d..5091b84d83 100644
                      break ;
  
 diff --git a/apps/tagcache.h b/apps/tagcache.h
-index 69b903a976..d71bb26464 100644
+index 69b903a976..e0770be852 100644
 --- a/apps/tagcache.h
 +++ b/apps/tagcache.h
-@@ -174,6 +174,7 @@ const char* tagcache_tag_to_str(int tag);
+@@ -174,6 +174,8 @@ const char* tagcache_tag_to_str(int tag);
  bool tagcache_find_index(struct tagcache_search *tcs, const char *filename);
  bool tagcache_check_clauses(struct tagcache_search *tcs,
                              struct tagcache_search_clause **clause, int count);
 +int tagcache_get_commits(void);
++bool tagcache_holds_memory(void);
  bool tagcache_search(struct tagcache_search *tcs, int tag);
  void tagcache_search_set_uniqbuf(struct tagcache_search *tcs,
                                   void *buffer, long length);
