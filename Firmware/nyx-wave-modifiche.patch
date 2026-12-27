@@ -9818,6 +9818,26 @@ index 4fa0991c59..ca6a96be3d 100644
  #ifndef MAX_FONT_SIZE
  #if LCD_HEIGHT > 64
  #if MEMORYSIZE > 2
+diff --git a/firmware/target/arm/usb-drv-arc.c b/firmware/target/arm/usb-drv-arc.c
+index fa6faab524..fec5008030 100644
+--- a/firmware/target/arm/usb-drv-arc.c
++++ b/firmware/target/arm/usb-drv-arc.c
+@@ -489,9 +489,14 @@ static void init_endpoint(int ep, int type, int mps) {
+             mps = usb_drv_port_speed() ? 512 : 64;
+         }
+     }
+-    if(type == USB_ENDPOINT_XFER_ISOC)
++    if(type == USB_ENDPOINT_XFER_ISOC) {
+         /* FIXME: we can adjust the number of packets per frame, currently use one */
+         qh->max_pkt_length = mps << QH_MAX_PKT_LEN_POS | QH_ZLT_SEL | 1 << QH_MULT_POS;
++        /* After reset the controller may hold interrupts back for 8 microframes
++         * (1 ms), as long as the interval between two audio packets: too late
++         * to arm the endpoint for the next one. */
++        REG_USBCMD = (REG_USBCMD & ~USBCMD_ITC) | USBCMD_ITC_2_MICRO_FRM;
++    }
+     else
+         qh->max_pkt_length = mps << QH_MAX_PKT_LEN_POS | QH_ZLT_SEL;
+ 
 diff --git a/firmware/target/hosted/sdl/button-sdl.c b/firmware/target/hosted/sdl/button-sdl.c
 index a329bb6fc1..66296a0533 100644
 --- a/firmware/target/hosted/sdl/button-sdl.c
@@ -9842,6 +9862,140 @@ index a329bb6fc1..66296a0533 100644
  #endif
          return;
      case USB_KEY:
+diff --git a/firmware/usbstack/usb_audio.c b/firmware/usbstack/usb_audio.c
+index 769db83623..6fbe3c0188 100644
+--- a/firmware/usbstack/usb_audio.c
++++ b/firmware/usbstack/usb_audio.c
+@@ -353,7 +353,8 @@ bool usb_audio_playing = false;
+ int tmp_saved_vol;
+ 
+ /* buffers used for usb, queuing and playback */
+-static unsigned char *rx_buffer;
++static unsigned char *rx_buffer; /* two halves of REAL_BUF_SIZE bytes */
++static int rx_half; /* the half the controller is filling */
+ int rx_buffer_handle;
+ /* buffer size */
+ static int rx_buf_size[NR_BUFFERS]; // only used for debug screen counter now
+@@ -521,7 +522,8 @@ int usb_audio_request_buf(void)
+     audio_stop();
+ 
+     // attempt to allocate the receive buffers
+-    rx_buffer_handle = core_alloc(REAL_BUF_SIZE);
++    // (room to align it: it must not share cache lines with other data)
++    rx_buffer_handle = core_alloc(2*REAL_BUF_SIZE + 31);
+     if (rx_buffer_handle < 0)
+     {
+         alloc_failed = true;
+@@ -535,7 +537,14 @@ int usb_audio_request_buf(void)
+         core_pin(rx_buffer_handle);
+ 
+         // get the pointer to the actual buffer location
+-        rx_buffer = core_get_data(rx_buffer_handle);
++        rx_buffer = (unsigned char *)ALIGN_UP((uintptr_t)core_get_data(rx_buffer_handle), 32);
++#if CONFIG_USBOTG == USBOTG_ARC && defined(CPU_PP502x)
++        /* The ARC controller writes straight to RAM and its driver does no
++         * cache maintenance: through the cache we would keep reading old
++         * packets. Drop the cached lines, then only use the uncached alias. */
++        commit_discard_dcache();
++        rx_buffer = UNCACHED_ADDR(rx_buffer);
++#endif
+     }
+ 
+     dsp_buf_handle = core_alloc(NR_BUFFERS * REAL_DSP_BUF_SIZE);
+@@ -681,17 +690,8 @@ static void playback_audio_get_more(const void **start, size_t *size)
+     *size = dsp_buf_size[rx_play_idx];
+     rx_play_idx = (rx_play_idx + 1) % NR_BUFFERS;
+ 
+-    /* if usb RX buffers had overflowed, we can start to receive again
+-     * guard against IRQ to avoid race with completion usb completion (although
+-     * this function is probably running in IRQ context anyway) */
+-    int oldlevel = disable_irq_save();
+-    if(usb_rx_overflow)
+-    {
+-        logf("usbaudio: recover usb rx overflow");
+-        usb_rx_overflow = false;
+-        usb_drv_recv_nonblocking(EP_ISO_OUT, rx_buffer, BUFFER_SIZE);
+-    }
+-    restore_irq(oldlevel);
++    /* reception never stops, so there is nothing to restart here */
++    usb_rx_overflow = false;
+ }
+ 
+ static void usb_audio_start_playback(void)
+@@ -728,6 +728,7 @@ static void usb_audio_start_playback(void)
+     mixer_set_frequency(hw_freq_sampr[as_playback_freq_idx]);
+     mixer_channel_set_amplitude(PCM_MIXER_CHAN_USBAUDIO, MIX_AMP_UNITY);
+ 
++    rx_half = 0;
+     usb_drv_recv_nonblocking(EP_ISO_OUT, rx_buffer, BUFFER_SIZE);
+ }
+ 
+@@ -1326,11 +1327,28 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
+              * returning without re-arming the endpoint stops reception
+              * until the stream is restarted. */
+             int oldlevel = disable_irq_save();
+-            usb_drv_recv_nonblocking(EP_ISO_OUT, rx_buffer, BUFFER_SIZE);
++            usb_drv_recv_nonblocking(EP_ISO_OUT, rx_buffer + rx_half*REAL_BUF_SIZE, BUFFER_SIZE);
+             restore_irq(oldlevel);
+             return true;
+         }
+ 
++        /* A packet comes every millisecond and is lost if the endpoint is not
++         * armed by then: arm the other half before spending time on the DSP. */
++        unsigned char *packet = rx_buffer + rx_half*REAL_BUF_SIZE;
++        rx_half ^= 1;
++        int irqlevel = disable_irq_save();
++        usb_drv_recv_nonblocking(EP_ISO_OUT, rx_buffer + rx_half*REAL_BUF_SIZE, BUFFER_SIZE);
++        restore_irq(irqlevel);
++
++        /* All queue slots taken: drop this packet. Filling the last slot would
++         * make the full queue look empty to playback_audio_get_more(). */
++        if ((rx_usb_idx + 1) % NR_BUFFERS == rx_play_idx)
++        {
++            logf("usbaudio: rx overflow");
++            usb_rx_overflow = true;
++            return true;
++        }
++
+         /* store length, queue buffer */
+         rx_buf_size[rx_usb_idx] = length;
+ 
+@@ -1340,7 +1358,7 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
+         // process through DSP right away!
+         struct dsp_buffer src;
+         src.remcount = length/4; // in samples
+-        src.pin[0] = rx_buffer;
++        src.pin[0] = packet;
+         src.proc_mask = 0;
+ 
+         struct dsp_buffer dst;
+@@ -1355,17 +1373,6 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
+ 
+         /* guard against IRQ to avoid race with completion audio completion */
+         int oldlevel = disable_irq_save();
+-        /* setup a new transaction except if we ran out of buffers */
+-        if(rx_usb_idx != rx_play_idx)
+-        {
+-            logf("usbaudio: new transaction");
+-            usb_drv_recv_nonblocking(EP_ISO_OUT, rx_buffer, BUFFER_SIZE);
+-        }
+-        else
+-        {
+-            logf("usbaudio: rx overflow");
+-            usb_rx_overflow = true;
+-        }
+         /* if audio underflowed and prebuffering is done, restart audio */
+         if(playback_audio_underflow && prebuffering_done())
+         {
+@@ -1466,7 +1473,7 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
+ 
+ struct usb_class_driver usb_cdrv_audio = {
+     .needs_exclusive_storage = false,
+-    .needs_cpu_boost = false,
++    .needs_cpu_boost = true, /* the DSP runs for every packet, in the USB interrupt */
+     .config = 1,
+     .ep_allocs_size = ARRAYLEN(ep_allocs),
+     .ep_allocs = ep_allocs,
 diff --git a/firmware/usbstack/usb_core.c b/firmware/usbstack/usb_core.c
 index cacd99cff4..9a802d58e9 100644
 --- a/firmware/usbstack/usb_core.c
