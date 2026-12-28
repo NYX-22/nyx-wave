@@ -12,15 +12,46 @@
 
 ## What it is
 
-NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that feels current, without giving up what makes Rockbox great: it plays FLAC, ALAC, Opus, Ogg, MP3 and AAC, and you copy music by drag and drop, no iTunes needed.
+NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that feels current, without giving up what makes Rockbox great: it plays FLAC, ALAC, Opus, Ogg, MP3, AAC and [more](#supported-audio-formats), and you copy music by drag and drop, no iTunes needed.
 
 - **Home with recent albums** — pick up exactly where you left off
 - **Light and dark themes**, one consistent design across the menus
 - **15-band equalizer** with a live curve, plus 8 ready-made sound styles
+- **Headphone correction**: load an [AutoEq](https://autoeq.app) profile for your headphones and switch it on or off at any time
+- **Bit-perfect mode**: 16-bit files up to 48 kHz reach the audio chip without any processing
+- **Shuffle by album**: random albums, each one whole and in order
 - **Library that builds and updates itself**, grouped by album artist
 - **Quick controls while playing**: shuffle, repeat, favourites, sound, queue
 - **Menu twice** takes you Home from anywhere
 - **Apple's original firmware stays** on the iPod: hold Menu while it starts
+
+## Supported audio formats
+
+| Type | Format | Extensions |
+|---|---|---|
+| Lossless | FLAC | `.flac` |
+|  | ALAC (Apple Lossless) | `.m4a` |
+|  | APE (Monkey's Audio) | `.ape` `.mac` |
+|  | WavPack | `.wv` |
+| Uncompressed | WAV | `.wav` |
+|  | AIFF | `.aiff` `.aif` |
+|  | Wave64 | `.w64` |
+| Lossy | MP3 | `.mp3` |
+|  | MP1 and MP2 | `.mp1` `.mp2` `.mpa` |
+|  | AAC and HE-AAC | `.m4a` `.m4b` `.mp4` `.aac` |
+|  | Ogg Vorbis | `.ogg` `.oga` |
+|  | Opus | `.opus` |
+|  | WMA and WMA Pro | `.wma` `.asf` |
+
+Files above 48 kHz or 16 bits do play, but they are converted: the output goes up to 48 kHz and 16 bits. DRM-protected files cannot be played.
+
+## Headphone correction
+
+1. On [autoeq.app](https://autoeq.app) pick your headphones and download a parametric profile in the EqualizerAPO format (a `.txt` file).
+2. Copy it to `.rockbox/headphones` on the iPod. Create the folder if it is not there.
+3. On the iPod open **Audio → Sound → Headphone EQ** and choose it.
+
+It is separate from the equalizer, and it remembers your profile when you switch it off. Bit-perfect mode leaves out both.
 
 ## Screens
 

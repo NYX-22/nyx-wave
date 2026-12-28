@@ -1,14 +1,15 @@
 diff --git a/apps/SOURCES b/apps/SOURCES
-index cf7cc0f9ed..aa6f32abbb 100644
+index cf7cc0f9ed..c4a0a52e4e 100644
 --- a/apps/SOURCES
 +++ b/apps/SOURCES
-@@ -50,6 +50,16 @@ playlist_catalog.c
+@@ -50,6 +50,17 @@ playlist_catalog.c
  playlist_viewer.c
  plugin.c
  root_menu.c
 +#if defined(IPOD_VIDEO)
 +nyx_audio.c
 +nyx_eq.c
++nyx_headphones.c
 +nyx_home.c
 +nyx_list.c
 +nyx_playing.c
@@ -905,7 +906,7 @@ index 787d930468..9dfe4c06d4 100644
          case CONTEXT_SETTINGS_TIME:
          case CONTEXT_SETTINGS:
 diff --git a/apps/lang/english.lang b/apps/lang/english.lang
-index 20357b447c..167dad97a1 100644
+index 20357b447c..229c45013d 100644
 --- a/apps/lang/english.lang
 +++ b/apps/lang/english.lang
 @@ -92,13 +92,13 @@
@@ -962,7 +963,7 @@ index 20357b447c..167dad97a1 100644
    </voice>
  </phrase>
  <phrase>
-@@ -17330,3 +17327,843 @@
+@@ -17330,3 +17327,983 @@
      ipod6g,ipodnano4g: "Click wheel side"
    </voice>
  </phrase>
@@ -1806,8 +1807,148 @@ index 20357b447c..167dad97a1 100644
 +    *: "Almost done"
 +  </voice>
 +</phrase>
++<phrase>
++  id: LANG_NYX_SHUFFLE_ALBUMS
++  desc: item of the music list: whole albums, in random order
++  user: core
++  <source>
++    *: "Shuffle Albums"
++  </source>
++  <dest>
++    *: "Shuffle Albums"
++  </dest>
++  <voice>
++    *: "Shuffle Albums"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_CARD
++  desc: audio screen, headphone correction, must be short
++  user: core
++  <source>
++    *: "Headphone EQ"
++  </source>
++  <dest>
++    *: "Headphone EQ"
++  </dest>
++  <voice>
++    *: "Headphone EQ"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_TITLE
++  desc: title of the list of headphone profiles
++  user: core
++  <source>
++    *: "Headphone correction"
++  </source>
++  <dest>
++    *: "Headphone correction"
++  </dest>
++  <voice>
++    *: "Headphone correction"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_ON
++  desc: headphone correction, in its list
++  user: core
++  <source>
++    *: "Correction: on"
++  </source>
++  <dest>
++    *: "Correction: on"
++  </dest>
++  <voice>
++    *: "Correction: on"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_OFF
++  desc: headphone correction, in its list
++  user: core
++  <source>
++    *: "Correction: off"
++  </source>
++  <dest>
++    *: "Correction: off"
++  </dest>
++  <voice>
++    *: "Correction: off"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_CHOOSE
++  desc: headphone correction without a profile
++  user: core
++  <source>
++    *: "Choose a profile first"
++  </source>
++  <dest>
++    *: "Choose a profile first"
++  </dest>
++  <voice>
++    *: "Choose a profile first"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_BAD
++  desc: headphone profile that cannot be used
++  user: core
++  <source>
++    *: "This profile cannot be read"
++  </source>
++  <dest>
++    *: "This profile cannot be read"
++  </dest>
++  <voice>
++    *: "This profile cannot be read"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_NONE
++  desc: there are no headphone profiles
++  user: core
++  <source>
++    *: "No profiles. Get yours from autoeq.app and copy it to .rockbox/headphones"
++  </source>
++  <dest>
++    *: "No profiles. Get yours from autoeq.app and copy it to .rockbox/headphones"
++  </dest>
++  <voice>
++    *: "No profiles. Get yours from autoeq.app and copy it to .rockbox/headphones"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_BIT_PERFECT
++  desc: audio setting: nothing changes the samples
++  user: core
++  <source>
++    *: "Bit-perfect"
++  </source>
++  <dest>
++    *: "Bit-perfect"
++  </dest>
++  <voice>
++    *: "Bit-perfect"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_BIT_PERFECT_HINT
++  desc: audio screen, while bit-perfect is on
++  user: core
++  <source>
++    *: "Bit-perfect: equalizer and effects are left out"
++  </source>
++  <dest>
++    *: "Bit-perfect: equalizer and effects are left out"
++  </dest>
++  <voice>
++    *: "Bit-perfect: equalizer and effects are left out"
++  </voice>
++</phrase>
 diff --git a/apps/lang/italiano.lang b/apps/lang/italiano.lang
-index daea861086..8473cec2db 100644
+index daea861086..6178508923 100644
 --- a/apps/lang/italiano.lang
 +++ b/apps/lang/italiano.lang
 @@ -287,10 +287,10 @@
@@ -1869,7 +2010,7 @@ index daea861086..8473cec2db 100644
    </voice>
  </phrase>
  <phrase>
-@@ -17260,3 +17257,843 @@
+@@ -17260,3 +17257,983 @@
      ipod6g,ipodnano4g: "Lato della ghiera"
    </voice>
  </phrase>
@@ -2713,6 +2854,146 @@ index daea861086..8473cec2db 100644
 +    *: "Quasi pronta"
 +  </voice>
 +</phrase>
++<phrase>
++  id: LANG_NYX_SHUFFLE_ALBUMS
++  desc: item of the music list: whole albums, in random order
++  user: core
++  <source>
++    *: "Shuffle Albums"
++  </source>
++  <dest>
++    *: "Album in ordine casuale"
++  </dest>
++  <voice>
++    *: "Album in ordine casuale"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_CARD
++  desc: audio screen, headphone correction, must be short
++  user: core
++  <source>
++    *: "Headphone EQ"
++  </source>
++  <dest>
++    *: "Corr. cuffie"
++  </dest>
++  <voice>
++    *: "Corr. cuffie"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_TITLE
++  desc: title of the list of headphone profiles
++  user: core
++  <source>
++    *: "Headphone correction"
++  </source>
++  <dest>
++    *: "Correzione cuffie"
++  </dest>
++  <voice>
++    *: "Correzione cuffie"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_ON
++  desc: headphone correction, in its list
++  user: core
++  <source>
++    *: "Correction: on"
++  </source>
++  <dest>
++    *: "Correzione: attiva"
++  </dest>
++  <voice>
++    *: "Correzione: attiva"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_OFF
++  desc: headphone correction, in its list
++  user: core
++  <source>
++    *: "Correction: off"
++  </source>
++  <dest>
++    *: "Correzione: disattivata"
++  </dest>
++  <voice>
++    *: "Correzione: disattivata"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_CHOOSE
++  desc: headphone correction without a profile
++  user: core
++  <source>
++    *: "Choose a profile first"
++  </source>
++  <dest>
++    *: "Scegli prima un profilo"
++  </dest>
++  <voice>
++    *: "Scegli prima un profilo"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_BAD
++  desc: headphone profile that cannot be used
++  user: core
++  <source>
++    *: "This profile cannot be read"
++  </source>
++  <dest>
++    *: "Questo profilo non si può leggere"
++  </dest>
++  <voice>
++    *: "Questo profilo non si può leggere"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_HP_NONE
++  desc: there are no headphone profiles
++  user: core
++  <source>
++    *: "No profiles. Get yours from autoeq.app and copy it to .rockbox/headphones"
++  </source>
++  <dest>
++    *: "Nessun profilo. Scarica il tuo da autoeq.app e copialo in .rockbox/headphones"
++  </dest>
++  <voice>
++    *: "Nessun profilo. Scarica il tuo da autoeq.app e copialo in .rockbox/headphones"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_BIT_PERFECT
++  desc: audio setting: nothing changes the samples
++  user: core
++  <source>
++    *: "Bit-perfect"
++  </source>
++  <dest>
++    *: "Bit-perfect"
++  </dest>
++  <voice>
++    *: "Bit-perfect"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_BIT_PERFECT_HINT
++  desc: audio screen, while bit-perfect is on
++  user: core
++  <source>
++    *: "Bit-perfect: equalizer and effects are left out"
++  </source>
++  <dest>
++    *: "Bit-perfect: equalizzatore ed effetti esclusi"
++  </dest>
++  <voice>
++    *: "Bit-perfect: equalizzatore ed effetti esclusi"
++  </voice>
++</phrase>
 diff --git a/apps/main.c b/apps/main.c
 index a848f30b22..bcc385ae8b 100644
 --- a/apps/main.c
@@ -3173,10 +3454,10 @@ index c93894c524..a305358ecf 100644
 +#endif
 diff --git a/apps/nyx_audio.c b/apps/nyx_audio.c
 new file mode 100755
-index 0000000000..73e4f1650d
+index 0000000000..45fcda3319
 --- /dev/null
 +++ b/apps/nyx_audio.c
-@@ -0,0 +1,758 @@
+@@ -0,0 +1,786 @@
 +/***************************************************************************
 + * NYX Wave: the audio section, all on one screen.
 + *
@@ -3202,6 +3483,8 @@ index 0000000000..73e4f1650d
 +#include "audio.h"
 +#include "channel_mode.h"
 +#include "crossfeed.h"
++#include "dsp_core.h"
++#include "playback.h"
 +#include "font.h"
 +#include "lang.h"
 +#include "lcd.h"
@@ -3216,6 +3499,7 @@ index 0000000000..73e4f1650d
 +#include "viewport.h"
 +#include "nyx_audio.h"
 +#include "nyx_eq.h"
++#include "nyx_headphones.h"
 +#include "nyx_sound.h"
 +#include "nyx_ui.h"
 +
@@ -3230,7 +3514,7 @@ index 0000000000..73e4f1650d
 +
 +enum page { PAGE_TONE = 0, PAGE_EQ, PAGE_SPACE, PAGE_EFFECTS, PAGE_COUNT };
 +enum kind { K_SETTING = 0, K_VOLUME, K_LIMIT, K_STYLE, K_WIDTH, K_TIMESTRETCH,
-+            K_BASS_CUTOFF, K_TREBLE_CUTOFF };
++            K_BASS_CUTOFF, K_TREBLE_CUTOFF, K_HEADPHONES };
 +
 +static const int tab_names[PAGE_COUNT] = {
 +    LANG_NYX_TAB_TONE, LANG_EQUALIZER, LANG_NYX_TAB_SPACE, LANG_NYX_TAB_EFFECTS
@@ -3262,6 +3546,7 @@ index 0000000000..73e4f1650d
 +    { LANG_BASS,                &global_settings.bass, K_SETTING, NULL },
 +    { LANG_TREBLE,              &global_settings.treble, K_SETTING, NULL },
 +    { LANG_NYX_STYLES,          NULL, K_STYLE, NULL },
++    { LANG_NYX_HP_CARD,         NULL, K_HEADPHONES, NULL },
 +    { LANG_NYX_BASS_FREQ,       &global_settings.bass_cutoff, K_BASS_CUTOFF, NULL },
 +    { LANG_NYX_TREBLE_FREQ,     &global_settings.treble_cutoff, K_TREBLE_CUTOFF, NULL },
 +    { LANG_NYX_VOLUME_LIMIT,    &global_settings.volume_limit, K_LIMIT, NULL },
@@ -3288,6 +3573,7 @@ index 0000000000..73e4f1650d
 +    { LANG_NYX_AFR,             &global_settings.afr_enabled, K_SETTING, NULL },
 +    { LANG_TIMESTRETCH,         &global_settings.timestretch_enabled, K_TIMESTRETCH, NULL },
 +    { LANG_DITHERING,           &global_settings.dithering_enabled, K_SETTING, NULL },
++    { LANG_NYX_BIT_PERFECT,     &global_settings.bit_perfect, K_SETTING, NULL },
 +};
 +
 +static const struct {
@@ -3314,7 +3600,7 @@ index 0000000000..73e4f1650d
 +static void get_range(const struct control *c, int *min, int *max, int *step)
 +{
 +    *min = *max = *step = 0;
-+    if (c->kind == K_STYLE)
++    if (c->kind == K_STYLE || c->kind == K_HEADPHONES)
 +        return;
 +    if (c->kind == K_LIMIT)
 +    {
@@ -3358,7 +3644,7 @@ index 0000000000..73e4f1650d
 +/* Position in the range, so for a table the position in it */
 +static int get_value(const struct control *c)
 +{
-+    if (c->kind == K_STYLE)
++    if (c->kind == K_STYLE || c->kind == K_HEADPHONES)
 +        return 0;
 +    if (c->kind == K_LIMIT)
 +        return global_settings.volume_limit;
@@ -3455,11 +3741,11 @@ index 0000000000..73e4f1650d
 +static void reset(const struct control *c)
 +{
 +    /* a jump of the volume could hurt */
-+    if (c->kind == K_VOLUME || c->kind == K_STYLE)
++    if (c->kind == K_VOLUME || c->kind == K_STYLE || c->kind == K_HEADPHONES)
 +        return;
 +    if (c->kind == K_LIMIT)
 +    {
-+        put_value(c, sound_max(SOUND_VOLUME));
++        put_value(c, 0);
 +        return;
 +    }
 +
@@ -3500,6 +3786,8 @@ index 0000000000..73e4f1650d
 +    {
 +        case K_STYLE:
 +            return nyx_sound_style_name();
++        case K_HEADPHONES:
++            return nyx_headphones_name(buf, size);
 +        case K_LIMIT:
 +            format_sound_value(buf, size, SOUND_VOLUME, value);
 +            return trim(buf);
@@ -3758,7 +4046,8 @@ index 0000000000..73e4f1650d
 +    }
 +
 +    nyx_draw_text(10, HINT_Y, LCD_WIDTH - 20,
-+                  str(!in_page ? LANG_NYX_AUDIO_HINT_TABS :
++                  str(global_settings.bit_perfect ? LANG_NYX_BIT_PERFECT_HINT :
++                      !in_page ? LANG_NYX_AUDIO_HINT_TABS :
 +                      page == PAGE_EQ ? LANG_NYX_EQ_HINT : LANG_NYX_AUDIO_HINT),
 +                  nyx_font_text, k.muted);
 +    lcd_update();
@@ -3802,6 +4091,17 @@ index 0000000000..73e4f1650d
 +    nyx_eq_reload();
 +    enter(vp);
 +    return usb;
++}
++
++/* What is left out of the sound chain depends on the setting itself, also
++ * the tone controls, that are in the chip */
++void nyx_audio_bit_perfect(bool on)
++{
++    dsp_set_bit_perfect(on);
++    sound_set_bass(global_settings.bass);
++    sound_set_treble(global_settings.treble);
++    audio_set_playback_frequency(global_settings.play_frequency);
++    audio_set_crossfade(global_settings.crossfade);
 +}
 +
 +static bool open_eq;
@@ -3867,6 +4167,8 @@ index 0000000000..73e4f1650d
 +                    nyx_eq_next_value();
 +                else if (c->kind == K_STYLE)
 +                    usb = run_apart(nyx_sound_styles, &vp);
++                else if (c->kind == K_HEADPHONES)
++                    usb = run_apart(nyx_headphones_screen, &vp);
 +                else if (!move_card(1))
 +                {
 +                    selected[page] = 0;
@@ -3924,6 +4226,13 @@ index 0000000000..73e4f1650d
 +            else
 +                usb = run_apart(nyx_sound_styles, &vp);
 +        }
++        else if (c->kind == K_HEADPHONES)
++        {   /* on and off at once, the profile is chosen from the list */
++            if (nyx_headphones_enable(dir > 0))
++                changed = true;
++            else
++                usb = run_apart(nyx_headphones_screen, &vp);
++        }
 +        else
 +            turn(c, dir, repeated);
 +    }
@@ -3937,18 +4246,23 @@ index 0000000000..73e4f1650d
 +}
 diff --git a/apps/nyx_audio.h b/apps/nyx_audio.h
 new file mode 100755
-index 0000000000..198651e499
+index 0000000000..d01263fdde
 --- /dev/null
 +++ b/apps/nyx_audio.h
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,15 @@
 +/* NYX Wave: the audio section, all on one screen. GPL version 2 or later. */
 +#ifndef _NYX_AUDIO_H_
 +#define _NYX_AUDIO_H_
++
++#include <stdbool.h>
 +
 +/* Runs the screen, returns 1 if USB was connected */
 +int nyx_audio_screen(void);
 +/* The same, but starts in the equalizer */
 +int nyx_audio_screen_eq(void);
++
++/* Applies the setting "bit perfect", that must already have its new value */
++void nyx_audio_bit_perfect(bool on);
 +
 +#endif /* _NYX_AUDIO_H_ */
 diff --git a/apps/nyx_eq.c b/apps/nyx_eq.c
@@ -4487,6 +4801,312 @@ index 0000000000..7b53a9bbae
 +                      int treble_freq);
 +
 +#endif /* _NYX_EQ_H_ */
+diff --git a/apps/nyx_headphones.c b/apps/nyx_headphones.c
+new file mode 100755
+index 0000000000..05a3ec9b57
+--- /dev/null
++++ b/apps/nyx_headphones.c
+@@ -0,0 +1,278 @@
++/***************************************************************************
++ * NYX Wave: headphone correction profiles.
++ *
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public License
++ * as published by the Free Software Foundation; either version 2
++ * of the License, or (at your option) any later version.
++ *
++ * This software is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY
++ * KIND, either express or implied.
++ *
++ * The profiles are files of the AutoEq project (autoeq.app), copied by the
++ * user to HEADPHONES_DIR: the "ParametricEQ.txt" ones or those for Rockbox.
++ * They work next to the equalizer, whose bands are never touched.
++ ****************************************************************************/
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include "config.h"
++#include "system.h"
++#include "action.h"
++#include "dir.h"
++#include "file.h"
++#include "headphone_eq.h"
++#include "lang.h"
++#include "list.h"
++#include "misc.h"
++#include "rbpaths.h"
++#include "settings.h"
++#include "splash.h"
++#include "string-extra.h"
++#include "nyx_headphones.h"
++
++#define HEADPHONES_DIR ROCKBOX_DIR "/headphones"
++#define MAX_PROFILES   64
++#define NAME_SIZE      sizeof(global_settings.headphone_profile)
++
++static char names[MAX_PROFILES][NAME_SIZE];
++static int name_count;
++static char loaded[NAME_SIZE];      /* profile the filters were made from */
++
++/** Files **/
++
++/* "-6.15" is -62: tenths, rounded */
++static int read_tenths(const char *text)
++{
++    while (*text == ' ' || *text == '\t')
++        text++;
++    bool minus = *text == '-';
++    if (*text == '-' || *text == '+')
++        text++;
++    int value = MIN(atoi(text), 100000) * 100, unit = 10;
++    while (*text >= '0' && *text <= '9')
++        text++;
++    if (*text == '.')
++        for (text++; unit && *text >= '0' && *text <= '9'; text++, unit /= 10)
++            value += (*text - '0') * unit;
++    value = (value + 5) / 10;
++    return minus ? -value : value;
++}
++
++/* What follows a word in the line, NULL if it is not there */
++static const char *after(const char *line, const char *word)
++{
++    const char *at = strcasestr(line, word);
++    return at ? at + strlen(word) : NULL;
++}
++
++/* "Filter 1: ON PK Fc 105 Hz Gain -2.5 dB Q 0.70" */
++static bool read_autoeq(const char *line, struct eq_band_setting *band)
++{
++    const char *fc = after(line, " Fc "), *gain = after(line, " Gain "),
++               *q = after(line, " Q ");
++
++    if (!fc || !gain || !strcasestr(line, ": ON "))
++        return false;
++    band->type = strcasestr(line, " LS") ? EQ_FILTER_LOW_SHELF :
++                 strcasestr(line, " HS") ? EQ_FILTER_HIGH_SHELF : EQ_FILTER_PEAK;
++    band->cutoff = (read_tenths(fc) + 5) / 10;
++    band->gain = read_tenths(gain);
++    band->q = q ? read_tenths(q) : 7;
++    return true;
++}
++
++/* "eq peak filter 1: 105, 7, -25", also with the type at the end */
++static bool read_rockbox(const char *line, struct eq_band_setting *band)
++{
++    const char *value = strchr(line, ':'), *q, *gain;
++
++    if (!value || !(q = strchr(value, ',')) || !(gain = strchr(q + 1, ',')))
++        return false;
++    band->type = strcasestr(line, "low shelf") || strcasestr(line, "LOW_SHELF") ?
++                    EQ_FILTER_LOW_SHELF :
++                 strcasestr(line, "high shelf") || strcasestr(line, "HIGH_SHELF") ?
++                    EQ_FILTER_HIGH_SHELF : EQ_FILTER_PEAK;
++    band->cutoff = atoi(value + 1);
++    band->q = atoi(q + 1);
++    band->gain = atoi(gain + 1);
++    return true;
++}
++
++static bool load_profile(const char *name)
++{
++    struct eq_band_setting bands[HEADPHONE_EQ_BANDS], band;
++    char line[160];
++    int count = 0, precut = 0;
++    bool good = true;
++
++    snprintf(line, sizeof(line), HEADPHONES_DIR "/%s", name);
++    int fd = open(line, O_RDONLY);
++    if (fd < 0)
++        return false;
++    while (good && read_line(fd, line, sizeof(line)) > 0)
++    {
++        const char *preamp = after(line, "Preamp:"), *cut = after(line, "eq precut:");
++        if (preamp)
++            precut = -read_tenths(preamp);
++        else if (cut)
++            precut = atoi(cut);
++        else if (strcasestr(line, "eq ") == line ? read_rockbox(line, &band)
++                                                 : read_autoeq(line, &band))
++        {
++            /* a part of the filters would be another curve: refuse it */
++            good = count < HEADPHONE_EQ_BANDS && band.cutoff > 0 &&
++                   band.q > 0 && abs(band.gain) <= 300;
++            if (good && band.gain)
++                bands[count++] = band;
++        }
++    }
++    close(fd);
++    if (!good || !count)
++        return false;
++
++    dsp_headphone_eq_set(bands, count, MAX(0, MIN(precut, 300)));
++    strmemccpy(loaded, name, sizeof(loaded));
++    return true;
++}
++
++static bool is_profile(const char *name)
++{
++    const char *ext = strrchr(name, '.');
++    return name[0] != '.' && strlen(name) < NAME_SIZE && ext &&
++           (!strcasecmp(ext, ".txt") || !strcasecmp(ext, ".cfg"));
++}
++
++static int compare_names(const void *a, const void *b)
++{
++    return strcasecmp(a, b);
++}
++
++static void read_names(void)
++{
++    struct dirent *entry;
++
++    name_count = 0;
++    if (!dir_exists(HEADPHONES_DIR))
++        mkdir(HEADPHONES_DIR);
++    DIR *dir = opendir(HEADPHONES_DIR);
++    if (!dir)
++        return;
++    while (name_count < MAX_PROFILES && (entry = readdir(dir)))
++        if (is_profile(entry->d_name))
++            strmemccpy(names[name_count++], entry->d_name, NAME_SIZE);
++    closedir(dir);
++    qsort(names, name_count, NAME_SIZE, compare_names);
++}
++
++/* Without the extension and what AutoEq adds to the model */
++static const char *nice_name(const char *name, char *buf, int size)
++{
++    strmemccpy(buf, name, size);
++    char *end = strrchr(buf, '.');
++    if (end)
++        *end = '\0';
++    end = strcasestr(buf, "ParametricEQ");
++    if (end && end > buf)
++    {
++        while (end > buf && (end[-1] == ' ' || end[-1] == '_' || end[-1] == '-'))
++            end--;
++        *end = '\0';
++    }
++    return buf;
++}
++
++/** Settings **/
++
++static char *profile(void)
++{
++    return (char *)global_settings.headphone_profile;
++}
++
++void nyx_headphones_apply(void)
++{
++    bool on = global_settings.headphone_eq && profile()[0];
++
++    if (on && strcmp(loaded, profile()))
++        on = load_profile(profile());
++    dsp_headphone_eq_enable(on);
++}
++
++bool nyx_headphones_enable(bool on)
++{
++    if (on && (!profile()[0] ||
++               (strcmp(loaded, profile()) && !load_profile(profile()))))
++        return false;
++    global_settings.headphone_eq = on;
++    dsp_headphone_eq_enable(on);
++    return true;
++}
++
++const char *nyx_headphones_name(char *buf, int size)
++{
++    if (!global_settings.headphone_eq || !profile()[0])
++        return str(LANG_OFF);
++    return nice_name(profile(), buf, size);
++}
++
++/** Screen: the switch first, then the profiles **/
++
++static const char *item_name(int item, void *data, char *buf, size_t len)
++{
++    (void)data;
++    if (item == 0)
++        return str(global_settings.headphone_eq ? LANG_NYX_HP_ON
++                                                : LANG_NYX_HP_OFF);
++    return nice_name(names[item - 1], buf, len);
++}
++
++static enum themable_icons item_icon(int item, void *data)
++{
++    (void)data;
++    return item && !strcmp(names[item - 1], profile()) ? Icon_Cursor
++                                                       : Icon_NOICON;
++}
++
++static int item_action(int action, struct gui_synclist *lists)
++{
++    if (action == ACTION_STD_OK)
++    {   /* stay in the list, to hear one after the other */
++        int item = gui_synclist_get_sel_pos(lists);
++        if (item == 0)
++        {
++            if (!nyx_headphones_enable(!global_settings.headphone_eq))
++                splash(HZ * 2, ID2P(LANG_NYX_HP_CHOOSE));
++        }
++        else if (load_profile(names[item - 1]))
++        {
++            strmemccpy(profile(), names[item - 1], NAME_SIZE);
++            nyx_headphones_enable(true);
++        }
++        else
++            splash(HZ * 2, ID2P(LANG_NYX_HP_BAD));
++        settings_save();
++        return ACTION_REDRAW;
++    }
++    return action == ACTION_STD_MENU ? ACTION_STD_CANCEL : action;
++}
++
++int nyx_headphones_screen(void)
++{
++    struct simplelist_info info;
++
++    read_names();
++    if (!name_count)
++    {
++        splash(HZ * 5, ID2P(LANG_NYX_HP_NONE));
++        return 0;
++    }
++    simplelist_info_init(&info, str(LANG_NYX_HP_TITLE), name_count + 1, NULL);
++    info.get_name = item_name;
++    info.get_icon = item_icon;
++    info.action_callback = item_action;
++    info.title_icon = Icon_Audio;
++    for (int i = 0; i < name_count; i++)
++        if (!strcmp(names[i], profile()))
++            info.selection = i + 1;
++    return simplelist_show_list(&info) ? 1 : 0;
++}
+diff --git a/apps/nyx_headphones.h b/apps/nyx_headphones.h
+new file mode 100755
+index 0000000000..fae09a5ed1
+--- /dev/null
++++ b/apps/nyx_headphones.h
+@@ -0,0 +1,16 @@
++/* NYX Wave: headphone correction profiles. GPL version 2 or later. */
++#ifndef _NYX_HEADPHONES_H_
++#define _NYX_HEADPHONES_H_
++
++#include <stdbool.h>
++
++/* Brings the sound in line with the settings, reads the profile if needed */
++void nyx_headphones_apply(void);
++/* Switch and list of the profiles, returns 1 if USB was connected */
++int nyx_headphones_screen(void);
++/* Turns the correction on or off; false if there is no profile to use */
++bool nyx_headphones_enable(bool on);
++/* Name of the profile in use, or "Off" */
++const char *nyx_headphones_name(char *buf, int size);
++
++#endif /* _NYX_HEADPHONES_H_ */
 diff --git a/apps/nyx_home.c b/apps/nyx_home.c
 new file mode 100644
 index 0000000000..faa3d1869b
@@ -7601,7 +8221,7 @@ index 0000000000..dbf9e2935b
 +
 +#endif /* _NYX_UI_H_ */
 diff --git a/apps/playback.c b/apps/playback.c
-index 3b8ad021db..1ad0fa88f0 100644
+index 3b8ad021db..df0b04d631 100644
 --- a/apps/playback.c
 +++ b/apps/playback.c
 @@ -1097,6 +1097,12 @@ static void audio_reset_buffer(void)
@@ -7617,6 +8237,55 @@ index 3b8ad021db..1ad0fa88f0 100644
      if (core_allocatable() < pcmbuf_size_reqd())
          talk_buffer_set_policy(TALK_BUFFER_LOOSE); /* back off voice buffer */
      audiobuf_handle = core_alloc_maximum(&filebuflen, &ops);
+@@ -4283,6 +4289,10 @@ void audio_set_buffer_margin(int seconds)
+ /* Take necessary steps to enable or disable the crossfade setting */
+ void audio_set_crossfade(int enable)
+ {
++#ifdef IPOD_VIDEO /* NYX Wave: mixing two songs changes them */
++    if (global_settings.bit_perfect)
++        enable = 0;
++#endif
+     /* Tell it the next setting to use */
+     pcmbuf_request_crossfade_enable(enable);
+ 
+@@ -4324,7 +4334,11 @@ static bool audio_auto_change_frequency(struct mp3entry *id3, bool play)
+ {
+     if (!valid_mp3entry(id3))
+         return false;
+-    unsigned long guessed_frequency = global_settings.play_frequency == 0 ? audio_guess_frequency(id3) : 0;
++    bool follow = global_settings.play_frequency == 0;
++#ifdef IPOD_VIDEO /* NYX Wave */
++    follow = follow || global_settings.bit_perfect;
++#endif
++    unsigned long guessed_frequency = follow ? audio_guess_frequency(id3) : 0;
+     if (guessed_frequency && mixer_get_frequency() != guessed_frequency)
+     {
+         if (!play)
+@@ -4344,6 +4358,10 @@ void audio_set_playback_frequency(unsigned int sample_rate_hz)
+ {
+     unsigned int sampr = 0;
+ 
++#ifdef IPOD_VIDEO /* NYX Wave: the one of the song */
++    if (global_settings.bit_perfect)
++        sample_rate_hz = 0;
++#endif
+     const struct pcm_sink_caps* caps = pcm_sink_caps(pcm_current_sink());
+     for (size_t i = 0; i < caps->num_samprs; i += 1)
+     {
+@@ -4392,8 +4410,13 @@ void INIT_ATTR playback_init(void)
+     buffering_init();
+ #ifdef HAVE_CROSSFADE
+     /* Set crossfade setting for next buffer init which should be about... */
++#ifdef IPOD_VIDEO
++    pcmbuf_request_crossfade_enable(global_settings.bit_perfect ? 0 :
++                                    global_settings.crossfade);
++#else
+     pcmbuf_request_crossfade_enable(global_settings.crossfade);
+ #endif
++#endif
+ #ifdef HAVE_DISK_STORAGE
+     audio_set_buffer_margin(global_settings.buffer_margin);
+ #endif
 diff --git a/apps/playlist_viewer.c b/apps/playlist_viewer.c
 index 8be3207806..3c180bf5a2 100644
 --- a/apps/playlist_viewer.c
@@ -8907,10 +9576,21 @@ index 47e266583b..ac324335ee 100644
              screen->puts_scroll(0, 0, title);
  
 diff --git a/apps/settings.c b/apps/settings.c
-index 30899172d5..dc9d7516b7 100644
+index 30899172d5..361c307f5c 100644
 --- a/apps/settings.c
 +++ b/apps/settings.c
-@@ -788,6 +788,16 @@ int settings_save(void)
+@@ -35,6 +35,10 @@
+ #include "crc32.h"
+ #include "sound.h"
+ #include "settings.h"
++#ifdef IPOD_VIDEO
++#include "dsp_core.h"
++#include "nyx_headphones.h"
++#endif
+ #ifdef HAVE_COMPOSITE_VIDEO_OUT
+ #include "videoout.h"
+ #endif
+@@ -788,6 +792,16 @@ int settings_save(void)
      return 0;
  }
  
@@ -8927,7 +9607,14 @@ index 30899172d5..dc9d7516b7 100644
  bool settings_save_config(int options)
  {
      char filename[MAX_PATH];
-@@ -1129,6 +1139,9 @@ void settings_apply(bool read_disk)
+@@ -1126,9 +1140,16 @@ void settings_apply(bool read_disk)
+     }
+ 
+     dsp_dither_enable(global_settings.dithering_enabled);
++#ifdef IPOD_VIDEO /* NYX Wave */
++    dsp_set_bit_perfect(global_settings.bit_perfect);
++    nyx_headphones_apply();
++#endif
      dsp_surround_set_balance(global_settings.surround_balance);
      dsp_surround_set_cutoff(global_settings.surround_fx1, global_settings.surround_fx2);
      dsp_surround_mix(global_settings.surround_mix);
@@ -8938,7 +9625,7 @@ index 30899172d5..dc9d7516b7 100644
      dsp_afr_enable(global_settings.afr_enabled);
      dsp_pbe_precut(global_settings.pbe_precut);
 diff --git a/apps/settings.h b/apps/settings.h
-index 8862d342dc..b822cfcb3a 100644
+index 8862d342dc..9de96594c0 100644
 --- a/apps/settings.h
 +++ b/apps/settings.h
 @@ -277,6 +277,7 @@ enum {
@@ -8949,7 +9636,19 @@ index 8862d342dc..b822cfcb3a 100644
  
  struct settings_list;
  struct filename_setting;
-@@ -588,7 +589,7 @@ struct user_settings
+@@ -411,6 +412,11 @@ struct user_settings
+     int  keyclick;          /* keyclick volume */
+     int  keyclick_repeats;  /* keyclick on repeats */
+     bool dithering_enabled;
++#ifdef IPOD_VIDEO /* NYX Wave */
++    bool bit_perfect;
++    bool headphone_eq;                  /* headphone correction on/off */
++    unsigned char headphone_profile[80]; /* file it is read from */
++#endif
+ #ifdef HAVE_PITCHCONTROL
+     bool timestretch_enabled;
+ #endif
+@@ -588,7 +594,7 @@ struct user_settings
      int scrollbar;    /* SCROLLBAR_* enum values */
      int scrollbar_width;
  
@@ -8959,10 +9658,20 @@ index 8862d342dc..b822cfcb3a 100644
  #endif
  #if LCD_DEPTH > 1
 diff --git a/apps/settings_list.c b/apps/settings_list.c
-index 20b311eae5..9204420f8f 100644
+index 20b311eae5..d79f0e7925 100644
 --- a/apps/settings_list.c
 +++ b/apps/settings_list.c
-@@ -345,8 +345,18 @@ static const int backlight_fade[] = {0,100,200,300,500,1000,2000,3000,5000,10000
+@@ -55,6 +55,9 @@
+ #include "rbunicode.h"
+ #include "peakmeter.h"
+ #include "menus/eq_menu.h"
++#ifdef IPOD_VIDEO
++#include "nyx_audio.h"
++#endif
+ #if CONFIG_TUNER
+ #include "radio.h"
+ #endif
+@@ -345,8 +348,18 @@ static const int backlight_fade[] = {0,100,200,300,500,1000,2000,3000,5000,10000
  static const char graphic_numeric[] = "graphic,numeric";
  
  /* Default theme settings */
@@ -8981,7 +9690,7 @@ index 20b311eae5..9204420f8f 100644
  #define DEFAULT_FMS_NAME "cabbiev2"
  #define DEFAULT_WRS_NAME "cabbiev2"
  
-@@ -387,7 +397,9 @@ static const char graphic_numeric[] = "graphic,numeric";
+@@ -387,7 +400,9 @@ static const char graphic_numeric[] = "graphic,numeric";
  #define DEFAULT_FONTNAME _EXPAND(DEFAULT_FONT_HEIGHT) "-Adobe-Helvetica"
  #endif
  
@@ -8992,7 +9701,7 @@ index 20b311eae5..9204420f8f 100644
    #if DEFAULT_FONT_HEIGHT >= 31 || defined(SHANLING_Q1)
      #define DEFAULT_ICONSET "tango_icons.32x32"
      #define DEFAULT_VIEWERS_ICONSET "tango_icons_viewers.32x32"
-@@ -424,14 +436,22 @@ static const char graphic_numeric[] = "graphic,numeric";
+@@ -424,14 +439,22 @@ static const char graphic_numeric[] = "graphic,numeric";
  #endif
  #endif /* HAVE_REMOTE_LCD */
  
@@ -9016,7 +9725,7 @@ index 20b311eae5..9204420f8f 100644
  
  #ifdef HAVE_RECORDING
  /* these should be in the config.h files */
-@@ -699,15 +719,20 @@ static int32_t get_precut_talkid(int value, int unit)
+@@ -699,15 +722,20 @@ static int32_t get_precut_talkid(int value, int unit)
  #endif /* __PCTOOL__ */
  
  struct eq_band_setting eq_defaults[EQ_NUM_BANDS] = {
@@ -9046,7 +9755,7 @@ index 20b311eae5..9204420f8f 100644
      { EQ_FILTER_HIGH_SHELF, 16000, 7, 0 },
  };
  
-@@ -736,6 +761,11 @@ static const int wps_context_menu_default =
+@@ -736,6 +764,11 @@ static const int wps_context_menu_default =
  
  static void eq_load_from_cfg(void *setting, char *value, bool new)
  {
@@ -9058,7 +9767,34 @@ index 20b311eae5..9204420f8f 100644
      struct eq_band_setting *eq = setting;
      char *val_end, *end;
  
-@@ -1340,7 +1370,7 @@ const struct settings_list settings[] = {
+@@ -1060,6 +1093,11 @@ static void start_in_callback(int var)
+ }
+ 
+ /* volume limiter */
++#ifdef IPOD_VIDEO /* NYX Wave: above 0 dB loud music is distorted */
++#define VOLUME_LIMIT_DEFAULT 0
++#else
++#define VOLUME_LIMIT_DEFAULT sound_max(SOUND_VOLUME)
++#endif
+ static void volume_limit_load_from_cfg(void* var, char*value)
+ {
+     *(int*)var = atoi(value);
+@@ -1074,12 +1112,12 @@ static bool volume_limit_is_changed(void* setting, void* defaultval)
+ {
+     (void)defaultval;
+     int current = *(int*)setting;
+-    return (current != sound_max(SOUND_VOLUME));
++    return (current != VOLUME_LIMIT_DEFAULT);
+ }
+ static void volume_limit_set_default(void* setting, void* defaultval)
+ {
+     (void)defaultval;
+-    *(int*)setting = sound_max(SOUND_VOLUME);
++    *(int*)setting = VOLUME_LIMIT_DEFAULT;
+ }
+ 
+ #if defined(HAVE_EROS_QN_CODEC)
+@@ -1340,7 +1378,7 @@ const struct settings_list settings[] = {
      /* display */
       CHOICE_SETTING(F_TEMPVAR|F_THEMESETTING, cursor_style, LANG_INVERT_CURSOR,
   #ifdef HAVE_LCD_COLOR
@@ -9067,7 +9803,7 @@ index 20b311eae5..9204420f8f 100644
                      "pointer,bar (inverse),bar (color),bar (gradient)", NULL, 4,
                      ID2P(LANG_INVERT_CURSOR_POINTER),
                      ID2P(LANG_INVERT_CURSOR_BAR),
-@@ -1352,7 +1382,7 @@ const struct settings_list settings[] = {
+@@ -1352,7 +1390,7 @@ const struct settings_list settings[] = {
                      ID2P(LANG_INVERT_CURSOR_BAR)),
   #endif
      CHOICE_SETTING(F_THEMESETTING|F_TEMPVAR|F_NEEDAPPLY, statusbar,
@@ -9076,7 +9812,7 @@ index 20b311eae5..9204420f8f 100644
                    NULL, 3, ID2P(LANG_OFF), ID2P(LANG_STATUSBAR_TOP),
                    ID2P(LANG_STATUSBAR_BOTTOM)),
  #ifdef HAVE_REMOTE_LCD
-@@ -1362,14 +1392,14 @@ const struct settings_list settings[] = {
+@@ -1362,14 +1400,14 @@ const struct settings_list settings[] = {
                    ID2P(LANG_STATUSBAR_BOTTOM)),
  #endif
      CHOICE_SETTING(F_THEMESETTING|F_TEMPVAR, scrollbar,
@@ -9095,7 +9831,7 @@ index 20b311eae5..9204420f8f 100644
                    list_pad_getlang, NULL, 16,
                    -1,0,2,4,6,8,10,12,16,20,24,28,32,38,44,50),
  #endif
-@@ -2029,6 +2059,11 @@ const struct settings_list settings[] = {
+@@ -2029,11 +2067,23 @@ const struct settings_list settings[] = {
      EQ_BAND(7, "eq filter 7"),
      EQ_BAND(8, "eq filter 8"),
      EQ_BAND(9, "eq filter 9"),
@@ -9107,7 +9843,19 @@ index 20b311eae5..9204420f8f 100644
  #undef EQ_BAND
  
      /* dithering */
-@@ -2131,7 +2166,7 @@ const struct settings_list settings[] = {
+     OFFON_SETTING(F_SOUNDSETTING, dithering_enabled, LANG_DITHERING, false,
+                   "dithering enabled", dsp_dither_enable),
++#ifdef IPOD_VIDEO /* NYX Wave */
++    OFFON_SETTING(F_SOUNDSETTING, bit_perfect, LANG_NYX_BIT_PERFECT, false,
++                  "bit perfect", nyx_audio_bit_perfect),
++    OFFON_SETTING(0, headphone_eq, LANG_NYX_HP_TITLE, false,
++                  "headphone correction", NULL),
++    TEXT_SETTING(0, headphone_profile, "headphone profile", "", NULL, NULL),
++#endif
+     /* surround */
+      TABLE_SETTING(F_TIME_SETTING | F_SOUNDSETTING, surround_enabled,
+                   LANG_SURROUND, 0, "surround enabled", off,
+@@ -2131,7 +2181,7 @@ const struct settings_list settings[] = {
                     NULL, 3,
                     ID2P(LANG_OFF), ID2P(LANG_ON), ID2P(LANG_QUICK_IGNORE_DIRACHE)),
  #endif
@@ -9116,7 +9864,7 @@ index 20b311eae5..9204420f8f 100644
                    "tagcache_autoupdate", NULL),
  #endif
      CHOICE_SETTING(F_TEMPVAR, default_codepage, LANG_DEFAULT_CODEPAGE, 14,
-@@ -2432,7 +2467,7 @@ const struct settings_list settings[] = {
+@@ -2432,7 +2482,7 @@ const struct settings_list settings[] = {
  
  #ifdef HAVE_QUICKSCREEN
     CUSTOM_SETTING(0, qs_items[QUICKSCREEN_TOP], LANG_TOP_QS_ITEM,
@@ -9125,7 +9873,7 @@ index 20b311eae5..9204420f8f 100644
                    qs_load_from_cfg, qs_write_to_cfg,
                    qs_is_changed, qs_set_default),
     CUSTOM_SETTING(0, qs_items[QUICKSCREEN_LEFT], LANG_LEFT_QS_ITEM,
-@@ -2444,7 +2479,7 @@ const struct settings_list settings[] = {
+@@ -2444,7 +2494,7 @@ const struct settings_list settings[] = {
                    qs_load_from_cfg, qs_write_to_cfg,
                    qs_is_changed, qs_set_default),
     CUSTOM_SETTING(0, qs_items[QUICKSCREEN_BOTTOM], LANG_BOTTOM_QS_ITEM,
@@ -9135,7 +9883,7 @@ index 20b311eae5..9204420f8f 100644
                    qs_is_changed, qs_set_default),
     OFFON_SETTING(0, shortcuts_replaces_qs, LANG_USE_SHORTCUTS_INSTEAD_OF_QS,
 diff --git a/apps/tagcache.c b/apps/tagcache.c
-index bc9030d94d..e736f8c9bb 100644
+index bc9030d94d..a7c024ed94 100644
 --- a/apps/tagcache.c
 +++ b/apps/tagcache.c
 @@ -778,6 +778,14 @@ static bool do_timed_yield(void)
@@ -9167,7 +9915,29 @@ index bc9030d94d..e736f8c9bb 100644
          tempbuf_size = size;
      }
  #endif /* __PCTOOL__ */
-@@ -2295,7 +2310,7 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
+@@ -1345,6 +1360,21 @@ static long check_virtual_tags(int tag, int idx_id,
+     return data;
+ }
+ 
++bool tagcache_get_place(const struct tagcache_search *tcs,
++                        struct tagcache_place *place)
++{
++    struct index_entry idx;
++
++    if (tc_stat.ready_state < TC_READYSTATE_READY ||
++        !get_index(tcs->masterfd, tcs->idx_id, &idx, true))
++        return false;
++    place->album = idx.tag_seek[tag_album];
++    place->albumartist = idx.tag_seek[tag_albumartist];
++    place->disc = idx.tag_seek[tag_discnumber];
++    place->track = idx.tag_seek[tag_tracknumber];
++    return true;
++}
++
+ long tagcache_get_numeric(const struct tagcache_search *tcs, int tag)
+ {
+     struct index_entry idx;
+@@ -2295,7 +2325,7 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
      char tracknumfix[3];
      int offset = 0;
      int path_length = strlen(path);
@@ -9176,7 +9946,7 @@ index bc9030d94d..e736f8c9bb 100644
      bool has_grouping;
  
      DB_LOG("file", path);
-@@ -2386,8 +2401,9 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
+@@ -2386,8 +2416,9 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
      entry.tag_offset[tag_mtime] = mtime;
  
      /* String tags. */
@@ -9188,7 +9958,7 @@ index bc9030d94d..e736f8c9bb 100644
      has_grouping = id3.grouping != NULL
          && strlen(id3.grouping) > 0;
  
-@@ -2399,13 +2415,13 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
+@@ -2399,13 +2430,13 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
      ADD_TAG(entry, tag_composer, &id3.composer);
      ADD_TAG(entry, tag_comment, &id3.comment);
      ADD_TAG(entry, tag_albumartist, &id3.albumartist);
@@ -9205,7 +9975,7 @@ index bc9030d94d..e736f8c9bb 100644
      }
      if (has_grouping)
      {
-@@ -2429,13 +2445,13 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
+@@ -2429,13 +2460,13 @@ static void NO_INLINE add_tagcache(char *path, unsigned long mtime)
      write_item(id3.composer);
      write_item(id3.comment);
      write_item(id3.albumartist);
@@ -9222,7 +9992,7 @@ index bc9030d94d..e736f8c9bb 100644
      }
      if (has_grouping)
      {
-@@ -3480,6 +3496,14 @@ static bool commit(void)
+@@ -3480,6 +3511,14 @@ static bool commit(void)
  
          allocate_tempbuf();
      }
@@ -9237,7 +10007,7 @@ index bc9030d94d..e736f8c9bb 100644
  #endif /* HAVE_DIRCACHE */
  
  #ifdef HAVE_TC_RAMCACHE
-@@ -3615,14 +3639,30 @@ commit_error:
+@@ -3615,14 +3654,30 @@ commit_error:
          free_tempbuf();
          dircache_resume();
      }
@@ -9268,7 +10038,7 @@ index bc9030d94d..e736f8c9bb 100644
      tc_stat.ready_state = TC_READYSTATE_VERIFYING;
      if (check_all_headers())
          tc_stat.ready_state = TC_READYSTATE_READY;
-@@ -5395,6 +5435,23 @@ static void tagcache_thread(void)
+@@ -5395,6 +5450,23 @@ static void tagcache_thread(void)
                  check_done = false;
                  /* fallthrough */
              case SYS_TIMEOUT:
@@ -9293,7 +10063,7 @@ index bc9030d94d..e736f8c9bb 100644
                      break ;
  
 diff --git a/apps/tagcache.h b/apps/tagcache.h
-index 69b903a976..e0770be852 100644
+index 69b903a976..92a548c11d 100644
 --- a/apps/tagcache.h
 +++ b/apps/tagcache.h
 @@ -174,6 +174,8 @@ const char* tagcache_tag_to_str(int tag);
@@ -9305,6 +10075,21 @@ index 69b903a976..e0770be852 100644
  bool tagcache_search(struct tagcache_search *tcs, int tag);
  void tagcache_search_set_uniqbuf(struct tagcache_search *tcs,
                                   void *buffer, long length);
+@@ -186,6 +188,14 @@ bool tagcache_retrieve(struct tagcache_search *tcs, int idxid,
+                        int tag, char *buf, long size);
+ void tagcache_search_finish(struct tagcache_search *tcs);
+ long tagcache_get_numeric(const struct tagcache_search *tcs, int tag);
++/* NYX Wave: what tells the album of the song found and its place in it. The
++ * first two are only good to be compared */
++struct tagcache_place
++{
++    int32_t album, albumartist, disc, track;
++};
++bool tagcache_get_place(const struct tagcache_search *tcs,
++                        struct tagcache_place *place);
+ long tagcache_increase_serial(void);
+ bool tagcache_import_changelog(void);
+ bool tagcache_create_changelog(struct tagcache_search *tcs);
 diff --git a/apps/tagnavi.config b/apps/tagnavi.config
 index d0074c4507..c1d8571562 100644
 --- a/apps/tagnavi.config
@@ -9356,7 +10141,7 @@ index d0074c4507..c1d8571562 100644
 +
  %root_menu "main"
 diff --git a/apps/tagtree.c b/apps/tagtree.c
-index 5cb13d9de0..f36770caa5 100644
+index 5cb13d9de0..a781377422 100644
 --- a/apps/tagtree.c
 +++ b/apps/tagtree.c
 @@ -38,6 +38,10 @@
@@ -9410,7 +10195,7 @@ index 5cb13d9de0..f36770caa5 100644
  static int load_root(struct tree_context *c)
  {
      struct tagentry *dptr = core_get_data(c->cache.entries_handle);
-@@ -2043,11 +2073,21 @@ static int load_root(struct tree_context *c)
+@@ -2043,11 +2073,23 @@ static int load_root(struct tree_context *c)
      if (menu == NULL)
          return 0;
  
@@ -9421,7 +10206,9 @@ index 5cb13d9de0..f36770caa5 100644
 +    const int screens = 0;
 +#endif
 +
-+    if (menu->itemcount + screens > c->cache.max_entries)
++    int extra = 0;
++
++    if (menu->itemcount + screens + 1 > c->cache.max_entries)
              panicf("%s tree_cache too small", __func__);
  
      for (i = 0; i < menu->itemcount; i++)
@@ -9433,20 +10220,34 @@ index 5cb13d9de0..f36770caa5 100644
  
          dptr->name = (char*)menu->items[i]->name;
  
-@@ -2084,6 +2124,12 @@ static int load_root(struct tree_context *c)
+@@ -2082,8 +2124,26 @@ static int load_root(struct tree_context *c)
+         }
+ 
          dptr++;
++
++#ifdef IPOD_VIDEO
++        if (screens && !extra && menu->items[i]->type == menu_shuffle_songs)
++        {
++            dptr->name = ID2P(LANG_NYX_SHUFFLE_ALBUMS);
++            dptr->newtable = TABLE_SCREEN;
++            dptr->extraseek = TAGTREE_SHUFFLE_ALBUMS;
++            dptr->customaction = ONPLAY_NO_CUSTOMACTION;
++            dptr++;
++            extra = 1;
++        }
++#endif
      }
  
 +#ifdef IPOD_VIDEO
 +    if (screens && i <= SCREENS_AT)
 +        dptr = add_screens(dptr);
 +#endif
-+    i += screens;
++    i += screens + extra;
 +
      current_offset = 0;
      current_entry_count = i;
  
-@@ -2909,6 +2955,10 @@ char *tagtree_get_title(struct tree_context* c)
+@@ -2909,6 +2969,10 @@ char *tagtree_get_title(struct tree_context* c)
      {
          case TABLE_ROOT:
              logf("%s (ROOT) %s", __func__,  P2STR(menu->title));
@@ -9457,7 +10258,7 @@ index 5cb13d9de0..f36770caa5 100644
              return P2STR(menu->title);
  
          case TABLE_NAVIBROWSE:
-@@ -2916,6 +2966,17 @@ char *tagtree_get_title(struct tree_context* c)
+@@ -2916,6 +2980,17 @@ char *tagtree_get_title(struct tree_context* c)
          case TABLE_ALLSUBENTRIES_SORTED_BY_ALBUMS:
              logf("%s (NAVI/ALLSUB) idx: %d %s", __func__,
                   c->currextra, current_title[c->currextra]);
@@ -9475,7 +10276,7 @@ index 5cb13d9de0..f36770caa5 100644
              return current_title[c->currextra];
      }
  
-@@ -2948,12 +3009,129 @@ int tagtree_get_attr(struct tree_context* c)
+@@ -2948,12 +3023,310 @@ int tagtree_get_attr(struct tree_context* c)
      return attr;
  }
  
@@ -9528,6 +10329,185 @@ index 5cb13d9de0..f36770caa5 100644
 +}
 +
 +#ifdef IPOD_VIDEO
++/** Whole albums in random order **/
++
++struct album_song
++{
++    struct tagcache_place place;
++    int32_t id;
++};
++
++static int compare_album(const struct album_song *a, const struct album_song *b)
++{
++    if (a->place.album != b->place.album)
++        return a->place.album < b->place.album ? -1 : 1;
++    if (a->place.albumartist != b->place.albumartist)
++        return a->place.albumartist < b->place.albumartist ? -1 : 1;
++    return 0;
++}
++
++static int compare_song(const void *p1, const void *p2)
++{
++    const struct album_song *a = p1, *b = p2;
++    int album = compare_album(a, b);
++    if (album)
++        return album;
++    /* no disc number is the same as the first disc */
++    int disc_a = MAX(a->place.disc, 1), disc_b = MAX(b->place.disc, 1);
++    if (disc_a != disc_b)
++        return disc_a - disc_b;
++    if (a->place.track != b->place.track)
++        return a->place.track < b->place.track ? -1 : 1;
++    return a->id - b->id;
++}
++
++/* Reads where each song belongs, returns how many or -1 if stopped */
++static int collect_songs(struct album_song *songs, int max)
++{
++    static struct tagcache_search tcs;
++    char buf[32];
++    int count = 0;
++    long next = current_tick + HZ/4;
++
++    /* any numeric tag: one line for each song, without reading its text */
++    if (!tagcache_search(&tcs, tag_tracknumber))
++    {
++        splash(HZ, ID2P(LANG_TAGCACHE_BUSY));
++        return -1;
++    }
++    while (count < max && tagcache_get_next(&tcs, buf, sizeof(buf)))
++    {
++        if (tagcache_get_place(&tcs, &songs[count].place))
++            songs[count++].id = tcs.idx_id;
++        if (TIME_AFTER(current_tick, next))
++        {
++            if (action_userabort(TIMEOUT_NOBLOCK))
++            {
++                count = -1;
++                break;
++            }
++            next = current_tick + HZ/4;
++        }
++    }
++    tagcache_search_finish(&tcs);
++    return count;
++}
++
++bool tagtree_shuffle_albums(void)
++{
++    static struct tagcache_search tcs;
++    struct playlist_insert_context context;
++    char buf[MAX_PATH];
++    size_t size;
++
++    if (global_settings.party_mode && audio_status())
++    {
++        splash(HZ, ID2P(LANG_PARTY_MODE));
++        return false;
++    }
++    if (!warn_on_pl_erase())
++        return false;
++    splash(0, ID2P(LANG_WAIT));
++
++    /* the songs, then where each album starts */
++    struct album_song *songs = plugin_get_buffer(&size);
++    const int max = size / (sizeof(*songs) + sizeof(int32_t));
++
++    cpu_boost(true);
++    int count = collect_songs(songs, max);
++    if (count <= 0 || !tagcache_search(&tcs, tag_filename))
++    {
++        cpu_boost(false);
++        return false;
++    }
++    qsort(songs, count, sizeof(*songs), compare_song);
++
++    int32_t *starts = (int32_t *)&songs[count];
++    int albums = 0;
++    bool loose = false;         /* songs without an album are on their own */
++    for (int i = 0; i < count; i++)
++    {
++        bool first = !i || compare_album(&songs[i - 1], &songs[i]);
++        if (first)
++            loose = !tagcache_retrieve(&tcs, songs[i].id, tag_album, buf,
++                                       sizeof(buf)) ||
++                    !buf[0] || !strcmp(buf, UNTAGGED);
++        if (first || loose)
++            starts[albums++] = i;
++    }
++    srand(current_tick);
++    for (int i = albums - 1; i > 0; i--)
++    {
++        int j = rand() % (i + 1);
++        int32_t start = starts[i];
++        starts[i] = starts[j];
++        starts[j] = start;
++    }
++
++    if (playlist_create(NULL, NULL) < 0)
++    {
++        tagcache_search_finish(&tcs);
++        cpu_boost(false);
++        return false;
++    }
++    /* has to be released also when this fails */
++    bool ok = playlist_insert_context_create(NULL, &context,
++                                    PLAYLIST_INSERT_LAST, false, false) >= 0;
++    int room = playlist_get_current()->max_playlist_size, added = 0;
++    long next = current_tick + HZ/2;
++    splash_progress_set_delay(HZ / 2);
++    for (int i = 0; ok && i < albums && room > 0; i++)
++    {
++        int from = starts[i], to = from + 1;
++        /* same test as above: a song without an album ends there */
++        while (to < count && !compare_album(&songs[from], &songs[to]))
++            to++;
++        if (to - from > 1)
++        {
++            if (!tagcache_retrieve(&tcs, songs[from].id, tag_album, buf,
++                                   sizeof(buf)) ||
++                !buf[0] || !strcmp(buf, UNTAGGED))
++                to = from + 1;
++        }
++        if (to - from > room && added)
++            continue;           /* only whole albums, a shorter one may fit */
++        for (int s = from; s < to && room > 0; s++)
++        {
++            if (TIME_AFTER(current_tick, next))
++            {
++                splash_progress(i, albums, "%s (%s)", str(LANG_WAIT),
++                                str(LANG_OFF_ABORT));
++                if (action_userabort(TIMEOUT_NOBLOCK))
++                {   /* what is there is played */
++                    room = 0;
++                    break;
++                }
++                next = current_tick + HZ/4;
++            }
++            if (!tagcache_retrieve(&tcs, songs[s].id, tag_filename, buf,
++                                   sizeof(buf)))
++                continue;
++            if (playlist_insert_context_add(&context, buf) < 0)
++            {
++                room = 0;
++                break;
++            }
++            added++;
++            room--;
++        }
++        yield();
++    }
++    playlist_insert_context_release(&context);
++    tagcache_search_finish(&tcs);
++    cpu_boost(false);
++    if (!added)
++        return false;
++
++    /* the order is already random, also if shuffle is on */
++    playlist_start(0, 0, 0);
++    return true;
++}
++
 +int tagtree_get_screen(struct tree_context *c, int id, int *icon)
 +{
 +    if (c->currtable != TABLE_ROOT || id < 0 || id >= c->dirlength)
@@ -9541,6 +10521,8 @@ index 5cb13d9de0..f36770caa5 100644
 +            *icon = menu_icon(entry);
 +        return GO_TO_ROOT;
 +    }
++    if (icon && entry->extraseek == TAGTREE_SHUFFLE_ALBUMS)
++        *icon = NYX_LIST_ICON(NYX_ICON_SHUFFLE);
 +    for (int i = 0; icon && i < (int)ARRAYLEN(screen_items); i++)
 +        if (screen_items[i].screen == entry->extraseek)
 +            *icon = screen_items[i].icon;
@@ -9606,10 +10588,10 @@ index 5cb13d9de0..f36770caa5 100644
 +}
 +#endif
 diff --git a/apps/tagtree.h b/apps/tagtree.h
-index a13f6c97d5..8bc0aa4256 100644
+index a13f6c97d5..5c43890642 100644
 --- a/apps/tagtree.h
 +++ b/apps/tagtree.h
-@@ -45,7 +45,26 @@ bool tagtree_current_playlist_insert(int position, bool queue);
+@@ -45,7 +45,31 @@ bool tagtree_current_playlist_insert(int position, bool queue);
  int tagtree_add_to_playlist(const char* playlist, bool new_playlist);
  char *tagtree_get_title(struct tree_context* c);
  int tagtree_get_attr(struct tree_context* c);
@@ -9632,12 +10614,17 @@ index a13f6c97d5..8bc0aa4256 100644
 +#ifdef IPOD_VIDEO
 +/* The screen that a row of the first list opens, GO_TO_ROOT if none */
 +int tagtree_get_screen(struct tree_context *c, int id, int *icon);
++/* Not a screen: the line that calls tagtree_shuffle_albums() */
++#define TAGTREE_SHUFFLE_ALBUMS 0x4000
++/* Plays all the albums, whole, one after the other in random order. False if
++ * nothing was started */
++bool tagtree_shuffle_albums(void);
 +#endif
  int tagtree_get_filename(struct tree_context* c, char *buf, int buflen);
  int tagtree_get_custom_action(struct tree_context* c);
  bool tagtree_get_subentry_filename(char *buf, size_t bufsize);
 diff --git a/apps/tree.c b/apps/tree.c
-index a09467b0c2..e6901664e3 100644
+index a09467b0c2..2d16af6fac 100644
 --- a/apps/tree.c
 +++ b/apps/tree.c
 @@ -55,6 +55,10 @@
@@ -9704,7 +10691,7 @@ index a09467b0c2..e6901664e3 100644
          gui_synclist_do_button(&tree_lists, &button);
          tc.selected_item = gui_synclist_get_sel_pos(&tree_lists);
          int customaction = ONPLAY_NO_CUSTOMACTION;
-@@ -803,6 +829,20 @@ static int dirbrowse(void)
+@@ -803,6 +829,27 @@ static int dirbrowse(void)
                          return exit_to_new_screen(GO_TO_PREVIOUS);
                      }
                  }
@@ -9712,11 +10699,18 @@ index a09467b0c2..e6901664e3 100644
 +                if (id3db && tc.dirlevel == 0)
 +                {
 +                    int screen = tagtree_get_screen(&tc, tc.selected_item, NULL);
-+                    if (screen != GO_TO_ROOT)
++                    if (screen != GO_TO_ROOT && screen != TAGTREE_SHUFFLE_ALBUMS)
 +                        return exit_to_new_screen(screen);
 +                    /* all the others need the database */
 +                    if (!database_ready())
 +                    {
++                        restore = do_restore_display;
++                        break;
++                    }
++                    if (screen == TAGTREE_SHUFFLE_ALBUMS)
++                    {
++                        if (tagtree_shuffle_albums())
++                            return exit_to_new_screen(GO_TO_WPS);
 +                        restore = do_restore_display;
 +                        break;
 +                    }
@@ -9725,7 +10719,7 @@ index a09467b0c2..e6901664e3 100644
  #ifdef HAVE_TAGCACHE
                  switch (id3db ? tagtree_enter(&tc, true) : ft_enter(&tc))
  #else
-@@ -825,7 +865,14 @@ static int dirbrowse(void)
+@@ -825,7 +872,14 @@ static int dirbrowse(void)
                  restore = do_restore_display;
                  break;
  
@@ -9740,7 +10734,7 @@ index a09467b0c2..e6901664e3 100644
                  exit_to_new_screen(0);
                  if (*tc.dirfilter > NUM_FILTER_MODES && tc.dirlevel < 1) {
                      exit_func = true;
-@@ -856,9 +903,11 @@ static int dirbrowse(void)
+@@ -856,9 +910,11 @@ static int dirbrowse(void)
                      restore = do_restore_display;
                  break;
  
@@ -9752,7 +10746,7 @@ index a09467b0c2..e6901664e3 100644
  
  #ifdef HAVE_RECORDING
              case ACTION_STD_REC:
-@@ -914,6 +963,11 @@ static int dirbrowse(void)
+@@ -914,6 +970,11 @@ static int dirbrowse(void)
  
                  if (tc.browse->flags & BROWSE_NO_CONTEXT_MENU)
                      break;
@@ -9764,6 +10758,23 @@ index a09467b0c2..e6901664e3 100644
  
                  if(!numentries)
                      onplay_result = onplay(NULL, 0, curr_context, hotkey, customaction);
+diff --git a/firmware/drivers/pcf50605.c b/firmware/drivers/pcf50605.c
+index 41a40b64fd..f67bd1af01 100644
+--- a/firmware/drivers/pcf50605.c
++++ b/firmware/drivers/pcf50605.c
+@@ -99,7 +99,12 @@ void pcf50605_init(void)
+      * sufficient. Defaults:
+      * iPod Video = 0xf5 = 3.0V ON
+      * iPod nano  = 0xef = 2.4V ON */
++#ifdef IPOD_VIDEO
++    /* NYX Wave: as Apple's firmware has it, for less noise and more headroom */
++    pcf50605_write(PCF5060X_D1REGC1, 0xf5); /* 3.0V ON */
++#else
+     pcf50605_write(PCF5060X_D1REGC1, 0xf0); /* 2.5V ON */
++#endif
+     
+     /* PCF5060X_D2REGC1 is set in accordance to the accessory power setting */
+     
 diff --git a/firmware/export/config/ipodvideo.h b/firmware/export/config/ipodvideo.h
 index f409e4ebdc..9a4fbd6ab6 100644
 --- a/firmware/export/config/ipodvideo.h
@@ -9818,6 +10829,32 @@ index 4fa0991c59..ca6a96be3d 100644
  #ifndef MAX_FONT_SIZE
  #if LCD_HEIGHT > 64
  #if MEMORYSIZE > 2
+diff --git a/firmware/sound.c b/firmware/sound.c
+index c7d510dc2f..27016ee0e2 100644
+--- a/firmware/sound.c
++++ b/firmware/sound.c
+@@ -342,6 +342,10 @@ void sound_set_bass(int value)
+     if (!audio_is_initialized)
+         return;
+ 
++#if defined(IPOD_VIDEO) && !defined(BOOTLOADER)
++    if (global_settings.bit_perfect)
++        value = 0;
++#endif
+     audiohw_set_bass(value);
+ 
+     sound_prescaler.bass = sound_value_to_cb(SOUND_BASS, value);
+@@ -355,6 +359,10 @@ void sound_set_treble(int value)
+     if (!audio_is_initialized)
+         return;
+ 
++#if defined(IPOD_VIDEO) && !defined(BOOTLOADER)
++    if (global_settings.bit_perfect)
++        value = 0;
++#endif
+     audiohw_set_treble(value);
+ 
+     sound_prescaler.treble = sound_value_to_cb(SOUND_TREBLE, value);
 diff --git a/firmware/target/arm/usb-drv-arc.c b/firmware/target/arm/usb-drv-arc.c
 index fa6faab524..fec5008030 100644
 --- a/firmware/target/arm/usb-drv-arc.c
@@ -10013,6 +11050,116 @@ index cacd99cff4..9a802d58e9 100644
  
  static struct usb_string_descriptor usb_string_iSerial =
  USB_STRING_INITIALIZER(u"00000000000000000000000000000000000000000");
+diff --git a/lib/rbcodec/SOURCES b/lib/rbcodec/SOURCES
+index 8b16d3c982..7c892e4f72 100644
+--- a/lib/rbcodec/SOURCES
++++ b/lib/rbcodec/SOURCES
+@@ -15,6 +15,7 @@ dsp/dsp_sample_io.c
+ dsp/dsp_sample_input.c
+ dsp/dsp_sample_output.c
+ dsp/eq.c
++dsp/headphone_eq.c
+ dsp/resample.c
+ dsp/pga.c
+ # ifdef HAVE_PITCHCONTROL
+diff --git a/lib/rbcodec/dsp/dsp_core.c b/lib/rbcodec/dsp/dsp_core.c
+index a1a45063ec..5f6af39085 100644
+--- a/lib/rbcodec/dsp/dsp_core.c
++++ b/lib/rbcodec/dsp/dsp_core.c
+@@ -77,6 +77,15 @@ static const dsp_proc_init_fn_type dsp_init_fn[] INITDATA_ATTR = {
+     &dsp_resample_init,
+ };
+ 
++/* Stages left out while audio has to stay as it is */
++#define BIT_PERFECT_SKIPS \
++    (BIT_N(DSP_PROC_PGA) | BIT_N(DSP_PROC_CROSSFEED) | \
++     BIT_N(DSP_PROC_HEADPHONE) | BIT_N(DSP_PROC_EQUALIZER) | \
++     BIT_N(DSP_PROC_PBE) | BIT_N(DSP_PROC_AFR) | BIT_N(DSP_PROC_SURROUND) | \
++     BIT_N(DSP_PROC_CHANNEL_MODE) | BIT_N(DSP_PROC_COMPRESSOR))
++
++static bool bit_perfect;
++
+ /** Processing stages support functions **/
+ static const struct dsp_proc_db_entry *
+ proc_db_entry(const struct dsp_proc_slot *s)
+@@ -460,7 +469,12 @@ void dsp_process(struct dsp_config *dsp, struct dsp_buffer *src,
+         /* Call all active/enabled stages depending if format is
+            same/changed on the last output buffer */
+         for (struct dsp_proc_slot *s = dsp->proc_slots; s; s = s->next)
++        {
++            if (UNLIKELY(bit_perfect) && dsp == &dsp_conf[CODEC_IDX_AUDIO] &&
++                (BIT_N(proc_db_entry(s)->id) & BIT_PERFECT_SKIPS))
++                continue;
+             dsp_proc_call(s, dsp, &buf);
++        }
+ 
+         /* Don't overread/write src/destination */
+         int outcount = MIN(dst->bufcount, buf->remcount);
+@@ -490,6 +504,23 @@ intptr_t dsp_configure(struct dsp_config *dsp, unsigned int setting,
+     return proc_broadcast(dsp, setting, value);
+ }
+ 
++void dsp_set_bit_perfect(bool enable)
++{
++    struct dsp_config *dsp = &dsp_conf[CODEC_IDX_AUDIO];
++
++    if (enable == bit_perfect)
++        return;
++    bit_perfect = enable;
++    /* no leftovers from before, and choose the output function again */
++    dsp_configure(dsp, DSP_FLUSH, 0);
++    dsp->io_data.output_version = 0;
++}
++
++bool dsp_bit_perfect(void)
++{
++    return bit_perfect;
++}
++
+ struct dsp_config *dsp_get_config(unsigned int dsp_id)
+ {
+     if (dsp_id >= DSP_COUNT)
+diff --git a/lib/rbcodec/dsp/dsp_core.h b/lib/rbcodec/dsp/dsp_core.h
+index ec604f51b0..4556664ee8 100644
+--- a/lib/rbcodec/dsp/dsp_core.h
++++ b/lib/rbcodec/dsp/dsp_core.h
+@@ -125,6 +125,11 @@ static inline void dsp_advance_buffer32(struct dsp_buffer *buf,
+     buf->p32[1] += by_count;
+ }
+ 
++/* NYX Wave: audio goes out as it comes in. Only what is needed to play at
++   all, such as a change of sample rate or speed, is still done */
++void dsp_set_bit_perfect(bool enable);
++bool dsp_bit_perfect(void);
++
+ /* Get DSP pointer */
+ struct dsp_config *dsp_get_config(unsigned int dsp_id);
+ 
+diff --git a/lib/rbcodec/dsp/dsp_proc_database.h b/lib/rbcodec/dsp/dsp_proc_database.h
+index b56fac3b84..41b7b0a622 100644
+--- a/lib/rbcodec/dsp/dsp_proc_database.h
++++ b/lib/rbcodec/dsp/dsp_proc_database.h
+@@ -41,6 +41,7 @@ DSP_PROC_DB_START
+ #endif
+     DSP_PROC_DB_ITEM(RESAMPLE)      /* resampler providing output frequency */
+     DSP_PROC_DB_ITEM(CROSSFEED)     /* stereo crossfeed */
++    DSP_PROC_DB_ITEM(HEADPHONE)     /* headphone correction */
+     DSP_PROC_DB_ITEM(EQUALIZER)     /* n-band equalizer */
+ #ifdef HAVE_SW_TONE_CONTROLS
+     DSP_PROC_DB_ITEM(TONE_CONTROLS) /* bass and treble */
+diff --git a/lib/rbcodec/dsp/dsp_sample_output.c b/lib/rbcodec/dsp/dsp_sample_output.c
+index fba195eb83..54838c2899 100644
+--- a/lib/rbcodec/dsp/dsp_sample_output.c
++++ b/lib/rbcodec/dsp/dsp_sample_output.c
+@@ -207,7 +207,7 @@ void dsp_sample_output_format_change(struct sample_io_data *this,
+     };
+ 
+     bool dither = dsp_get_id((void *)this) == CODEC_IDX_AUDIO &&
+-                  dither_data.enabled;
++                  dither_data.enabled && !dsp_bit_perfect();
+     int channels = format->num_channels;
+ 
+     DSP_PRINT_FORMAT(DSP Output, *format);
 diff --git a/lib/rbcodec/dsp/eq.h b/lib/rbcodec/dsp/eq.h
 index 419998ab8c..96ec480d8b 100644
 --- a/lib/rbcodec/dsp/eq.h
@@ -10026,3 +11173,160 @@ index 419998ab8c..96ec480d8b 100644
  
  enum eq_filter_type
  {
+diff --git a/lib/rbcodec/dsp/headphone_eq.c b/lib/rbcodec/dsp/headphone_eq.c
+new file mode 100755
+index 0000000000..aab9e3fbc9
+--- /dev/null
++++ b/lib/rbcodec/dsp/headphone_eq.c
+@@ -0,0 +1,118 @@
++/***************************************************************************
++ * NYX Wave: headphone correction, a second set of filters that is kept
++ * apart from the bands of the equalizer. Same filters as in eq.c.
++ *
++ * This program is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU General Public License
++ * as published by the Free Software Foundation; either version 2
++ * of the License, or (at your option) any later version.
++ *
++ * This software is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY
++ * KIND, either express or implied.
++ *
++ ****************************************************************************/
++#include "platform.h"
++#include "fixedpoint.h"
++#include "dsp_filter.h"
++#include "dsp_proc_entry.h"
++#include "dsp_core.h"
++#include "dsp_misc.h"
++#include "headphone_eq.h"
++#include "pga.h"
++#include "replaygain.h"
++
++static struct eq_band_setting bands[HEADPHONE_EQ_BANDS];
++static int band_count;                                  /* as given */
++static struct dsp_filter filters[HEADPHONE_EQ_BANDS];
++static int filter_count;                                /* in use */
++
++static void update_filters(unsigned int fout)
++{
++    filter_count = 0;
++    for (int i = 0; i < band_count; i++)
++    {
++        const struct eq_band_setting *b = &bands[i];
++        /* nothing to do, or out of what can be played */
++        if (b->gain == 0 || b->cutoff <= 0 || (unsigned)b->cutoff * 2 >= fout)
++            continue;
++
++        typeof (filter_pk_coefs) *coef_gen =
++            b->type == EQ_FILTER_LOW_SHELF ? filter_ls_coefs :
++            b->type == EQ_FILTER_HIGH_SHELF ? filter_hs_coefs : filter_pk_coefs;
++        coef_gen(fp_div(b->cutoff, fout, 32), b->q ?: 1, b->gain,
++                 &filters[filter_count++]);
++    }
++}
++
++static void flush_filters(void)
++{
++    for (int i = 0; i < HEADPHONE_EQ_BANDS; i++)
++        filter_flush(&filters[i]);
++}
++
++void dsp_headphone_eq_set(const struct eq_band_setting *set, int count,
++                          int precut)
++{
++    struct dsp_config *dsp = dsp_get_config(CODEC_IDX_AUDIO);
++
++    band_count = MAX(0, MIN(count, HEADPHONE_EQ_BANDS));
++    for (int i = 0; i < band_count; i++)
++        bands[i] = set[i];
++    update_filters(dsp_get_output_frequency(dsp));
++    flush_filters();
++    pga_set_gain(PGA_HEADPHONE, get_replaygain_int(precut * -10));
++}
++
++void dsp_headphone_eq_enable(bool enable)
++{
++    struct dsp_config *dsp = dsp_get_config(CODEC_IDX_AUDIO);
++
++    if (enable == dsp_proc_enabled(dsp, DSP_PROC_HEADPHONE))
++        return;
++    dsp_proc_enable(dsp, DSP_PROC_HEADPHONE, enable);
++    if (enable)
++        dsp_proc_activate(dsp, DSP_PROC_HEADPHONE, true);
++}
++
++static void headphone_process(struct dsp_proc_entry *this,
++                              struct dsp_buffer **buf_p)
++{
++    struct dsp_buffer *buf = *buf_p;
++
++    for (int i = 0; i < filter_count; i++)
++        filter_process(&filters[i], buf->p32, buf->remcount,
++                       buf->format.num_channels);
++    (void)this;
++}
++
++static intptr_t headphone_configure(struct dsp_proc_entry *this,
++                                    struct dsp_config *dsp,
++                                    unsigned int setting,
++                                    intptr_t value)
++{
++    switch (setting)
++    {
++    case DSP_PROC_INIT:
++        this->process = headphone_process;
++        /* Wouldn't have been getting frequency updates */
++        update_filters(dsp_get_output_frequency(dsp));
++        flush_filters();
++        /* Fall-through */
++    case DSP_PROC_CLOSE:
++        pga_enable_gain(PGA_HEADPHONE, setting == DSP_PROC_INIT);
++        break;
++
++    case DSP_FLUSH:
++        flush_filters();
++        break;
++
++    case DSP_SET_OUT_FREQUENCY:
++        update_filters(value);
++        break;
++    }
++    return 0;
++}
++
++/* Database entry */
++DSP_PROC_DB_ENTRY(HEADPHONE,
++                  headphone_configure);
+diff --git a/lib/rbcodec/dsp/headphone_eq.h b/lib/rbcodec/dsp/headphone_eq.h
+new file mode 100755
+index 0000000000..5bdb831411
+--- /dev/null
++++ b/lib/rbcodec/dsp/headphone_eq.h
+@@ -0,0 +1,15 @@
++/* NYX Wave: headphone correction. GPL version 2 or later. */
++#ifndef _HEADPHONE_EQ_H
++#define _HEADPHONE_EQ_H
++
++#include <stdbool.h>
++#include "eq.h"
++
++#define HEADPHONE_EQ_BANDS 16
++
++/* precut: tenths of dB taken off first, to leave room for the boosts */
++void dsp_headphone_eq_set(const struct eq_band_setting *bands, int count,
++                          int precut);
++void dsp_headphone_eq_enable(bool enable);
++
++#endif /* _HEADPHONE_EQ_H */
+diff --git a/lib/rbcodec/dsp/pga.h b/lib/rbcodec/dsp/pga.h
+index c88a7d72d0..7f53fcb369 100644
+--- a/lib/rbcodec/dsp/pga.h
++++ b/lib/rbcodec/dsp/pga.h
+@@ -27,6 +27,7 @@ enum pga_gain_ids
+ {
+     PGA_EQ_PRECUT = 0,
+     PGA_REPLAYGAIN,
++    PGA_HEADPHONE,
+     PGA_NUM_GAINS,
+ };
+ 

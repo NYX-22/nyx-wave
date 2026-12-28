@@ -9,10 +9,41 @@
 - **Home con gli album recenti**: riprendi da dove eri rimasto
 - **Tema chiaro e scuro**, con lo stesso stile in tutti i menu
 - **Equalizzatore a 15 bande** con curva dal vivo e 8 stili sonori pronti
+- **Correzione cuffie**: carica un profilo [AutoEq](https://autoeq.app) per le tue cuffie e attivalo o disattivalo quando vuoi
+- **Modalità bit-perfect**: i file a 16 bit fino a 48 kHz arrivano al chip audio senza alcuna elaborazione
+- **Album in ordine casuale**: album a caso, ognuno intero e in ordine
 - **Libreria che si crea e si aggiorna da sola**, raggruppata per artista dell'album
 - **Comandi rapidi durante l'ascolto**: casuale, ripeti, preferiti, suono, coda
 - **Menu due volte** per tornare alla Home da qualsiasi punto
 - **Il sistema originale Apple resta** sull'iPod: tieni premuto Menu all'accensione
+
+## Formati audio supportati
+
+| Tipo | Formato | Estensioni |
+|---|---|---|
+| Senza perdita | FLAC | `.flac` |
+|  | ALAC (Apple Lossless) | `.m4a` |
+|  | APE (Monkey's Audio) | `.ape` `.mac` |
+|  | WavPack | `.wv` |
+| Non compressi | WAV | `.wav` |
+|  | AIFF | `.aiff` `.aif` |
+|  | Wave64 | `.w64` |
+| Compressi | MP3 | `.mp3` |
+|  | MP1 e MP2 | `.mp1` `.mp2` `.mpa` |
+|  | AAC e HE-AAC | `.m4a` `.m4b` `.mp4` `.aac` |
+|  | Ogg Vorbis | `.ogg` `.oga` |
+|  | Opus | `.opus` |
+|  | WMA e WMA Pro | `.wma` `.asf` |
+
+I file oltre 48 kHz o 16 bit si ascoltano, ma vengono convertiti: l'uscita dell'iPod Video arriva a 48 kHz e 16 bit. I file protetti da DRM non si possono riprodurre.
+
+## Correzione cuffie
+
+1. Su [autoeq.app](https://autoeq.app) scegli le tue cuffie e scarica un profilo parametrico nel formato EqualizerAPO (un file `.txt`).
+2. Copialo in `.rockbox/headphones` sull'iPod. Se la cartella non c'è, creala.
+3. Sull'iPod apri **Audio → Suono → Corr. cuffie** e sceglilo.
+
+È separata dall'equalizzatore e ricorda il profilo anche da spenta. La modalità bit-perfect esclude entrambi.
 
 ## Schermate
 
