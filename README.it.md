@@ -2,7 +2,7 @@
 
 **Un firmware moderno, solo per la musica, per iPod Video, con un installatore per Windows a un clic.**
 
-[English](README.md) · Basato su [Rockbox](https://www.rockbox.org) · GPL v2 o successiva
+[English](README.md) · [Discord](https://discord.gg/zj2XMYexh8) · Basato su [Rockbox](https://www.rockbox.org) · GPL v2 o successiva
 
 ![NYX Wave con tema chiaro e scuro](Immagini/nyx-wave-it.png)
 
@@ -72,5 +72,11 @@ L'installatore è stato provato su dischi virtuali e su un iPod Video vero da 30
 L'installatore e il firmware sono in italiano e in inglese. L'installatore segue la lingua di Windows e si può cambiare in alto nella finestra.
 
 **Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB).
+
+## Community e supporto
+
+Entra nel [server Discord NYX HUB](https://discord.gg/zj2XMYexh8) per parlare con chi usa NYX Wave, chiedere aiuto, dare opinioni e proporre funzioni nuove. Quando entri, accetta il regolamento per sbloccare i canali.
+
+---
 
 Per compilare, i crediti e la licenza vedi il [README in inglese](README.md).

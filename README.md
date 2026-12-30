@@ -4,7 +4,7 @@
 
 **A modern, music-only firmware for the iPod Video — with a one-click Windows installer.**
 
-[Italiano](README.it.md) · Based on [Rockbox](https://www.rockbox.org) · GPL v2 or later
+[Italiano](README.it.md) · [Discord](https://discord.gg/zj2XMYexh8) · Based on [Rockbox](https://www.rockbox.org) · GPL v2 or later
 
 <img src="Immagini/nyx-wave-en.png" width="860" alt="NYX Wave in its light and dark themes (illustration with real screens)">
 
@@ -81,6 +81,10 @@ It recognises the iPod, saves a copy of its system partition on the PC, copies N
 The installer and the firmware are both in English and Italian. The installer follows the language of Windows, and you can switch it at the top of the window.
 
 **Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). Other iPods are not supported.
+
+## Community and support
+
+Join the [NYX HUB Discord server](https://discord.gg/zj2XMYexh8) to talk with other NYX Wave users, get help, and share opinions and ideas for new features. When you join, accept the rules (in Italian) to unlock the channels.
 
 ## Build it yourself
 
