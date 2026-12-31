@@ -50,7 +50,7 @@ Files above 48 kHz or 16 bits are converted: the output is 16-bit, up to 48 kHz,
 
 ## Add your music
 
-Drag and drop your files onto the iPod, without iTunes. The library updates by itself.
+Drag and drop your files onto the iPod, without iTunes. The library updates by itself. If the iPod does not show up as a disk, [turn off the USB DAC](#usb-sound-card).
 
 - **Album art:** use JPEG images embedded in the files, or an image such as `cover.jpg` in the album folder. Embedded PNG images are not shown. Larger images are scaled down.
 - **Very large libraries:** Apple's 50,000-song limit does not apply, and the FAT32 format goes up to 2 TB. The first scan takes long and the artist and album lists are slower, because the iPod has only 32 or 64 MB of RAM. Browsing by folder does not need the library. Libraries this big have not been tested.
@@ -77,7 +77,10 @@ The computer's audio comes out of the iPod's headphone jack.
 2. Connect the cable and choose **NYX Wave** as the audio output on the computer.
 3. Set the volume with the wheel. On the same page you also find bit-perfect mode, the equalizer and the headphone correction.
 
-While it is on, the computer does not see the iPod as a disk: turn it off when you want to copy music. It also turns off by itself when the iPod is switched off, or one minute after you unplug the cable. The sound is 16-bit, up to 48 kHz.
+> [!IMPORTANT]
+> The USB DAC puts the iPod in charge-only mode by itself, so the computer does not see it as a disk. **Turn it off in Audio → USB DAC** before you copy music or use the installer.
+
+It also turns off by itself when the iPod is switched off, or one minute after you unplug the cable. The sound is 16-bit, up to 48 kHz.
 
 Tested on one 30 GB iPod with Windows. One user got it working with an Android phone, but with regular interruptions: if you try it with a phone, tell us how it goes.
 
@@ -104,7 +107,7 @@ Screens come from the Rockbox simulator, with invented artists and albums.
 > Tested on virtual disks and on one real iPod Video (30 GB). Other sizes have not been tried yet, so keep a copy of your music.
 
 1. Download **NYX Wave Installer** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 or 11, 64-bit).
-2. Connect the iPod and open the installer.
+2. Connect the iPod and open the installer. If you already have NYX Wave, make sure the [USB DAC](#usb-sound-card) is off, or the installer will not find the iPod.
 3. Press **Install NYX Wave**.
 
 Windows may show a warning, because the installer is not digitally signed. The source code is here, and each release has checksums so you can verify the download.

@@ -42,7 +42,7 @@ I file oltre 48 kHz o 16 bit vengono convertiti: l'uscita è a 16 bit e fino a 4
 
 ## Aggiungere la musica
 
-Trascina i file sull'iPod, senza iTunes. La libreria si aggiorna da sola.
+Trascina i file sull'iPod, senza iTunes. La libreria si aggiorna da sola. Se l'iPod non compare come disco, [spegni il DAC USB](#scheda-audio-usb).
 
 - **Copertine:** usa immagini JPEG dentro i file, oppure un'immagine come `cover.jpg` nella cartella dell'album. Le PNG dentro i file non si vedono. Le immagini più grandi vengono ridotte.
 - **Librerie molto grandi:** il limite di 50.000 brani di Apple non vale, e il formato FAT32 arriva a 2 TB. La prima scansione è lunga e gli elenchi di artisti e album sono più lenti, perché l'iPod ha solo 32 o 64 MB di RAM. Per sfogliare le cartelle la libreria non serve. Librerie così grandi non sono state provate.
@@ -69,7 +69,10 @@ Il suono del computer esce dalle cuffie collegate all'iPod.
 2. Collega il cavo e scegli **NYX Wave** come uscita audio del computer.
 3. Regola il volume con la ghiera. Nella stessa pagina trovi anche bit-perfect, equalizzatore e correzione cuffie.
 
-Finché è acceso, il computer non vede l'iPod come disco: spegnilo quando vuoi copiare musica. Si spegne da solo anche quando spegni l'iPod, o un minuto dopo aver staccato il cavo. L'audio è a 16 bit, fino a 48 kHz.
+> [!IMPORTANT]
+> Il DAC USB mette da solo l'iPod in sola ricarica, quindi il computer non lo vede come disco. **Spegnilo in Audio → DAC USB** prima di copiare musica o usare l'installer.
+
+Si spegne da solo anche quando spegni l'iPod, o un minuto dopo aver staccato il cavo. L'audio è a 16 bit, fino a 48 kHz.
 
 Provato su un iPod da 30 GB con Windows. Un utente lo ha fatto funzionare con un telefono Android, ma con interruzioni regolari: se lo provi con un telefono, facci sapere come va.
 
@@ -93,7 +96,7 @@ Le schermate vengono dal simulatore di Rockbox, con artisti e album inventati.
 ## Installazione
 
 1. Scarica **NYX Wave Installer** dalla pagina [Release](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 o 11 a 64 bit).
-2. Collega l'iPod e apri il programma.
+2. Collega l'iPod e apri il programma. Se hai già NYX Wave, controlla che il [DAC USB](#scheda-audio-usb) sia spento, altrimenti l'installer non trova l'iPod.
 3. Premi **Installa NYX Wave**.
 
 Windows potrebbe mostrare un avviso, perché l'installatore non ha una firma digitale. Il codice sorgente è qui e ogni versione ha i codici di controllo per verificare il file scaricato.
