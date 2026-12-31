@@ -7,7 +7,7 @@ string cmd = args[0], dir = args[1];
 Directory.CreateDirectory(dir);
 byte[] bootFile = File.ReadAllBytes(args[2]);
 
-if (cmd == "windows")
+if (cmd is "windows" or "linux")
 {
     using var log = new StreamWriter(args[4]) { AutoFlush = true };
     Console.SetOut(log);

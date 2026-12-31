@@ -2,7 +2,7 @@
 
 # NYX Wave
 
-**A modern, music-only firmware for the iPod Video — with a one-click Windows installer.**
+**A modern, music-only firmware for the iPod Video — with a one-click installer for Windows and Linux.**
 
 [Italiano](README.it.md) · [Discord](https://discord.gg/zj2XMYexh8) · Based on [Rockbox](https://www.rockbox.org) · GPL v2 or later
 
@@ -106,7 +106,7 @@ Screens come from the Rockbox simulator, with invented artists and albums.
 > [!WARNING]
 > Tested on virtual disks and on one real iPod Video (30 GB). Other sizes have not been tried yet, so keep a copy of your music.
 
-1. Download **NYX Wave Installer** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 or 11, 64-bit).
+1. Download **NYX Wave Installer** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 or 11, 64-bit). On Linux, see [below](#linux).
 2. Connect the iPod and open the installer. If you already have NYX Wave, make sure the [USB DAC](#usb-sound-card) is off, or the installer will not find the iPod.
 3. Press **Install NYX Wave**.
 
@@ -116,11 +116,25 @@ Windows may show a warning, because the installer is not digitally signed. The s
 
 It recognises the iPod, saves a copy of its system partition on the PC, copies NYX Wave and installs the Rockbox 4.0 bootloader. It reads back what it writes, and undoes the change if something does not match. If the iPod is formatted for Mac it offers to convert it: **this erases the music**, so it asks first. NYX Wave can be removed from the same program.
 
-The installer and the firmware are both in English and Italian. The installer follows the language of Windows, and you can switch it at the top of the window.
+The installer and the firmware are both in English and Italian. The installer follows the language of your system, and you can switch it at the top of the window.
 
-**Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). The iPod Classic, nano, mini and older iPods are not supported. The installer is only for Windows.
+**Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). The iPod Classic, nano, mini and older iPods are not supported. The installer runs on Windows and Linux.
 
 **SD card or SSD instead of the original disk:** it should work, because NYX Wave is based on Rockbox, but it has only been tested with the original disk.
+
+### Linux
+
+For 64-bit PCs (x86-64). There is nothing else to install.
+
+1. Download **NYX-Wave-Installer-Linux-1.4.tar.gz** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) and extract it.
+2. Open `nyx-wave-installer`. If a double click does nothing, open a terminal in that folder and type `./nyx-wave-installer`.
+3. Connect the iPod, press **Continue** and enter your administrator password when your system asks for it.
+4. Press **Install NYX Wave**.
+
+The password is needed to write to the iPod. Only the part that works on the iPod runs with administrator rights, and it opens USB and FireWire disks only. If your system has no `pkexec`, start the program with `sudo`.
+
+> [!NOTE]
+> Tested on virtual disks and on one real 30 GB iPod, with Ubuntu running inside Windows (WSL). It has not been tried yet on a PC that runs Linux directly, where the password request and the automatic opening of the iPod are different. If you use it, tell us how it goes.
 
 ### Update
 
@@ -161,8 +175,9 @@ Join the [NYX HUB Discord server](https://discord.gg/zj2XMYexh8) to talk with ot
 | `Firmware/` | Changes to Rockbox as a patch, build script, ready package, bootloader |
 | `Firmware/Tema/` | Python generators for themes, icons and fonts |
 | `Firmware/Grafica/` | Boot logo |
-| `Installer/Codice/` | Windows installer (C#, .NET 8, WPF) |
-| `Installer/Prove/` | Tests on simulated iPods |
+| `Installer/Codice/` | Windows installer (C#, .NET 8, WPF), with the engine shared with Linux |
+| `Installer/Linux/` | Linux installer (C#, .NET 8, Avalonia) |
+| `Installer/Prove/`, `Installer/ProveLinux/` | Tests on simulated iPods |
 
 Firmware (Linux or WSL, with the Rockbox ARM toolchain in `PATH`):
 
@@ -170,10 +185,11 @@ Firmware (Linux or WSL, with the Rockbox ARM toolchain in `PATH`):
 Firmware/compila.sh ~/nyx-wave
 ```
 
-Installer (Windows, .NET 8 SDK or later):
+Installers (.NET 8 SDK or later):
 
 ```powershell
-dotnet build Installer/Codice -c Release
+dotnet build Installer/Codice -c Release     # Windows
+dotnet publish Installer/Linux -c Release --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true     # Linux
 ```
 
 ## Credits

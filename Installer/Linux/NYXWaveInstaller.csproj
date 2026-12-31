@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>nyx-wave-installer</AssemblyName>
+    <RootNamespace>NYXWave</RootNamespace>
+    <Version>1.4.0</Version>
+    <Product>NYX Wave Installer</Product>
+    <Copyright>NYX - GNU GPL v2 o successiva. Contiene software del progetto Rockbox.</Copyright>
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.X11" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\Codice\Engine\*.cs" Exclude="..\Codice\Engine\Windows.cs" LinkBase="Engine" />
+    <AvaloniaResource Include="..\Codice\Assets\logo.png" Link="Assets\logo.png" />
+    <EmbeddedResource Include="..\..\Firmware\nyx-wave-ipodvideo.zip" LogicalName="pacchetto" />
+    <EmbeddedResource Include="..\..\Firmware\bootloader-ipodvideo.ipod" LogicalName="bootloader" />
+  </ItemGroup>
+</Project>

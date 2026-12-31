@@ -168,6 +168,10 @@ public sealed record Volume(string Name, string? Root);
 
 public static class Volumes
 {
+    /// <summary>Su Windows il nome si dà dopo, con SetLabel.</summary>
+    public const string? FormatLabel = null;
+    public static void SetLabel(string root) { try { new DriveInfo(root).VolumeLabel = "IPOD"; } catch (IOException) { } }
+
     public static List<Volume> OnDisk(int disk)
     {
         var list = new List<Volume>();

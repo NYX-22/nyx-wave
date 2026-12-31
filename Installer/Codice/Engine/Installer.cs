@@ -109,14 +109,14 @@ public sealed class Installer(byte[] package, byte[] bootloaderFile, string back
             using (Volumes.LockAll(ipod.Disk.Number))
             using (var disk = OpenSame(ipod, write: true))
             {
-                Fat32.Format(disk, layout, (uint)Random.Shared.NextInt64(1, uint.MaxValue), Part(progress, L.T("Formatto l'iPod per Windows", "Formatting for Windows"), 0.25, 0.4), disk.SectorsPerTrack, disk.Heads);
+                Fat32.Format(disk, layout, (uint)Random.Shared.NextInt64(1, uint.MaxValue), Part(progress, L.T("Formatto l'iPod per Windows", "Formatting for Windows"), 0.25, 0.4), disk.SectorsPerTrack, disk.Heads, Volumes.FormatLabel);
                 disk.Refresh();
             }
         }
 
-        progress.Report(new(L.T("Aspetto che Windows mostri l'iPod", "Waiting for Windows"), 0.4));
+        progress.Report(new(L.T("Aspetto che il computer mostri l'iPod", "Waiting for the iPod to appear"), 0.4));
         var root = await Volumes.WaitForRoot(ipod.Disk.Number);
-        if (layout.Format != DataFormat.Fat32) try { new DriveInfo(root).VolumeLabel = "IPOD"; } catch (IOException) { }
+        if (layout.Format != DataFormat.Fat32) Volumes.SetLabel(root);
 
         progress.Report(new(L.T("Copio NYX Wave", "Copying NYX Wave"), 0.45));
         CopyFiles(package, root, Part(progress, L.T("Copio NYX Wave", "Copying NYX Wave"), 0.45, 0.75));

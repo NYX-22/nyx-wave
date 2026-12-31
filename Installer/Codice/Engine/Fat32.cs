@@ -24,7 +24,7 @@ public static class Fat32
         return new Partition(start, disk.Length / l.SectorSize - start, 0x0b);
     }
 
-    public static void Format(IDisk disk, IpodLayout l, uint volumeId, IProgress<double>? progress = null, int sectorsPerTrack = 63, int heads = 255)
+    public static void Format(IDisk disk, IpodLayout l, uint volumeId, IProgress<double>? progress = null, int sectorsPerTrack = 63, int heads = 255, string? label = null)
     {
         if (!CanFormat(l)) throw new IpodException(L.T("Questo iPod usa settori da 2048 byte: va ripristinato da iTunes per Windows, poi si può installare NYX Wave.", "This iPod uses 2048-byte sectors. Restore it with iTunes on Windows first, then install NYX Wave."));
         var p = Target(disk, l);
@@ -68,7 +68,7 @@ public static class Fat32
         b[64] = 0x80;
         b[66] = 0x29;
         BinaryPrimitives.WriteUInt32LittleEndian(s[67..], volumeId);
-        Encoding.ASCII.GetBytes("NO NAME    FAT32   ").CopyTo(b, 71);
+        Encoding.ASCII.GetBytes((label ?? "NO NAME").PadRight(11) + "FAT32   ").CopyTo(b, 71);
         b[510] = 0x55; b[511] = 0xaa;
         BinaryPrimitives.WriteUInt32LittleEndian(s[bps..], 0x41615252);
         BinaryPrimitives.WriteUInt32LittleEndian(s[(bps + 484)..], 0x61417272);
@@ -81,6 +81,13 @@ public static class Fat32
         BinaryPrimitives.WriteUInt32LittleEndian(f.AsSpan(4), 0x0fffffff);
         BinaryPrimitives.WriteUInt32LittleEndian(f.AsSpan(8), 0x0fffffff);
         for (uint i = 0; i < Fats; i++) disk.Write(basePos + (Reserved + i * (long)fat) * bps, f, 0, bps);
+        if (label != null)      // il nome vero sta nella cartella principale, che comincia subito dopo le tabelle
+        {
+            var root = new byte[bps];
+            Encoding.ASCII.GetBytes(label.PadRight(11)).CopyTo(root, 0);
+            root[11] = 0x08;
+            disk.Write(basePos + (Reserved + (long)Fats * fat) * bps, root, 0, bps);
+        }
         disk.Write(basePos + BackupSector * bps, b, 0, b.Length);
         disk.Write(basePos, b, 0, b.Length);
 

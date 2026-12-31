@@ -1,0 +1,49 @@
+<Window x:Class="NYXWave.MainWindow" xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NYX Wave" Width="460" Height="700" CanResize="False" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}" FontFamily="fonts:Inter#Inter" Icon="/Assets/logo.png" UseLayoutRounding="True">
+  <Grid x:Name="Root" RowDefinitions="44,*" Background="{StaticResource Bg}">
+    <DockPanel>
+      <Button x:Name="LangButton" DockPanel.Dock="Right" Classes="quiet" Margin="0,4,8,0" FontSize="12" Click="OnLanguage"/>
+      <TextBlock Text="NYX Wave" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="20,0"/>
+    </DockPanel>
+
+    <Grid Grid.Row="1" Margin="36,0,36,24" RowDefinitions="286,*,Auto">
+      <!-- iPod disegnato -->
+      <Viewbox Height="262" VerticalAlignment="Center">
+        <Border Width="210" Height="350" CornerRadius="22" BorderBrush="#3A3A3C" BorderThickness="1.5" Background="#161618">
+          <Grid>
+            <Border VerticalAlignment="Top" Margin="17,17,17,0" Height="131" CornerRadius="6" Background="Black" BorderBrush="#2C2C2E" BorderThickness="1">
+              <Grid>
+                <Image x:Name="PodLogo" Source="/Assets/logo.png" Width="58" RenderOptions.BitmapInterpolationMode="HighQuality"/>
+                <Path x:Name="PodIcon" Width="44" Height="44" Stroke="White" StrokeThickness="2.6" StrokeLineCap="Round" StrokeJoin="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <StackPanel x:Name="PodProgress" VerticalAlignment="Center" IsVisible="False">
+                  <TextBlock x:Name="Percent" FontSize="34" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                  <Border Height="5" Width="120" CornerRadius="2.5" Background="#2C2C2E" Margin="0,10,0,0" HorizontalAlignment="Center">
+                    <Border x:Name="Bar" CornerRadius="2.5" Background="{StaticResource Accent}" HorizontalAlignment="Left" Width="0"/>
+                  </Border>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <Grid Width="142" Height="142" VerticalAlignment="Bottom" Margin="0,0,0,27">
+              <Ellipse Fill="#2A2A2C"/>
+              <Ellipse x:Name="Center" Width="52" Height="52" Fill="#161618" StrokeThickness="2"/>
+              <TextBlock x:Name="MenuText" Text="MENU" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,13,0,0" Foreground="#A1A1A8"/>
+            </Grid>
+          </Grid>
+        </Border>
+      </Viewbox>
+
+      <StackPanel Grid.Row="1">
+        <TextBlock x:Name="Heading" FontSize="25" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock x:Name="Body" FontSize="14.5" LineHeight="22" Foreground="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0"/>
+        <CheckBox x:Name="Accept" Margin="0,18,0,0" HorizontalAlignment="Center" Foreground="{StaticResource Text}" FontSize="13.5" VerticalContentAlignment="Center" IsCheckedChanged="OnAccept"/>
+      </StackPanel>
+
+      <StackPanel Grid.Row="2">
+        <Button x:Name="Main" Classes="primary" Click="OnMain"/>
+        <Button x:Name="Second" Classes="quiet" Click="OnSecond" Margin="0,8,0,0" HorizontalAlignment="Center"/>
+        <Button x:Name="Third" Classes="quiet" Click="OnThird" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

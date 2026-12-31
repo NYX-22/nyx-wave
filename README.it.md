@@ -1,6 +1,6 @@
 # NYX Wave
 
-**Un firmware moderno, solo per la musica, per iPod Video, con un installatore per Windows a un clic.**
+**Un firmware moderno, solo per la musica, per iPod Video, con un installatore a un clic per Windows e Linux.**
 
 [English](README.md) · [Discord](https://discord.gg/zj2XMYexh8) · Basato su [Rockbox](https://www.rockbox.org) · GPL v2 o successiva
 
@@ -95,7 +95,7 @@ Le schermate vengono dal simulatore di Rockbox, con artisti e album inventati.
 
 ## Installazione
 
-1. Scarica **NYX Wave Installer** dalla pagina [Release](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 o 11 a 64 bit).
+1. Scarica **NYX Wave Installer** dalla pagina [Release](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 o 11 a 64 bit). Per Linux vedi [sotto](#linux).
 2. Collega l'iPod e apri il programma. Se hai già NYX Wave, controlla che il [DAC USB](#scheda-audio-usb) sia spento, altrimenti l'installer non trova l'iPod.
 3. Premi **Installa NYX Wave**.
 
@@ -107,11 +107,25 @@ Prima di ogni modifica il programma salva sul PC una copia del sistema dell'iPod
 
 L'installatore è stato provato su dischi virtuali e su un iPod Video vero da 30 GB. Gli altri tagli non sono ancora stati provati: tieni una copia della tua musica.
 
-L'installatore e il firmware sono in italiano e in inglese. L'installatore segue la lingua di Windows e si può cambiare in alto nella finestra.
+L'installatore e il firmware sono in italiano e in inglese. L'installatore segue la lingua del sistema e si può cambiare in alto nella finestra.
 
-**Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB). iPod Classic, nano, mini e modelli più vecchi non sono supportati. L'installatore è solo per Windows.
+**Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB). iPod Classic, nano, mini e modelli più vecchi non sono supportati. L'installatore funziona su Windows e Linux.
 
 **Scheda SD o SSD al posto del disco originale:** dovrebbe funzionare, perché NYX Wave è basato su Rockbox, ma è stato provato solo con il disco originale.
+
+### Linux
+
+Per PC a 64 bit (x86-64). Non serve installare altro.
+
+1. Scarica **NYX-Wave-Installer-Linux-1.4.tar.gz** dalla pagina [Release](https://github.com/NYX-22/nyx-wave/releases) ed estrailo.
+2. Apri `nyx-wave-installer`. Se il doppio clic non fa niente, apri un terminale in quella cartella e scrivi `./nyx-wave-installer`.
+3. Collega l'iPod, premi **Continua** e inserisci la password di amministratore quando il sistema la chiede.
+4. Premi **Installa NYX Wave**.
+
+La password serve per scrivere sull'iPod. Solo la parte che lavora sull'iPod ha i permessi di amministratore, e apre soltanto dischi USB e FireWire. Se sul tuo sistema manca `pkexec`, avvia il programma con `sudo`.
+
+> [!NOTE]
+> Provato sui dischi virtuali e su un iPod vero da 30 GB, con Ubuntu dentro Windows (WSL). Non è ancora stato provato su un PC con Linux installato, dove la richiesta della password e l'apertura automatica dell'iPod sono diverse. Se lo usi, facci sapere come va.
 
 ### Aggiornare
 
