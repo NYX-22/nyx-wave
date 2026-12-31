@@ -23,7 +23,7 @@ NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that fee
 - **Library that builds and updates itself**, grouped by album artist
 - **Quick controls while playing**: shuffle, repeat, favourites, sound, queue
 - **Menu twice** takes you Home from anywhere
-- **Apple's original firmware stays** on the iPod: hold Menu while it starts
+- **Apple's original firmware stays** on the iPod: [how to open it](#open-apples-system)
 
 ## Supported audio formats
 
@@ -81,6 +81,22 @@ It recognises the iPod, saves a copy of its system partition on the PC, copies N
 The installer and the firmware are both in English and Italian. The installer follows the language of Windows, and you can switch it at the top of the window.
 
 **Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). Other iPods are not supported.
+
+## Open Apple's system
+
+<div align="center">
+
+<img src="Immagini/sistema-apple-en.gif" width="300" alt="Animation: turn the iPod off, hold the centre button and slide the Hold switch, then slide it back">
+
+</div>
+
+1. Unplug the cable, then hold **Menu** and **Play/Pause** together until the iPod turns off.
+2. Hold the **centre button** and slide the **Hold** switch so that the red shows. Apple's system starts.
+3. Once you are in, slide **Hold** back to its normal position.
+
+To return to NYX Wave, restart the iPod with **Menu** and the **centre button**, with Hold off: NYX Wave starts by itself.
+
+The Apple menu in the animation is a drawing, not a real screen.
 
 ## Community and support
 

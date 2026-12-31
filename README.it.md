@@ -15,7 +15,7 @@
 - **Libreria che si crea e si aggiorna da sola**, raggruppata per artista dell'album
 - **Comandi rapidi durante l'ascolto**: casuale, ripeti, preferiti, suono, coda
 - **Menu due volte** per tornare alla Home da qualsiasi punto
-- **Il sistema originale Apple resta** sull'iPod: tieni premuto Menu all'accensione
+- **Il sistema originale Apple resta** sull'iPod: [come aprirlo](#aprire-il-sistema-apple)
 
 ## Formati audio supportati
 
@@ -72,6 +72,22 @@ L'installatore è stato provato su dischi virtuali e su un iPod Video vero da 30
 L'installatore e il firmware sono in italiano e in inglese. L'installatore segue la lingua di Windows e si può cambiare in alto nella finestra.
 
 **Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB).
+
+## Aprire il sistema Apple
+
+<div align="center">
+
+<img src="Immagini/sistema-apple-it.gif" width="300" alt="Animazione: spegni l'iPod, tieni premuto il tasto centrale e sposta Hold, poi rimettilo a posto">
+
+</div>
+
+1. Scollega il cavo, poi tieni premuti insieme **Menu** e **Play/Pausa** finché l'iPod si spegne.
+2. Tieni premuto il **tasto centrale** e sposta l'interruttore **Hold** in modo che si veda il rosso. Parte il sistema Apple.
+3. Quando sei dentro, rimetti **Hold** nella posizione normale.
+
+Per tornare a NYX Wave riavvia l'iPod con **Menu** e il **tasto centrale**, con Hold disinserito: NYX Wave parte da solo.
+
+Il menu Apple nell'animazione è un disegno, non una schermata vera.
 
 ## Community e supporto
 
