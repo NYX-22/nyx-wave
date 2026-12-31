@@ -64,7 +64,7 @@ It is separate from the equalizer, and it remembers your profile when you switch
 
 ## Tips
 
-- **USB sound card:** connect the iPod to a computer and the computer's audio comes out of the iPod's headphone jack. Tested on one 30 GB iPod with Windows.
+- **USB sound card:** the computer's audio comes out of the iPod's headphone jack. It is off by default: before connecting the cable, open **Settings → General Settings → System → USB → USB-DAC** and choose **Always**. Tested on one 30 GB iPod with Windows. It uses the USB Audio standard, so it should also work with an Android phone and an OTG adapter, but that has not been tested.
 - **In the car:** connect the headphone jack to an AUX input. Some stereos may also recognise the iPod through its dock connector, but none has been tested.
 - **Longer battery life:** set a short backlight time. A few seconds after the backlight goes off, NYX Wave also powers down the graphics chip.
 

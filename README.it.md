@@ -56,7 +56,7 @@ Trascina i file sull'iPod, senza iTunes. La libreria si aggiorna da sola.
 
 ## Consigli
 
-- **Scheda audio USB:** collega l'iPod al computer e il suono del computer esce dalle cuffie collegate all'iPod. Provato su un iPod da 30 GB con Windows.
+- **Scheda audio USB:** il suono del computer esce dalle cuffie collegate all'iPod. All'inizio è spenta: prima di collegare il cavo apri **Impostazioni → Impostazioni generali → Sistema → USB → DAC USB** e scegli **Sempre**. Provata su un iPod da 30 GB con Windows. Usa lo standard USB Audio, quindi dovrebbe funzionare anche con un telefono Android e un adattatore OTG, ma non è stato provato.
 - **In auto:** collega l'uscita cuffie all'ingresso AUX. Alcune autoradio potrebbero riconoscere l'iPod anche dal connettore dock, ma non ne è stata provata nessuna.
 - **Più batteria:** imposta un tempo breve per la retroilluminazione. Pochi secondi dopo che si spegne, NYX Wave spegne anche il chip grafico.
 
