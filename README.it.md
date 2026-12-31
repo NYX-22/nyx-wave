@@ -17,6 +17,8 @@
 - **Menu due volte** per tornare alla Home da qualsiasi punto
 - **Il sistema originale Apple resta** sull'iPod: [come aprirlo](#aprire-il-sistema-apple)
 
+Rockbox fa molto di più. NYX Wave è per chi vuole solo la musica, con un'interfaccia più semplice: non riproduce i video, e per quelli puoi sempre aprire il sistema Apple. È nato per un iPod Video usato davvero per ascoltare musica, e continua a ricevere correzioni e miglioramenti.
+
 ## Formati audio supportati
 
 | Tipo | Formato | Estensioni |
@@ -35,7 +37,14 @@
 |  | Opus | `.opus` |
 |  | WMA e WMA Pro | `.wma` `.asf` |
 
-I file oltre 48 kHz o 16 bit si ascoltano, ma vengono convertiti: l'uscita dell'iPod Video arriva a 48 kHz e 16 bit. I file protetti da DRM non si possono riprodurre.
+I file oltre 48 kHz o 16 bit vengono convertiti: l'uscita è a 16 bit e fino a 48 kHz, perché il chip audio dell'iPod (Wolfson WM8758) non va oltre i 48 kHz. Consumano più batteria e spazio senza migliorare la qualità, e quelli a 96 e 192 kHz non sono stati provati su un iPod vero. La scelta migliore sono i **FLAC a 16 bit, 44,1 o 48 kHz**, con la modalità bit-perfect attiva se non vuoi alcuna elaborazione. I file protetti da DRM non si possono riprodurre.
+
+## Aggiungere la musica
+
+Trascina i file sull'iPod, senza iTunes. La libreria si aggiorna da sola.
+
+- **Copertine:** usa immagini JPEG dentro i file, oppure un'immagine come `cover.jpg` nella cartella dell'album. Le PNG dentro i file non si vedono. Le immagini più grandi vengono ridotte.
+- **Librerie molto grandi:** il limite di 50.000 brani di Apple non vale, e il formato FAT32 arriva a 2 TB. La prima scansione è lunga e gli elenchi di artisti e album sono più lenti, perché l'iPod ha solo 32 o 64 MB di RAM. Per sfogliare le cartelle la libreria non serve. Librerie così grandi non sono state provate.
 
 ## Correzione cuffie
 
@@ -44,6 +53,12 @@ I file oltre 48 kHz o 16 bit si ascoltano, ma vengono convertiti: l'uscita dell'
 3. Sull'iPod apri **Audio → Suono → Corr. cuffie** e sceglilo.
 
 È separata dall'equalizzatore e ricorda il profilo anche da spenta. La modalità bit-perfect esclude entrambi.
+
+## Consigli
+
+- **Scheda audio USB:** collega l'iPod al computer e il suono del computer esce dalle cuffie collegate all'iPod. Provato su un iPod da 30 GB con Windows.
+- **In auto:** collega l'uscita cuffie all'ingresso AUX. Alcune autoradio potrebbero riconoscere l'iPod anche dal connettore dock, ma non ne è stata provata nessuna.
+- **Più batteria:** imposta un tempo breve per la retroilluminazione. Pochi secondi dopo che si spegne, NYX Wave spegne anche il chip grafico.
 
 ## Schermate
 
@@ -63,6 +78,8 @@ Le schermate vengono dal simulatore di Rockbox, con artisti e album inventati.
 2. Collega l'iPod e apri il programma.
 3. Premi **Installa NYX Wave**.
 
+Windows potrebbe mostrare un avviso, perché l'installatore non ha una firma digitale. Il codice sorgente è qui e ogni versione ha i codici di controllo per verificare il file scaricato.
+
 <img src="Immagini/installatore-it.png" width="860" alt="Le schermate dell'installatore">
 
 Prima di ogni modifica il programma salva sul PC una copia del sistema dell'iPod. Se l'iPod è formattato per Mac propone di convertirlo: **questa operazione cancella la musica** e parte solo dopo la conferma.
@@ -71,7 +88,21 @@ L'installatore è stato provato su dischi virtuali e su un iPod Video vero da 30
 
 L'installatore e il firmware sono in italiano e in inglese. L'installatore segue la lingua di Windows e si può cambiare in alto nella finestra.
 
-**Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB).
+**Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB). iPod Classic, nano, mini e modelli più vecchi non sono ancora supportati: sono previste altre versioni, senza una data. Per ora l'installatore è solo per Windows, e la versione per Mac è prevista.
+
+**Scheda SD o SSD al posto del disco originale:** dovrebbe funzionare, perché NYX Wave è basato su Rockbox, ma è stato provato solo con il disco originale.
+
+### Aggiornare
+
+Scarica l'ultimo installatore e installa di nuovo.
+
+### Se hai già Rockbox
+
+Non lo perdi: l'installatore rinomina la sua cartella in `.rockbox-prima`. Per tornare indietro cancella la cartella `.rockbox` e rinomina `.rockbox-prima` in `.rockbox`. Non usare **Rimuovi NYX Wave** per questo, perché toglie anche il bootloader.
+
+### Rimuovere NYX Wave
+
+Apri l'installatore e scegli **Rimuovi NYX Wave**: ripristina l'avvio originale Apple. La musica resta sull'iPod, quindi non dovrebbe servire sincronizzare di nuovo con iTunes. La rimozione è stata provata solo su dischi virtuali: tieni una copia.
 
 ## Aprire il sistema Apple
 

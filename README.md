@@ -25,6 +25,8 @@ NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that fee
 - **Menu twice** takes you Home from anywhere
 - **Apple's original firmware stays** on the iPod: [how to open it](#open-apples-system)
 
+Rockbox does much more. NYX Wave is for people who only want music, with a simpler interface: it does not play videos, and for those you can still open Apple's system. It was designed for an iPod Video that is really used to listen to music, and it keeps getting fixes and improvements.
+
 ## Supported audio formats
 
 | Type | Format | Extensions |
@@ -43,7 +45,14 @@ NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that fee
 |  | Opus | `.opus` |
 |  | WMA and WMA Pro | `.wma` `.asf` |
 
-Files above 48 kHz or 16 bits do play, but they are converted: the output goes up to 48 kHz and 16 bits. DRM-protected files cannot be played.
+Files above 48 kHz or 16 bits are converted: the output is 16-bit, up to 48 kHz, because the iPod's audio chip (Wolfson WM8758) cannot go above 48 kHz. They use more battery and space with no gain in quality, and 96 and 192 kHz files have not been tested on a real iPod. The best choice is **16-bit FLAC at 44.1 or 48 kHz**, with bit-perfect mode on if you want no processing at all. DRM-protected files cannot be played.
+
+## Add your music
+
+Drag and drop your files onto the iPod, without iTunes. The library updates by itself.
+
+- **Album art:** use JPEG images embedded in the files, or an image such as `cover.jpg` in the album folder. Embedded PNG images are not shown. Larger images are scaled down.
+- **Very large libraries:** Apple's 50,000-song limit does not apply, and the FAT32 format goes up to 2 TB. The first scan takes long and the artist and album lists are slower, because the iPod has only 32 or 64 MB of RAM. Browsing by folder does not need the library. Libraries this big have not been tested.
 
 ## Headphone correction
 
@@ -52,6 +61,12 @@ Files above 48 kHz or 16 bits do play, but they are converted: the output goes u
 3. On the iPod open **Audio → Sound → Headphone EQ** and choose it.
 
 It is separate from the equalizer, and it remembers your profile when you switch it off. Bit-perfect mode leaves out both.
+
+## Tips
+
+- **USB sound card:** connect the iPod to a computer and the computer's audio comes out of the iPod's headphone jack. Tested on one 30 GB iPod with Windows.
+- **In the car:** connect the headphone jack to an AUX input. Some stereos may also recognise the iPod through its dock connector, but none has been tested.
+- **Longer battery life:** set a short backlight time. A few seconds after the backlight goes off, NYX Wave also powers down the graphics chip.
 
 ## Screens
 
@@ -74,13 +89,29 @@ Screens come from the Rockbox simulator, with invented artists and albums.
 2. Connect the iPod and open the installer.
 3. Press **Install NYX Wave**.
 
+Windows may show a warning, because the installer is not digitally signed. The source code is here, and each release has checksums so you can verify the download.
+
 <img src="Immagini/installatore-en.png" width="860" alt="The installer's screens">
 
 It recognises the iPod, saves a copy of its system partition on the PC, copies NYX Wave and installs the Rockbox 4.0 bootloader. It reads back what it writes, and undoes the change if something does not match. If the iPod is formatted for Mac it offers to convert it: **this erases the music**, so it asks first. NYX Wave can be removed from the same program.
 
 The installer and the firmware are both in English and Italian. The installer follows the language of Windows, and you can switch it at the top of the window.
 
-**Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). Other iPods are not supported.
+**Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). The iPod Classic, nano, mini and older iPods are not supported yet: other versions are planned, with no date. The installer is only for Windows for now, and a Mac version is planned.
+
+**SD card or SSD instead of the original disk:** it should work, because NYX Wave is based on Rockbox, but it has only been tested with the original disk.
+
+### Update
+
+Download the latest installer and install again.
+
+### If you already have Rockbox
+
+You do not lose it: the installer renames its folder to `.rockbox-prima`. To go back, delete the `.rockbox` folder and rename `.rockbox-prima` to `.rockbox`. Do not use **Remove NYX Wave** for this, because it also takes out the bootloader.
+
+### Remove NYX Wave
+
+Open the installer and choose **Remove NYX Wave**: it brings back Apple's original startup. Your music stays on the iPod, so you should not need to sync with iTunes again. Removal has only been tested on virtual disks, so keep a backup.
 
 ## Open Apple's system
 
@@ -127,7 +158,7 @@ dotnet build Installer/Codice -c Release
 ## Credits
 
 - **[NYX-22](https://github.com/NYX-22)** — idea, design direction, testing
-- **Claude** (Anthropic) — co-author of the code
+- **Claude** (Anthropic) — AI co-author of the code
 - **The Rockbox contributors** — the firmware this is built on
 - **Dave Chapman** — ipodpatcher, on which the installer's firmware logic is based
 - **Rasmus Andersson** — the Inter typeface (SIL Open Font License)
