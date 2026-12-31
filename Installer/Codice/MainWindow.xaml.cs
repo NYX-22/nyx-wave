@@ -184,7 +184,7 @@ public partial class MainWindow : Window
     void ShowRestart()
     {
         _page = ShowRestart;
-        Page(L.T("Riavvia l'iPod", "Restart the iPod"), L.T("Stacca il cavo, poi tieni premuti insieme Menu e il tasto centrale finché compare la mela.\nPer aprire il sistema Apple, tieni premuto Menu mentre l'iPod si accende.", "Unplug the cable, then hold Menu and the centre button together until the apple appears.\nTo open Apple's system, hold Menu while the iPod starts."),
+        Page(L.T("Riavvia l'iPod", "Restart the iPod"), L.T("Stacca il cavo, poi tieni premuti insieme Menu e il tasto centrale finché compare la mela.\nPer aprire il sistema Apple: a iPod spento, tieni premuto il tasto centrale e sposta Hold. Poi rimetti Hold a posto.", "Unplug the cable, then hold Menu and the centre button together until the apple appears.\nTo open Apple's system: with the iPod off, hold the centre button and slide Hold. Then slide Hold back."),
         "", L.T("Fine", "Done"), Close, L.T("Installa su un altro iPod", "Install on another iPod"), SearchAgain, keys: true);
     }
 

@@ -20,6 +20,7 @@ NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that fee
 - **Headphone correction**: load an [AutoEq](https://autoeq.app) profile for your headphones and switch it on or off at any time
 - **Bit-perfect mode**: 16-bit files up to 48 kHz reach the audio chip without any processing
 - **Shuffle by album**: random albums, each one whole and in order
+- **USB sound card**: use the iPod as the headphone output of your computer, with [its own page](#usb-sound-card)
 - **Library that builds and updates itself**, grouped by album artist
 - **Quick controls while playing**: shuffle, repeat, favourites, sound, queue
 - **Menu twice** takes you Home from anywhere
@@ -62,9 +63,26 @@ Drag and drop your files onto the iPod, without iTunes. The library updates by i
 
 It is separate from the equalizer, and it remembers your profile when you switch it off. Bit-perfect mode leaves out both.
 
+## USB sound card
+
+<div align="center">
+
+<img src="Immagini/dac-usb-en.png" width="320" alt="The USB DAC page: volume, sample rate, battery and controls">
+
+</div>
+
+The computer's audio comes out of the iPod's headphone jack.
+
+1. On the iPod open **Audio → USB DAC** and press the centre button to turn it on. The iPod switches to charging only by itself.
+2. Connect the cable and choose **NYX Wave** as the audio output on the computer.
+3. Set the volume with the wheel. On the same page you also find bit-perfect mode, the equalizer and the headphone correction.
+
+While it is on, the computer does not see the iPod as a disk: turn it off when you want to copy music. It also turns off by itself when the iPod is switched off, or one minute after you unplug the cable. The sound is 16-bit, up to 48 kHz.
+
+Tested on one 30 GB iPod with Windows. One user got it working with an Android phone, but with regular interruptions: if you try it with a phone, tell us how it goes.
+
 ## Tips
 
-- **USB sound card:** the computer's audio comes out of the iPod's headphone jack. It is off by default: before connecting the cable, open **Settings → General Settings → System → USB → USB-DAC** and choose **Always**. Tested on one 30 GB iPod with Windows. It uses the USB Audio standard, so it should also work with an Android phone and an OTG adapter, but that has not been tested.
 - **In the car:** connect the headphone jack to an AUX input. Some stereos may also recognise the iPod through its dock connector, but none has been tested.
 - **Longer battery life:** set a short backlight time. A few seconds after the backlight goes off, NYX Wave also powers down the graphics chip.
 

@@ -12,6 +12,7 @@
 - **Correzione cuffie**: carica un profilo [AutoEq](https://autoeq.app) per le tue cuffie e attivalo o disattivalo quando vuoi
 - **Modalità bit-perfect**: i file a 16 bit fino a 48 kHz arrivano al chip audio senza alcuna elaborazione
 - **Album in ordine casuale**: album a caso, ognuno intero e in ordine
+- **Scheda audio USB**: usa l'iPod come uscita cuffie del computer, con [una pagina dedicata](#scheda-audio-usb)
 - **Libreria che si crea e si aggiorna da sola**, raggruppata per artista dell'album
 - **Comandi rapidi durante l'ascolto**: casuale, ripeti, preferiti, suono, coda
 - **Menu due volte** per tornare alla Home da qualsiasi punto
@@ -54,9 +55,26 @@ Trascina i file sull'iPod, senza iTunes. La libreria si aggiorna da sola.
 
 È separata dall'equalizzatore e ricorda il profilo anche da spenta. La modalità bit-perfect esclude entrambi.
 
+## Scheda audio USB
+
+<div align="center">
+
+<img src="Immagini/dac-usb-it.png" width="320" alt="La pagina DAC USB: volume, frequenza, batteria e comandi">
+
+</div>
+
+Il suono del computer esce dalle cuffie collegate all'iPod.
+
+1. Sull'iPod apri **Audio → DAC USB** e premi il tasto centrale per accenderlo. L'iPod passa da solo in sola ricarica.
+2. Collega il cavo e scegli **NYX Wave** come uscita audio del computer.
+3. Regola il volume con la ghiera. Nella stessa pagina trovi anche bit-perfect, equalizzatore e correzione cuffie.
+
+Finché è acceso, il computer non vede l'iPod come disco: spegnilo quando vuoi copiare musica. Si spegne da solo anche quando spegni l'iPod, o un minuto dopo aver staccato il cavo. L'audio è a 16 bit, fino a 48 kHz.
+
+Provato su un iPod da 30 GB con Windows. Un utente lo ha fatto funzionare con un telefono Android, ma con interruzioni regolari: se lo provi con un telefono, facci sapere come va.
+
 ## Consigli
 
-- **Scheda audio USB:** il suono del computer esce dalle cuffie collegate all'iPod. All'inizio è spenta: prima di collegare il cavo apri **Impostazioni → Impostazioni generali → Sistema → USB → DAC USB** e scegli **Sempre**. Provata su un iPod da 30 GB con Windows. Usa lo standard USB Audio, quindi dovrebbe funzionare anche con un telefono Android e un adattatore OTG, ma non è stato provato.
 - **In auto:** collega l'uscita cuffie all'ingresso AUX. Alcune autoradio potrebbero riconoscere l'iPod anche dal connettore dock, ma non ne è stata provata nessuna.
 - **Più batteria:** imposta un tempo breve per la retroilluminazione. Pochi secondi dopo che si spegne, NYX Wave spegne anche il chip grafico.
 

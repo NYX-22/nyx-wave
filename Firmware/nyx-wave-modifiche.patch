@@ -906,7 +906,7 @@ index 787d930468..9dfe4c06d4 100644
          case CONTEXT_SETTINGS_TIME:
          case CONTEXT_SETTINGS:
 diff --git a/apps/lang/english.lang b/apps/lang/english.lang
-index 20357b447c..229c45013d 100644
+index 20357b447c..0dc8dafe16 100644
 --- a/apps/lang/english.lang
 +++ b/apps/lang/english.lang
 @@ -92,13 +92,13 @@
@@ -963,7 +963,7 @@ index 20357b447c..229c45013d 100644
    </voice>
  </phrase>
  <phrase>
-@@ -17330,3 +17327,983 @@
+@@ -17330,3 +17327,1151 @@
      ipod6g,ipodnano4g: "Click wheel side"
    </voice>
  </phrase>
@@ -1947,8 +1947,176 @@ index 20357b447c..229c45013d 100644
 +    *: "Bit-perfect: equalizer and effects are left out"
 +  </voice>
 +</phrase>
++<phrase>
++  id: LANG_NYX_TAB_DAC
++  desc: audio section: tab of the USB sound card
++  user: core
++  <source>
++    *: "USB DAC"
++  </source>
++  <dest>
++    *: "USB DAC"
++  </dest>
++  <voice>
++    *: "USB DAC"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_OFF_1
++  desc: USB sound card page, while off, first line
++  user: core
++  <source>
++    *: "The iPod becomes the sound card"
++  </source>
++  <dest>
++    *: "The iPod becomes the sound card"
++  </dest>
++  <voice>
++    *: "The iPod becomes the sound card"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_OFF_2
++  desc: USB sound card page, while off, second line
++  user: core
++  <source>
++    *: "of your computer or phone"
++  </source>
++  <dest>
++    *: "of your computer or phone"
++  </dest>
++  <voice>
++    *: "of your computer or phone"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_OFF
++  desc: USB sound card is off
++  user: core
++  <source>
++    *: "Off"
++  </source>
++  <dest>
++    *: "Off"
++  </dest>
++  <voice>
++    *: "Off"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_PLUG
++  desc: USB sound card on, no cable
++  user: core
++  <source>
++    *: "Connect the cable"
++  </source>
++  <dest>
++    *: "Connect the cable"
++  </dest>
++  <voice>
++    *: "Connect the cable"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_WAIT
++  desc: USB sound card on, no answer from the computer yet
++  user: core
++  <source>
++    *: "Connecting..."
++  </source>
++  <dest>
++    *: "Connecting..."
++  </dest>
++  <voice>
++    *: "Connecting..."
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_READY
++  desc: USB sound card on, silent
++  user: core
++  <source>
++    *: "Ready"
++  </source>
++  <dest>
++    *: "Ready"
++  </dest>
++  <voice>
++    *: "Ready"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_PLAYING
++  desc: USB sound card on, sound coming in
++  user: core
++  <source>
++    *: "Playing"
++  </source>
++  <dest>
++    *: "Playing"
++  </dest>
++  <voice>
++    *: "Playing"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_LOST
++  desc: USB sound card: pieces of sound that did not arrive
++  user: core
++  <source>
++    *: "Lost: %d"
++  </source>
++  <dest>
++    *: "Lost: %d"
++  </dest>
++  <voice>
++    *: "Lost: %d"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_BATTERY
++  desc: USB sound card page: battery level
++  user: core
++  <source>
++    *: "Battery %d%%"
++  </source>
++  <dest>
++    *: "Battery %d%%"
++  </dest>
++  <voice>
++    *: "Battery %d%%"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_HINT
++  desc: USB sound card page, keys
++  user: core
++  <source>
++    *: "Wheel: change - Select: next - Menu: back"
++  </source>
++  <dest>
++    *: "Wheel: change - Select: next - Menu: back"
++  </dest>
++  <voice>
++    *: "Wheel: change - Select: next - Menu: back"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_HINT_SWITCH
++  desc: USB sound card page, keys on the switch
++  user: core
++  <source>
++    *: "Select: turn on or off - Menu: back"
++  </source>
++  <dest>
++    *: "Select: turn on or off - Menu: back"
++  </dest>
++  <voice>
++    *: "Select: turn on or off - Menu: back"
++  </voice>
++</phrase>
 diff --git a/apps/lang/italiano.lang b/apps/lang/italiano.lang
-index daea861086..6178508923 100644
+index daea861086..85f26c019f 100644
 --- a/apps/lang/italiano.lang
 +++ b/apps/lang/italiano.lang
 @@ -287,10 +287,10 @@
@@ -2010,7 +2178,7 @@ index daea861086..6178508923 100644
    </voice>
  </phrase>
  <phrase>
-@@ -17260,3 +17257,983 @@
+@@ -17260,3 +17257,1151 @@
      ipod6g,ipodnano4g: "Lato della ghiera"
    </voice>
  </phrase>
@@ -2994,6 +3162,174 @@ index daea861086..6178508923 100644
 +    *: "Bit-perfect: equalizzatore ed effetti esclusi"
 +  </voice>
 +</phrase>
++<phrase>
++  id: LANG_NYX_TAB_DAC
++  desc: audio section: tab of the USB sound card
++  user: core
++  <source>
++    *: "USB DAC"
++  </source>
++  <dest>
++    *: "DAC USB"
++  </dest>
++  <voice>
++    *: "DAC USB"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_OFF_1
++  desc: USB sound card page, while off, first line
++  user: core
++  <source>
++    *: "The iPod becomes the sound card"
++  </source>
++  <dest>
++    *: "L'iPod diventa la scheda audio"
++  </dest>
++  <voice>
++    *: "L'iPod diventa la scheda audio"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_OFF_2
++  desc: USB sound card page, while off, second line
++  user: core
++  <source>
++    *: "of your computer or phone"
++  </source>
++  <dest>
++    *: "del computer o del telefono"
++  </dest>
++  <voice>
++    *: "del computer o del telefono"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_OFF
++  desc: USB sound card is off
++  user: core
++  <source>
++    *: "Off"
++  </source>
++  <dest>
++    *: "Spento"
++  </dest>
++  <voice>
++    *: "Spento"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_PLUG
++  desc: USB sound card on, no cable
++  user: core
++  <source>
++    *: "Connect the cable"
++  </source>
++  <dest>
++    *: "Collega il cavo"
++  </dest>
++  <voice>
++    *: "Collega il cavo"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_WAIT
++  desc: USB sound card on, no answer from the computer yet
++  user: core
++  <source>
++    *: "Connecting..."
++  </source>
++  <dest>
++    *: "Collegamento..."
++  </dest>
++  <voice>
++    *: "Collegamento..."
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_READY
++  desc: USB sound card on, silent
++  user: core
++  <source>
++    *: "Ready"
++  </source>
++  <dest>
++    *: "Pronto"
++  </dest>
++  <voice>
++    *: "Pronto"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_PLAYING
++  desc: USB sound card on, sound coming in
++  user: core
++  <source>
++    *: "Playing"
++  </source>
++  <dest>
++    *: "In ascolto"
++  </dest>
++  <voice>
++    *: "In ascolto"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_LOST
++  desc: USB sound card: pieces of sound that did not arrive
++  user: core
++  <source>
++    *: "Lost: %d"
++  </source>
++  <dest>
++    *: "Persi: %d"
++  </dest>
++  <voice>
++    *: "Persi: %d"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_BATTERY
++  desc: USB sound card page: battery level
++  user: core
++  <source>
++    *: "Battery %d%%"
++  </source>
++  <dest>
++    *: "Batteria %d%%"
++  </dest>
++  <voice>
++    *: "Batteria %d%%"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_HINT
++  desc: USB sound card page, keys
++  user: core
++  <source>
++    *: "Wheel: change - Select: next - Menu: back"
++  </source>
++  <dest>
++    *: "Rotella: modifica - Centro: avanti - Menu: indietro"
++  </dest>
++  <voice>
++    *: "Rotella: modifica - Centro: avanti - Menu: indietro"
++  </voice>
++</phrase>
++<phrase>
++  id: LANG_NYX_DAC_HINT_SWITCH
++  desc: USB sound card page, keys on the switch
++  user: core
++  <source>
++    *: "Select: turn on or off - Menu: back"
++  </source>
++  <dest>
++    *: "Centro: accendi o spegni - Menu: indietro"
++  </dest>
++  <voice>
++    *: "Centro: accendi o spegni - Menu: indietro"
++  </voice>
++</phrase>
 diff --git a/apps/main.c b/apps/main.c
 index a848f30b22..bcc385ae8b 100644
 --- a/apps/main.c
@@ -3454,10 +3790,10 @@ index c93894c524..a305358ecf 100644
 +#endif
 diff --git a/apps/nyx_audio.c b/apps/nyx_audio.c
 new file mode 100755
-index 0000000000..45fcda3319
+index 0000000000..57d5fbbbe6
 --- /dev/null
 +++ b/apps/nyx_audio.c
-@@ -0,0 +1,786 @@
+@@ -0,0 +1,960 @@
 +/***************************************************************************
 + * NYX Wave: the audio section, all on one screen.
 + *
@@ -3469,7 +3805,7 @@ index 0000000000..45fcda3319
 + * This software is distributed on an "AS IS" basis, WITHOUT WARRANTY OF ANY
 + * KIND, either express or implied.
 + *
-+ * Four pages behind one row of tabs, each with a picture on top and cards
++ * Five pages behind one row of tabs, each with a picture on top and cards
 + * below. On the tabs: wheel or left/right to change page, select to enter.
 + * In a page: left/right for the card, wheel for its value, hold select for
 + * the default value, menu to go back to the tabs.
@@ -3485,6 +3821,8 @@ index 0000000000..45fcda3319
 +#include "crossfeed.h"
 +#include "dsp_core.h"
 +#include "playback.h"
++#include "powermgmt.h"
++#include "usb.h"
 +#include "font.h"
 +#include "lang.h"
 +#include "lcd.h"
@@ -3502,6 +3840,9 @@ index 0000000000..45fcda3319
 +#include "nyx_headphones.h"
 +#include "nyx_sound.h"
 +#include "nyx_ui.h"
++#ifdef USB_ENABLE_AUDIO
++#include "usbstack/usb_audio.h"
++#endif
 +
 +#define PIC_X      32               /* same place as the equalizer's graph */
 +#define PIC_Y      35
@@ -3512,12 +3853,14 @@ index 0000000000..45fcda3319
 +#define COLUMNS    3
 +#define HINT_Y     223
 +
-+enum page { PAGE_TONE = 0, PAGE_EQ, PAGE_SPACE, PAGE_EFFECTS, PAGE_COUNT };
++enum page { PAGE_TONE = 0, PAGE_EQ, PAGE_SPACE, PAGE_EFFECTS, PAGE_DAC,
++            PAGE_COUNT };
 +enum kind { K_SETTING = 0, K_VOLUME, K_LIMIT, K_STYLE, K_WIDTH, K_TIMESTRETCH,
-+            K_BASS_CUTOFF, K_TREBLE_CUTOFF, K_HEADPHONES };
++            K_BASS_CUTOFF, K_TREBLE_CUTOFF, K_HEADPHONES, K_DAC };
 +
 +static const int tab_names[PAGE_COUNT] = {
-+    LANG_NYX_TAB_TONE, LANG_EQUALIZER, LANG_NYX_TAB_SPACE, LANG_NYX_TAB_EFFECTS
++    LANG_NYX_TAB_TONE, LANG_EQUALIZER, LANG_NYX_TAB_SPACE, LANG_NYX_TAB_EFFECTS,
++    LANG_NYX_TAB_DAC
 +};
 +
 +struct control {
@@ -3576,6 +3919,16 @@ index 0000000000..45fcda3319
 +    { LANG_NYX_BIT_PERFECT,     &global_settings.bit_perfect, K_SETTING, NULL },
 +};
 +
++static const struct control dac_controls[] = {
++    { LANG_NYX_TAB_DAC,         NULL, K_DAC, NULL },
++    { LANG_VOLUME,              &global_status.volume, K_VOLUME, NULL },
++    { LANG_NYX_BIT_PERFECT,     &global_settings.bit_perfect, K_SETTING, NULL },
++    { LANG_EQUALIZER,           &global_settings.eq_enabled, K_SETTING, NULL },
++    { LANG_NYX_HP_CARD,         NULL, K_HEADPHONES, NULL },
++    { LANG_NYX_VOLUME_LIMIT,    &global_settings.volume_limit, K_LIMIT, NULL },
++};
++#define DAC_CARD_VOLUME 1
++
 +static const struct {
 +    const struct control *list;
 +    int count;
@@ -3583,6 +3936,7 @@ index 0000000000..45fcda3319
 +    [PAGE_TONE]    = { tone_controls, ARRAYLEN(tone_controls) },
 +    [PAGE_SPACE]   = { space_controls, ARRAYLEN(space_controls) },
 +    [PAGE_EFFECTS] = { effect_controls, ARRAYLEN(effect_controls) },
++    [PAGE_DAC]     = { dac_controls, ARRAYLEN(dac_controls) },
 +};
 +
 +/* corner frequencies of the tone controls in the WM8758, in Hz */
@@ -3594,13 +3948,78 @@ index 0000000000..45fcda3319
 +static int first_row[PAGE_COUNT];
 +static bool in_page, changed, stretch_changed;
 +
++/** USB sound card **/
++
++enum dac_state { DAC_OFF = 0, DAC_PLUG, DAC_WAIT, DAC_READY, DAC_PLAYING };
++
++/* What the page shows, to draw it again only when it changes */
++struct dac_status {
++    enum dac_state state;
++    int volume, battery, lost;
++    unsigned long rate;
++};
++
++#ifdef USB_ENABLE_AUDIO
++static bool dac_on(void)
++{
++    return usb_get_dac();
++}
++static void dac_enable(bool on)
++{
++    usb_set_dac(on);
++}
++static void dac_get(struct dac_status *s)
++{
++    s->state = !usb_get_dac() ? DAC_OFF : !usb_inserted() ? DAC_PLUG :
++               !usb_audio_get_active() ? DAC_WAIT :
++               !usb_audio_get_playing() ? DAC_READY : DAC_PLAYING;
++    s->rate = usb_audio_get_playback_sampling_frequency();
++    s->lost = s->state == DAC_PLAYING ? usb_audio_get_frames_dropped() : 0;
++}
++#else   /* the simulator plays a computer that connects after a while */
++static bool fake_on;
++static long fake_since;
++static bool dac_on(void)
++{
++    return fake_on;
++}
++static void dac_enable(bool on)
++{
++    fake_on = on;
++    fake_since = current_tick;
++}
++static void dac_get(struct dac_status *s)
++{
++    int seconds = (current_tick - fake_since) / HZ;
++    s->state = !fake_on ? DAC_OFF : seconds < 3 ? DAC_PLUG :
++               seconds < 5 ? DAC_WAIT : seconds < 7 ? DAC_READY : DAC_PLAYING;
++    s->rate = 48000;
++    s->lost = 0;
++}
++#endif
++
++static struct dac_status dac_shown;
++
++static bool dac_changed(void)
++{
++    struct dac_status now;
++    memset(&now, 0, sizeof(now));
++    dac_get(&now);
++    now.volume = global_status.volume;      /* the host can change it too */
++    now.battery = battery_level();
++    if (!memcmp(&now, &dac_shown, sizeof(now)))
++        return false;
++    dac_shown = now;
++    return true;
++}
++
 +/** Values **/
 +
 +/* Range of a control; a step of 0 means that it has none */
 +static void get_range(const struct control *c, int *min, int *max, int *step)
 +{
 +    *min = *max = *step = 0;
-+    if (c->kind == K_STYLE || c->kind == K_HEADPHONES)
++    if (c->kind == K_STYLE || c->kind == K_HEADPHONES || c->kind == K_DAC)
 +        return;
 +    if (c->kind == K_LIMIT)
 +    {
@@ -3644,7 +4063,7 @@ index 0000000000..45fcda3319
 +/* Position in the range, so for a table the position in it */
 +static int get_value(const struct control *c)
 +{
-+    if (c->kind == K_STYLE || c->kind == K_HEADPHONES)
++    if (c->kind == K_STYLE || c->kind == K_HEADPHONES || c->kind == K_DAC)
 +        return 0;
 +    if (c->kind == K_LIMIT)
 +        return global_settings.volume_limit;
@@ -3741,7 +4160,8 @@ index 0000000000..45fcda3319
 +static void reset(const struct control *c)
 +{
 +    /* a jump of the volume could hurt */
-+    if (c->kind == K_VOLUME || c->kind == K_STYLE || c->kind == K_HEADPHONES)
++    if (c->kind == K_VOLUME || c->kind == K_STYLE || c->kind == K_HEADPHONES ||
++        c->kind == K_DAC)
 +        return;
 +    if (c->kind == K_LIMIT)
 +    {
@@ -3788,6 +4208,8 @@ index 0000000000..45fcda3319
 +            return nyx_sound_style_name();
 +        case K_HEADPHONES:
 +            return nyx_headphones_name(buf, size);
++        case K_DAC:
++            return str(dac_on() ? LANG_ON : LANG_OFF);
 +        case K_LIMIT:
 +            format_sound_value(buf, size, SOUND_VOLUME, value);
 +            return trim(buf);
@@ -3925,6 +4347,66 @@ index 0000000000..45fcda3319
 +    }
 +}
 +
++/* The sound card: its state, and the volume in large */
++static void draw_dac(const struct colors *k)
++{
++    static const int names[] = {
++        [DAC_OFF] = LANG_NYX_DAC_OFF, [DAC_PLUG] = LANG_NYX_DAC_PLUG,
++        [DAC_WAIT] = LANG_NYX_DAC_WAIT, [DAC_READY] = LANG_NYX_DAC_READY,
++        [DAC_PLAYING] = LANG_NYX_DAC_PLAYING
++    };
++    const struct control *volume = &dac_controls[DAC_CARD_VOLUME];
++    const struct dac_status *s = &dac_shown;
++    const int x = 20, right = LCD_WIDTH - 20;
++    const unsigned card = nyx_shade(NYX_CARD, k->fg, k->bg);
++    char buf[64];
++
++    dac_changed();      /* so that it is up to date */
++    nyx_fill_round(8, 31, LCD_WIDTH - 16, 92, 10, card);
++    nyx_draw_dot(x + 4, 47, 4, s->state == DAC_PLAYING ? k->accent :
++                 s->state == DAC_READY ? k->fg : k->muted);
++    nyx_draw_text(x + 15, 39, 200, str(names[s->state]), nyx_font_title, k->fg);
++    nyx_draw_switch(right - NYX_SWITCH_W, 38, s->state != DAC_OFF, card);
++
++    if (s->state == DAC_OFF)
++    {
++        nyx_draw_text(x, 69, right - x, str(LANG_NYX_DAC_OFF_1), nyx_font_text,
++                      k->muted);
++        nyx_draw_text(x, 86, right - x, str(LANG_NYX_DAC_OFF_2), nyx_font_text,
++                      k->muted);
++        return;
++    }
++
++    int min, max, step;
++    get_range(volume, &min, &max, &step);
++    max = MAX(min + 1, MIN(max, global_settings.volume_limit));
++    int width = right - x;
++    int full = (MAX(min, MIN(s->volume, max)) - min) * width / (max - min);
++    nyx_draw_text(x, 60, 160, value_text(volume, buf, sizeof(buf)),
++                  nyx_font_big, k->fg);
++    if (s->state >= DAC_READY)
++    {
++        snprintf(buf, sizeof(buf), "%lu.%lu kHz - 16 bit", s->rate / 1000,
++                 s->rate % 1000 / 100);
++        nyx_draw_text(right - nyx_text_width(buf, nyx_font_text), 70, LCD_WIDTH,
++                      buf, nyx_font_text, k->muted);
++    }
++    nyx_fill_round(x, 93, width, 6, 3, nyx_mix(k->fg, card, 50));
++    nyx_fill_round(x, 93, MAX(full, 6), 6, 3, k->accent);
++
++    if (s->battery >= 0)
++    {
++        snprintf(buf, sizeof(buf), str(LANG_NYX_DAC_BATTERY), s->battery);
++        nyx_draw_text(x, 104, 160, buf, nyx_font_text, k->muted);
++    }
++    if (s->lost > 0)
++    {
++        snprintf(buf, sizeof(buf), str(LANG_NYX_DAC_LOST), s->lost);
++        nyx_draw_text(right - nyx_text_width(buf, nyx_font_text), 104, LCD_WIDTH,
++                      buf, nyx_font_text, k->accent);
++    }
++}
++
 +/** Screen **/
 +
 +static bool is_shown(const struct control *c)
@@ -4040,6 +4522,8 @@ index 0000000000..45fcda3319
 +                             treble_freq[(global_settings.treble_cutoff - 1) & 3]);
 +        else if (page == PAGE_SPACE)
 +            draw_space(&k);
++        else if (page == PAGE_DAC)
++            draw_dac(&k);
 +        else
 +            draw_compressor(&k);
 +        draw_cards(&k);
@@ -4048,7 +4532,10 @@ index 0000000000..45fcda3319
 +    nyx_draw_text(10, HINT_Y, LCD_WIDTH - 20,
 +                  str(global_settings.bit_perfect ? LANG_NYX_BIT_PERFECT_HINT :
 +                      !in_page ? LANG_NYX_AUDIO_HINT_TABS :
-+                      page == PAGE_EQ ? LANG_NYX_EQ_HINT : LANG_NYX_AUDIO_HINT),
++                      page == PAGE_EQ ? LANG_NYX_EQ_HINT :
++                      page != PAGE_DAC ? LANG_NYX_AUDIO_HINT :
++                      selected[page] ? LANG_NYX_DAC_HINT :
++                                       LANG_NYX_DAC_HINT_SWITCH),
 +                  nyx_font_text, k.muted);
 +    lcd_update();
 +    lcd_set_viewport(last);
@@ -4104,6 +4591,16 @@ index 0000000000..45fcda3319
 +    audio_set_crossfade(global_settings.crossfade);
 +}
 +
++/* Turning the sound card on goes straight to its volume */
++static void switch_dac(bool on)
++{
++    if (on == dac_on())
++        return;
++    dac_enable(on);
++    if (on)
++        selected[PAGE_DAC] = DAC_CARD_VOLUME;
++}
++
 +static bool open_eq;
 +
 +int nyx_audio_screen_eq(void)
@@ -4115,7 +4612,7 @@ index 0000000000..45fcda3319
 +int nyx_audio_screen(void)
 +{
 +    struct viewport vp;
-+    bool done = false, usb = false;
++    bool done = false, usb = false, same = false;
 +
 +    in_page = changed = stretch_changed = false;
 +    const bool eq_only = open_eq;   /* go back at once from there */
@@ -4129,8 +4626,17 @@ index 0000000000..45fcda3319
 +    enter(&vp);
 +    while (!done && !usb)
 +    {
-+        draw(&vp);
-+        int action = get_action(CONTEXT_SETTINGS_EQ, TIMEOUT_BLOCK);
++        if (!same)
++            draw(&vp);
++        same = false;
++        /* the sound card changes on its own */
++        int action = get_action(CONTEXT_SETTINGS_EQ,
++                                page == PAGE_DAC ? HZ/2 : TIMEOUT_BLOCK);
++        if (action == ACTION_NONE && page == PAGE_DAC)
++        {
++            same = !dac_changed();
++            continue;
++        }
 +        bool repeated = get_action_statuscode(NULL) & ACTION_REPEAT;
 +        const struct control *c = page == PAGE_EQ ? NULL :
 +                                  &pages[page].list[selected[page]];
@@ -4169,6 +4675,8 @@ index 0000000000..45fcda3319
 +                    usb = run_apart(nyx_sound_styles, &vp);
 +                else if (c->kind == K_HEADPHONES)
 +                    usb = run_apart(nyx_headphones_screen, &vp);
++                else if (c->kind == K_DAC)
++                    switch_dac(!dac_on());
 +                else if (!move_card(1))
 +                {
 +                    selected[page] = 0;
@@ -4233,6 +4741,8 @@ index 0000000000..45fcda3319
 +            else
 +                usb = run_apart(nyx_headphones_screen, &vp);
 +        }
++        else if (c->kind == K_DAC)
++            switch_dac(dir > 0);
 +        else
 +            turn(c, dir, repeated);
 +    }
@@ -8221,7 +8731,7 @@ index 0000000000..dbf9e2935b
 +
 +#endif /* _NYX_UI_H_ */
 diff --git a/apps/playback.c b/apps/playback.c
-index 3b8ad021db..df0b04d631 100644
+index 3b8ad021db..1713a1983b 100644
 --- a/apps/playback.c
 +++ b/apps/playback.c
 @@ -1097,6 +1097,12 @@ static void audio_reset_buffer(void)
@@ -8261,10 +8771,15 @@ index 3b8ad021db..df0b04d631 100644
      if (guessed_frequency && mixer_get_frequency() != guessed_frequency)
      {
          if (!play)
-@@ -4344,6 +4358,10 @@ void audio_set_playback_frequency(unsigned int sample_rate_hz)
+@@ -4344,6 +4358,15 @@ void audio_set_playback_frequency(unsigned int sample_rate_hz)
  {
      unsigned int sampr = 0;
  
++#if defined(USB_ENABLE_AUDIO) || defined(HAVE_HOST_USB_AUDIO)
++    if (usb_audio_get_active())     /* NYX Wave: the host has chosen it */
++        return;
++#endif
++
 +#ifdef IPOD_VIDEO /* NYX Wave: the one of the song */
 +    if (global_settings.bit_perfect)
 +        sample_rate_hz = 0;
@@ -8272,7 +8787,7 @@ index 3b8ad021db..df0b04d631 100644
      const struct pcm_sink_caps* caps = pcm_sink_caps(pcm_current_sink());
      for (size_t i = 0; i < caps->num_samprs; i += 1)
      {
-@@ -4392,8 +4410,13 @@ void INIT_ATTR playback_init(void)
+@@ -4392,8 +4415,13 @@ void INIT_ATTR playback_init(void)
      buffering_init();
  #ifdef HAVE_CROSSFADE
      /* Set crossfade setting for next buffer init which should be about... */
@@ -10815,6 +11330,32 @@ index f409e4ebdc..9a4fbd6ab6 100644
  /* Define this if you have a PortalPlayer PP5022 */
  #define CONFIG_CPU PP5022
  
+diff --git a/firmware/export/usb.h b/firmware/export/usb.h
+index 1bf1e28963..563825cf1b 100644
+--- a/firmware/export/usb.h
++++ b/firmware/export/usb.h
+@@ -120,6 +120,7 @@ enum
+     USB_NOTIFY_BUS_RESET,    /* Event */
+     USB_NOTIFY_CLASS_DRIVER, /* Event - notify_event() of specified class driver */
+ #endif
++    USB_DAC_CHANGE,          /* Event - NYX Wave: sound card mode on or off */
+ #ifdef USB_FIREWIRE_HANDLING
+     USB_REQUEST_REBOOT,      /* Event */
+ #endif
+@@ -253,6 +254,13 @@ static inline void usb_signal_class_notify(int8_t class_num, uint32_t data) {
+ 
+ /* returns whether a USB_DRIVER_* is enabled (like HID, mass storage, ...) */
+ bool usb_driver_enabled(int driver);
++#ifdef USB_ENABLE_AUDIO
++/* NYX Wave: sound card mode, never a disk. It is not a setting: it ends when
++ * it is turned off, at power off or when the cable is out for a while.
++ * With the cable in, a change connects again to the host. */
++void usb_set_dac(bool on);
++bool usb_get_dac(void);
++#endif
+ /* returns whether exclusive storage is available for USB */
+ bool usb_exclusive_storage(void);
+ #endif /* HAVE_USBSTACK */
 diff --git a/firmware/font.c b/firmware/font.c
 index 4fa0991c59..ca6a96be3d 100644
 --- a/firmware/font.c
@@ -10899,11 +11440,117 @@ index a329bb6fc1..66296a0533 100644
  #endif
          return;
      case USB_KEY:
+diff --git a/firmware/usb.c b/firmware/usb.c
+index 2e2962e504..750823b881 100644
+--- a/firmware/usb.c
++++ b/firmware/usb.c
+@@ -122,6 +122,12 @@ static bool usb_serial = false;
+ #endif
+ #ifdef USB_ENABLE_AUDIO
+ static int usb_audio = 0;
++/* NYX Wave: sound card mode. A short loss of the connection keeps it, or the
++ * iPod would come back as a disk. */
++#define USB_DAC_KEEP (60*HZ)
++static volatile bool usb_dac = false;
++static volatile bool usb_dac_unplugged = false;
++static volatile long usb_dac_tick;
+ #endif
+ static bool usb_host_present = false;
+ static int usb_num_acks_to_expect = 0;
+@@ -222,7 +228,7 @@ static inline void usb_configure_drivers(int for_state)
+         usb_core_enable_driver(USB_DRIVER_SERIAL, usb_serial);
+ #endif
+ #ifdef USB_ENABLE_AUDIO
+-        usb_core_enable_driver(USB_DRIVER_AUDIO, (usb_audio == 1) || (usb_audio == 2)); // while "always" or "only in charge-only mode"
++        usb_core_enable_driver(USB_DRIVER_AUDIO, usb_dac || (usb_audio == 1) || (usb_audio == 2)); // while "always" or "only in charge-only mode"
+ #endif /* USB_ENABLE_AUDIO */
+ #ifdef USB_ENABLE_IAP
+         usb_core_enable_driver(USB_DRIVER_IAP, false);
+@@ -486,6 +492,11 @@ static void NORETURN_ATTR usb_thread(void)
+             if(button_status() & ~USBPOWER_BTN_IGNORE) {
+                 usb_power_only = !usb_power_only;
+             }
++#if defined(USB_ENABLE_AUDIO) && !defined(BOOTLOADER)
++            if(usb_get_dac())
++                usb_power_only = true;
++            usb_dac_unplugged = false;
++#endif
+ #endif
+ 
+ #ifndef USB_DETECT_BY_REQUEST
+@@ -536,9 +547,39 @@ static void NORETURN_ATTR usb_thread(void)
+             send_event(SYS_EVENT_USB_EXTRACTED, NULL);
+ #endif
+             usb_set_host_present(false);
++#ifdef USB_ENABLE_AUDIO
++            usb_dac_tick = current_tick;
++            usb_dac_unplugged = true;
++#endif
+             break;
+             /* USB_EXTRACTED: */
+ 
++#ifdef USB_ENABLE_AUDIO
++        case USB_DAC_CHANGE:
++            /* The host only looks at what we are when we connect: leave and
++             * come back, as if the cable had been pulled */
++            if(usb_state != USB_POWERED && usb_state != USB_INSERTED)
++                break;
++            usb_stack_enable(false);
++#ifdef IPOD_ACCESSORY_PROTOCOL
++            iap_reset_state(IF_IAP_MP(0));
++#endif
++            usb_state = USB_EXTRACTED;
++#ifndef BOOTLOADER
++            send_event(SYS_EVENT_USB_EXTRACTED, NULL);
++#endif
++            usb_set_host_present(false);
++            sleep(HZ);
++            if(usb_detect() != USB_INSERTED)
++            {
++                usb_dac_tick = current_tick;
++                usb_dac_unplugged = true;
++            }
++            else
++                queue_post(&usb_queue, USB_INSERTED, 0);
++            break;
++#endif
++
+         /*** Miscellaneous USB thread duties ***/
+ 
+         /* HOTSWAP */
+@@ -944,6 +985,23 @@ void usb_set_audio(int value)
+ {
+     usb_audio = value;
+ }
++
++bool usb_get_dac(void)
++{
++    if(usb_dac && usb_dac_unplugged &&
++       TIME_AFTER(current_tick, usb_dac_tick + USB_DAC_KEEP))
++        usb_dac = false;
++    return usb_dac;
++}
++
++void usb_set_dac(bool on)
++{
++    if(on == usb_get_dac())
++        return;
++    usb_dac_unplugged = false;
++    usb_dac = on;
++    queue_post(&usb_queue, USB_DAC_CHANGE, 0);
++}
+ #endif /* USB_ENABLE_AUDIO */
+ 
+ #ifdef HAVE_USB_POWER
 diff --git a/firmware/usbstack/usb_audio.c b/firmware/usbstack/usb_audio.c
-index 769db83623..6fbe3c0188 100644
+index 769db83623..75c5513994 100644
 --- a/firmware/usbstack/usb_audio.c
 +++ b/firmware/usbstack/usb_audio.c
-@@ -353,7 +353,8 @@ bool usb_audio_playing = false;
+@@ -350,10 +350,12 @@ static struct usb_class_driver_ep_allocation ep_allocs[2] = {
+ 
+ bool alloc_failed = false;
+ bool usb_audio_playing = false;
++static bool usb_muted = false;
  int tmp_saved_vol;
  
  /* buffers used for usb, queuing and playback */
@@ -10913,7 +11560,7 @@ index 769db83623..6fbe3c0188 100644
  int rx_buffer_handle;
  /* buffer size */
  static int rx_buf_size[NR_BUFFERS]; // only used for debug screen counter now
-@@ -521,7 +522,8 @@ int usb_audio_request_buf(void)
+@@ -521,7 +523,8 @@ int usb_audio_request_buf(void)
      audio_stop();
  
      // attempt to allocate the receive buffers
@@ -10923,7 +11570,7 @@ index 769db83623..6fbe3c0188 100644
      if (rx_buffer_handle < 0)
      {
          alloc_failed = true;
-@@ -535,7 +537,14 @@ int usb_audio_request_buf(void)
+@@ -535,7 +538,14 @@ int usb_audio_request_buf(void)
          core_pin(rx_buffer_handle);
  
          // get the pointer to the actual buffer location
@@ -10939,7 +11586,7 @@ index 769db83623..6fbe3c0188 100644
      }
  
      dsp_buf_handle = core_alloc(NR_BUFFERS * REAL_DSP_BUF_SIZE);
-@@ -681,17 +690,8 @@ static void playback_audio_get_more(const void **start, size_t *size)
+@@ -681,17 +691,8 @@ static void playback_audio_get_more(const void **start, size_t *size)
      *size = dsp_buf_size[rx_play_idx];
      rx_play_idx = (rx_play_idx + 1) % NR_BUFFERS;
  
@@ -10959,7 +11606,7 @@ index 769db83623..6fbe3c0188 100644
  }
  
  static void usb_audio_start_playback(void)
-@@ -728,6 +728,7 @@ static void usb_audio_start_playback(void)
+@@ -728,6 +729,7 @@ static void usb_audio_start_playback(void)
      mixer_set_frequency(hw_freq_sampr[as_playback_freq_idx]);
      mixer_channel_set_amplitude(PCM_MIXER_CHAN_USBAUDIO, MIX_AMP_UNITY);
  
@@ -10967,7 +11614,77 @@ index 769db83623..6fbe3c0188 100644
      usb_drv_recv_nonblocking(EP_ISO_OUT, rx_buffer, BUFFER_SIZE);
  }
  
-@@ -1326,11 +1327,28 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
+@@ -900,7 +902,9 @@ static bool feature_unit_set_mute(int value, uint8_t cmd)
+     if(value == 1)
+     {
+         logf("usbaudio: mute !");
+-        tmp_saved_vol = sound_current(SOUND_VOLUME);
++        if(!usb_muted)
++            tmp_saved_vol = sound_current(SOUND_VOLUME);
++        usb_muted = true;
+ 
+         // setvol does range checking for us!
+         global_status.volume = sound_min(SOUND_VOLUME);
+@@ -911,6 +915,12 @@ static bool feature_unit_set_mute(int value, uint8_t cmd)
+     {
+         logf("usbaudio: not muted !");
+ 
++        /* NYX Wave: hosts also say it at the start, the volume may have been
++         * changed on the iPod in the meantime */
++        if(!usb_muted)
++            return true;
++        usb_muted = false;
++
+         // setvol does range checking for us!
+         global_status.volume = tmp_saved_vol;
+         setvol();
+@@ -984,7 +994,14 @@ static bool feature_unit_set_volume(int value, uint8_t cmd)
+ 
+     // setvol does range checking for us!
+     // we cannot guarantee the host will send us a volume within our range
+-    global_status.volume = usb_audio_volume_to_db(value, sound_numdecimals(SOUND_VOLUME));
++    int volume = MIN(usb_audio_volume_to_db(value, sound_numdecimals(SOUND_VOLUME)),
++                     global_settings.volume_limit);
++    if(usb_muted)
++    {   /* heard when the host turns the sound on again */
++        tmp_saved_vol = volume;
++        return true;
++    }
++    global_status.volume = volume;
+     setvol();
+     return true;
+ }
+@@ -995,7 +1012,7 @@ static bool feature_unit_get_volume(int *value, uint8_t cmd)
+     {
+         case USB_AC_CUR_REQ: *value = db_to_usb_audio_volume(sound_current(SOUND_VOLUME), sound_numdecimals(SOUND_VOLUME)); break;
+         case USB_AC_MIN_REQ: *value = db_to_usb_audio_volume(sound_min(SOUND_VOLUME), sound_numdecimals(SOUND_VOLUME)); break;
+-        case USB_AC_MAX_REQ: *value = db_to_usb_audio_volume(sound_max(SOUND_VOLUME), sound_numdecimals(SOUND_VOLUME)); break;
++        case USB_AC_MAX_REQ: *value = db_to_usb_audio_volume(MIN(sound_max(SOUND_VOLUME), global_settings.volume_limit), sound_numdecimals(SOUND_VOLUME)); break;
+         case USB_AC_RES_REQ: *value = db_to_usb_audio_volume(sound_steps(SOUND_VOLUME), sound_numdecimals(SOUND_VOLUME)); break;
+         default:
+             logf("usbaudio: feature unit VOLUME doesn't support %s setting", usb_audio_ac_ctl_req_str(cmd));
+@@ -1187,6 +1204,7 @@ static int usb_audio_init_connection(void)
+     usb_as_playback_intf_alt = 0;
+     set_playback_sampling_frequency(HW_SAMPR_DEFAULT);
+     tmp_saved_vol = sound_current(SOUND_VOLUME);
++    usb_muted = false;
+     usb_audio_playing = false;
+     return 0;
+ }
+@@ -1206,6 +1224,12 @@ static void usb_audio_disconnect(void)
+ 
+     usb_audio_stop_playback();
+     usb_audio_free_buf();
++    if(usb_muted)
++    {   /* do not leave the iPod silent */
++        usb_muted = false;
++        global_status.volume = tmp_saved_vol;
++        setvol();
++    }
+     usbaudio_active = false;
+ }
+ 
+@@ -1326,11 +1350,28 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
               * returning without re-arming the endpoint stops reception
               * until the stream is restarted. */
              int oldlevel = disable_irq_save();
@@ -10997,7 +11714,7 @@ index 769db83623..6fbe3c0188 100644
          /* store length, queue buffer */
          rx_buf_size[rx_usb_idx] = length;
  
-@@ -1340,7 +1358,7 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
+@@ -1340,7 +1381,7 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
          // process through DSP right away!
          struct dsp_buffer src;
          src.remcount = length/4; // in samples
@@ -11006,7 +11723,7 @@ index 769db83623..6fbe3c0188 100644
          src.proc_mask = 0;
  
          struct dsp_buffer dst;
-@@ -1355,17 +1373,6 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
+@@ -1355,17 +1396,6 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
  
          /* guard against IRQ to avoid race with completion audio completion */
          int oldlevel = disable_irq_save();
@@ -11024,7 +11741,7 @@ index 769db83623..6fbe3c0188 100644
          /* if audio underflowed and prebuffering is done, restart audio */
          if(playback_audio_underflow && prebuffering_done())
          {
-@@ -1466,7 +1473,7 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
+@@ -1466,7 +1496,7 @@ static bool usb_audio_fast_transfer_complete(int ep, int dir, int status, int le
  
  struct usb_class_driver usb_cdrv_audio = {
      .needs_exclusive_storage = false,
