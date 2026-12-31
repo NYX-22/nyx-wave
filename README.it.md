@@ -88,7 +88,7 @@ L'installatore è stato provato su dischi virtuali e su un iPod Video vero da 30
 
 L'installatore e il firmware sono in italiano e in inglese. L'installatore segue la lingua di Windows e si può cambiare in alto nella finestra.
 
-**Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB). iPod Classic, nano, mini e modelli più vecchi non sono ancora supportati: sono previste altre versioni, senza una data. Per ora l'installatore è solo per Windows, e la versione per Mac è prevista.
+**Modelli supportati:** iPod Video di quinta generazione e 5.5 (30, 60 e 80 GB). iPod Classic, nano, mini e modelli più vecchi non sono supportati. L'installatore è solo per Windows.
 
 **Scheda SD o SSD al posto del disco originale:** dovrebbe funzionare, perché NYX Wave è basato su Rockbox, ma è stato provato solo con il disco originale.
 

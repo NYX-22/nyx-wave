@@ -97,7 +97,7 @@ It recognises the iPod, saves a copy of its system partition on the PC, copies N
 
 The installer and the firmware are both in English and Italian. The installer follows the language of Windows, and you can switch it at the top of the window.
 
-**Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). The iPod Classic, nano, mini and older iPods are not supported yet: other versions are planned, with no date. The installer is only for Windows for now, and a Mac version is planned.
+**Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). The iPod Classic, nano, mini and older iPods are not supported. The installer is only for Windows.
 
 **SD card or SSD instead of the original disk:** it should work, because NYX Wave is based on Rockbox, but it has only been tested with the original disk.
 
