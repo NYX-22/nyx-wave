@@ -75,14 +75,14 @@ The computer's audio comes out of the iPod's headphone jack.
 
 1. On the iPod open **Audio → USB DAC** and press the centre button to turn it on. The iPod switches to charging only by itself.
 2. Connect the cable and choose **NYX Wave** as the audio output on the computer.
-3. Set the volume with the wheel. On the same page you also find bit-perfect mode, the equalizer and the headphone correction.
+3. Set the volume with the wheel. On the same page you also find bit-perfect mode and the volume limit. The equalizer and the other effects keep working unless bit-perfect is on.
 
 > [!IMPORTANT]
 > The USB DAC puts the iPod in charge-only mode by itself, so the computer does not see it as a disk. **Turn it off in Audio → USB DAC** before you copy music or use the installer.
 
 It also turns off by itself when the iPod is switched off, or one minute after you unplug the cable. The sound is 16-bit, up to 48 kHz.
 
-Tested on one 30 GB iPod with Windows. One user got it working with an Android phone, but with regular interruptions: if you try it with a phone, tell us how it goes.
+Tested with Windows. A user also reports that it works without interruptions with an Android phone.
 
 ## Tips
 
@@ -126,7 +126,7 @@ The installer and the firmware are both in English and Italian. The installer fo
 
 For 64-bit PCs (x86-64). There is nothing else to install.
 
-1. Download **NYX-Wave-Installer-Linux-1.4.tar.gz** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) and extract it.
+1. Download **NYX-Wave-Installer-Linux-1.4.1.tar.gz** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) and extract it.
 2. Open `nyx-wave-installer`. If a double click does nothing, open a terminal in that folder and type `./nyx-wave-installer`.
 3. Connect the iPod, press **Continue** and enter your administrator password when your system asks for it.
 4. Press **Install NYX Wave**.

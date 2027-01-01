@@ -67,14 +67,14 @@ Il suono del computer esce dalle cuffie collegate all'iPod.
 
 1. Sull'iPod apri **Audio → DAC USB** e premi il tasto centrale per accenderlo. L'iPod passa da solo in sola ricarica.
 2. Collega il cavo e scegli **NYX Wave** come uscita audio del computer.
-3. Regola il volume con la ghiera. Nella stessa pagina trovi anche bit-perfect, equalizzatore e correzione cuffie.
+3. Regola il volume con la ghiera. Nella stessa pagina trovi anche bit-perfect e il limite del volume. L'equalizzatore e gli altri effetti restano attivi, a meno che non accendi bit-perfect.
 
 > [!IMPORTANT]
 > Il DAC USB mette da solo l'iPod in sola ricarica, quindi il computer non lo vede come disco. **Spegnilo in Audio → DAC USB** prima di copiare musica o usare l'installer.
 
 Si spegne da solo anche quando spegni l'iPod, o un minuto dopo aver staccato il cavo. L'audio è a 16 bit, fino a 48 kHz.
 
-Provato su un iPod da 30 GB con Windows. Un utente lo ha fatto funzionare con un telefono Android, ma con interruzioni regolari: se lo provi con un telefono, facci sapere come va.
+Provato con Windows. Un utente segnala che funziona senza interruzioni anche con un telefono Android.
 
 ## Consigli
 
@@ -117,7 +117,7 @@ L'installatore e il firmware sono in italiano e in inglese. L'installatore segue
 
 Per PC a 64 bit (x86-64). Non serve installare altro.
 
-1. Scarica **NYX-Wave-Installer-Linux-1.4.tar.gz** dalla pagina [Release](https://github.com/NYX-22/nyx-wave/releases) ed estrailo.
+1. Scarica **NYX-Wave-Installer-Linux-1.4.1.tar.gz** dalla pagina [Release](https://github.com/NYX-22/nyx-wave/releases) ed estrailo.
 2. Apri `nyx-wave-installer`. Se il doppio clic non fa niente, apri un terminale in quella cartella e scrivi `./nyx-wave-installer`.
 3. Collega l'iPod, premi **Continua** e inserisci la password di amministratore quando il sistema la chiede.
 4. Premi **Installa NYX Wave**.

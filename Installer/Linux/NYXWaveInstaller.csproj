@@ -9,7 +9,7 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <AssemblyName>nyx-wave-installer</AssemblyName>
     <RootNamespace>NYXWave</RootNamespace>
-    <Version>1.4.0</Version>
+    <Version>1.4.1</Version>
     <Product>NYX Wave Installer</Product>
     <Copyright>NYX - GNU GPL v2 o successiva. Contiene software del progetto Rockbox.</Copyright>
     <RuntimeIdentifier>linux-x64</RuntimeIdentifier>

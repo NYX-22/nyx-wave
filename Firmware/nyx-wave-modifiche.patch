@@ -3790,10 +3790,10 @@ index c93894c524..a305358ecf 100644
 +#endif
 diff --git a/apps/nyx_audio.c b/apps/nyx_audio.c
 new file mode 100755
-index 0000000000..57d5fbbbe6
+index 0000000000..cbe103c256
 --- /dev/null
 +++ b/apps/nyx_audio.c
-@@ -0,0 +1,960 @@
+@@ -0,0 +1,961 @@
 +/***************************************************************************
 + * NYX Wave: the audio section, all on one screen.
 + *
@@ -3923,8 +3923,6 @@ index 0000000000..57d5fbbbe6
 +    { LANG_NYX_TAB_DAC,         NULL, K_DAC, NULL },
 +    { LANG_VOLUME,              &global_status.volume, K_VOLUME, NULL },
 +    { LANG_NYX_BIT_PERFECT,     &global_settings.bit_perfect, K_SETTING, NULL },
-+    { LANG_EQUALIZER,           &global_settings.eq_enabled, K_SETTING, NULL },
-+    { LANG_NYX_HP_CARD,         NULL, K_HEADPHONES, NULL },
 +    { LANG_NYX_VOLUME_LIMIT,    &global_settings.volume_limit, K_LIMIT, NULL },
 +};
 +#define DAC_CARD_VOLUME 1
@@ -4414,8 +4412,11 @@ index 0000000000..57d5fbbbe6
 +    return !c->shown || c->shown();
 +}
 +
++/* The sound card has only a few cards, and makes them wider */
 +static void draw_cards(const struct colors *k)
 +{
++    const int columns = page == PAGE_DAC ? 2 : COLUMNS;
++    const int card_w = (COLUMNS * (NYX_CARD_W + 5) - 5 * columns) / columns;
 +    const struct control *list = pages[page].list;
 +    int shown = 0, at = 0;
 +    char buf[48];
@@ -4428,7 +4429,7 @@ index 0000000000..57d5fbbbe6
 +            shown++;
 +        }
 +
-+    int rows = (shown + COLUMNS - 1) / COLUMNS, row = at / COLUMNS;
++    int rows = (shown + columns - 1) / columns, row = at / columns;
 +    int first = first_row[page];
 +    if (row < first)
 +        first = row;
@@ -4442,7 +4443,7 @@ index 0000000000..57d5fbbbe6
 +        const struct control *c = &list[i];
 +        if (!is_shown(c))
 +            continue;
-+        int r = n / COLUMNS - first, col = n % COLUMNS;
++        int r = n / columns - first, col = n % columns;
 +        n++;
 +        if (r < 0 || r >= ROWS)
 +            continue;
@@ -4451,8 +4452,8 @@ index 0000000000..57d5fbbbe6
 +        get_range(c, &min, &max, &step);
 +        if (step)
 +            pos = (get_value(c) - min) * 1000 / (max - min);
-+        nyx_draw_card(8 + col * (NYX_CARD_W + 5), CARDS_Y + r * (NYX_CARD_H + 4),
-+                      str(c->lang), value_text(c, buf, sizeof(buf)),
++        nyx_draw_card(8 + col * (card_w + 5), CARDS_Y + r * (NYX_CARD_H + 4),
++                      card_w, str(c->lang), value_text(c, buf, sizeof(buf)),
 +                      in_page && i == selected[page], pos,
 +                      min < 0 && min == -max);
 +    }
@@ -4738,7 +4739,7 @@ index 0000000000..57d5fbbbe6
 +        {   /* on and off at once, the profile is chosen from the list */
 +            if (nyx_headphones_enable(dir > 0))
 +                changed = true;
-+            else
++            else if (nyx_headphones_found())
 +                usb = run_apart(nyx_headphones_screen, &vp);
 +        }
 +        else if (c->kind == K_DAC)
@@ -4777,7 +4778,7 @@ index 0000000000..d01263fdde
 +#endif /* _NYX_AUDIO_H_ */
 diff --git a/apps/nyx_eq.c b/apps/nyx_eq.c
 new file mode 100644
-index 0000000000..0d374459b0
+index 0000000000..e802f99358
 --- /dev/null
 +++ b/apps/nyx_eq.c
 @@ -0,0 +1,501 @@
@@ -5116,7 +5117,7 @@ index 0000000000..0d374459b0
 +static void draw_card(int i, const char *name, const char *value, bool focus,
 +                      int pos, bool centred)
 +{
-+    nyx_draw_card(8 + i * (NYX_CARD_W + 5), CARD_Y, name, value,
++    nyx_draw_card(8 + i * (NYX_CARD_W + 5), CARD_Y, NYX_CARD_W, name, value,
 +                  focus && i == param, pos, centred);
 +}
 +
@@ -5313,10 +5314,10 @@ index 0000000000..7b53a9bbae
 +#endif /* _NYX_EQ_H_ */
 diff --git a/apps/nyx_headphones.c b/apps/nyx_headphones.c
 new file mode 100755
-index 0000000000..05a3ec9b57
+index 0000000000..c69292e4f1
 --- /dev/null
 +++ b/apps/nyx_headphones.c
-@@ -0,0 +1,278 @@
+@@ -0,0 +1,294 @@
 +/***************************************************************************
 + * NYX Wave: headphone correction profiles.
 + *
@@ -5575,16 +5576,32 @@ index 0000000000..05a3ec9b57
 +    return action == ACTION_STD_MENU ? ACTION_STD_CANCEL : action;
 +}
 +
++bool nyx_headphones_found(void)
++{
++    read_names();
++    return name_count > 0;
++}
++
++/* Where to get a profile; any button closes it. Returns 1 for USB */
++static int explain(void)
++{
++    const long end = current_tick + HZ * 8;
++    int action = ACTION_NONE;
++
++    splash(0, ID2P(LANG_NYX_HP_NONE));
++    while ((action == ACTION_NONE || action == ACTION_UNKNOWN) &&
++           TIME_BEFORE(current_tick, end))
++        action = get_action(CONTEXT_STD, HZ / 5);
++    return default_event_handler(action) == SYS_USB_CONNECTED ? 1 : 0;
++}
++
 +int nyx_headphones_screen(void)
 +{
 +    struct simplelist_info info;
 +
 +    read_names();
 +    if (!name_count)
-+    {
-+        splash(HZ * 5, ID2P(LANG_NYX_HP_NONE));
-+        return 0;
-+    }
++        return explain();
 +    simplelist_info_init(&info, str(LANG_NYX_HP_TITLE), name_count + 1, NULL);
 +    info.get_name = item_name;
 +    info.get_icon = item_icon;
@@ -5597,10 +5614,10 @@ index 0000000000..05a3ec9b57
 +}
 diff --git a/apps/nyx_headphones.h b/apps/nyx_headphones.h
 new file mode 100755
-index 0000000000..fae09a5ed1
+index 0000000000..3764d71a9c
 --- /dev/null
 +++ b/apps/nyx_headphones.h
-@@ -0,0 +1,16 @@
+@@ -0,0 +1,18 @@
 +/* NYX Wave: headphone correction profiles. GPL version 2 or later. */
 +#ifndef _NYX_HEADPHONES_H_
 +#define _NYX_HEADPHONES_H_
@@ -5611,6 +5628,8 @@ index 0000000000..fae09a5ed1
 +void nyx_headphones_apply(void);
 +/* Switch and list of the profiles, returns 1 if USB was connected */
 +int nyx_headphones_screen(void);
++/* True if there are profiles to choose from */
++bool nyx_headphones_found(void);
 +/* Turns the correction on or off; false if there is no profile to use */
 +bool nyx_headphones_enable(bool on);
 +/* Name of the profile in use, or "Off" */
@@ -8242,7 +8261,7 @@ index 0000000000..eba2772699
 +#endif /* _NYX_THUMBS_H_ */
 diff --git a/apps/nyx_ui.c b/apps/nyx_ui.c
 new file mode 100644
-index 0000000000..31a9d6362a
+index 0000000000..6a71a162db
 --- /dev/null
 +++ b/apps/nyx_ui.c
 @@ -0,0 +1,399 @@
@@ -8580,21 +8599,21 @@ index 0000000000..31a9d6362a
 +        }
 +}
 +
-+void nyx_draw_card(int x, int y, const char *name, const char *value,
++void nyx_draw_card(int x, int y, int w, const char *name, const char *value,
 +                   bool hot, int pos, bool centred)
 +{
 +    unsigned fg = global_settings.fg_color, bg = global_settings.bg_color;
 +    unsigned accent = global_settings.lss_color;
 +    unsigned card = nyx_shade(NYX_CARD, fg, bg);
-+    const int width = NYX_CARD_W - 18;
++    const int width = w - 18;
 +
 +    if (hot)
 +    {
-+        nyx_fill_round(x, y, NYX_CARD_W, NYX_CARD_H, 9, accent);
-+        nyx_fill_round(x + 2, y + 2, NYX_CARD_W - 4, NYX_CARD_H - 4, 7, card);
++        nyx_fill_round(x, y, w, NYX_CARD_H, 9, accent);
++        nyx_fill_round(x + 2, y + 2, w - 4, NYX_CARD_H - 4, 7, card);
 +    }
 +    else
-+        nyx_fill_round(x, y, NYX_CARD_W, NYX_CARD_H, 9, card);
++        nyx_fill_round(x, y, w, NYX_CARD_H, 9, card);
 +    if (nyx_text_width(name, nyx_font_text) <= width)
 +        nyx_draw_text(x + 9, y + 4, width, name, nyx_font_text,
 +                      nyx_shade(NYX_MUTED, fg, card));
@@ -8647,7 +8666,7 @@ index 0000000000..31a9d6362a
 +}
 diff --git a/apps/nyx_ui.h b/apps/nyx_ui.h
 new file mode 100644
-index 0000000000..dbf9e2935b
+index 0000000000..5f630e695f
 --- /dev/null
 +++ b/apps/nyx_ui.h
 @@ -0,0 +1,79 @@
@@ -8723,7 +8742,7 @@ index 0000000000..dbf9e2935b
 +/* A value with its name; pos: 0 to 1000 for the small bar, -1 for none */
 +#define NYX_CARD_W     98
 +#define NYX_CARD_H     42
-+void nyx_draw_card(int x, int y, const char *name, const char *value,
++void nyx_draw_card(int x, int y, int w, const char *name, const char *value,
 +                   bool hot, int pos, bool centred);
 +int nyx_text_width(const char *text, int font);
 +const unsigned char *nyx_icon(enum nyx_icon_id id);
@@ -10033,7 +10052,7 @@ index 4c4a81466b..6a9d764413 100644
 +
  #endif /* __ROOT_MENU_H__ */
 diff --git a/apps/screens.c b/apps/screens.c
-index 47e266583b..ac324335ee 100644
+index 47e266583b..3a20f09e27 100644
 --- a/apps/screens.c
 +++ b/apps/screens.c
 @@ -123,6 +123,37 @@ static void say_time(int cursorpos, const struct tm *tm)
@@ -10061,7 +10080,7 @@ index 47e266583b..ac324335ee 100644
 +    y += 24;
 +    for (int i = 0; i <= last; i++)
 +        nyx_draw_card(x + i % 3 * (NYX_CARD_W + 5),
-+                      y + i / 3 * (NYX_CARD_H + 5), str(names[i]), text[i],
++                      y + i / 3 * (NYX_CARD_H + 5), NYX_CARD_W, str(names[i]), text[i],
 +                      i == cursor, -1, false);
 +    nyx_draw_text((vp->width - nyx_text_width(hint, nyx_font_text)) / 2,
 +                  y + 2 * NYX_CARD_H + 16, vp->width, hint, nyx_font_text, muted);
