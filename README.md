@@ -28,7 +28,7 @@ Each model has **its own installer**. Pick the one for your iPod: they are not i
 The rest of this page describes the iPod Video version. The Classic has the same screens and features. The **iPod mini 1G** is different in two ways:
 
 - **No equalizer, only presets:** there are 15 ready-made sound presets, and no bass and treble controls.
-- **The USB DAC has two modes, PC and Android:** you choose what you connect to before turning it on. On this iPod a PC and an Android phone need different USB settings, so a single mode would not work with both.
+- **The USB DAC has two modes, PC and Android:** you choose what you connect to before turning it on. PC mode uses the faster USB speed, and in our tests an Android phone did not recognise the iPod that way, so phones have their own mode.
 
 ## What it is
 

@@ -24,7 +24,7 @@ Ogni modello ha **il suo installer**. Scegli quello del tuo iPod: non sono inter
 Il resto di questa pagina descrive la versione per iPod Video. Il Classic ha le stesse schermate e funzioni. L'**iPod mini 1G** è diverso in due cose:
 
 - **Niente equalizzatore, solo preset:** ci sono 15 preset sonori pronti, senza regolazione di bassi e alti.
-- **Il DAC USB ha due modalità, PC e Android:** scegli a cosa ti colleghi prima di accenderlo. Su questo iPod un PC e un telefono Android hanno bisogno di impostazioni USB diverse, quindi una modalità unica non funzionerebbe con entrambi.
+- **Il DAC USB ha due modalità, PC e Android:** scegli a cosa ti colleghi prima di accenderlo. La modalità PC usa la velocità USB più alta, e nelle prove un telefono Android così non riconosceva l'iPod: per questo i telefoni hanno una modalità loro.
 
 ## Cosa offre
 

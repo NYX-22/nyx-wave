@@ -22,7 +22,7 @@ To open Apple's system, hold **Menu** while the iPod starts up.
 
 ## USB sound card
 
-There are two modes because, on this iPod, a PC and an Android phone need different USB settings: a single mode would not work with both.
+There are two modes because PC mode uses the faster USB speed, and in our tests an Android phone did not recognise the iPod that way. Android mode uses the slower one; the sound quality is the same.
 
 1. Open **Audio → USB DAC** and set **Use with** to **PC** or **Android**.
 2. Turn the USB DAC on and connect the cable. A phone needs a USB OTG adapter.

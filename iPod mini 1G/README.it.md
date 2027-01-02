@@ -22,7 +22,7 @@ Per aprire il sistema Apple tieni premuto **Menu** mentre l'iPod si accende.
 
 ## Scheda audio USB
 
-Le modalità sono due perché, su questo iPod, un PC e un telefono Android hanno bisogno di impostazioni USB diverse: una modalità unica non funzionerebbe con entrambi.
+Le modalità sono due perché quella PC usa la velocità USB più alta, e nelle prove un telefono Android così non riconosceva l'iPod. La modalità Android usa quella più bassa; la qualità del suono è la stessa.
 
 1. Apri **Audio → DAC USB** e in **Collega a** scegli **PC** o **Android**.
 2. Accendi il DAC USB e collega il cavo. Con un telefono serve un adattatore USB OTG.
