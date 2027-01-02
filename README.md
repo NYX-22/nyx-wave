@@ -118,6 +118,12 @@ Tested with Windows. A user also reports that it works without interruptions wit
 
 <img src="Immagini/schermate-en.png" width="860" alt="Home, albums, settings, now playing, equalizer and covers">
 
+### iPod mini (1st generation)
+
+<img src="iPod%20mini%201G/schermate-en.png" width="700" alt="NYX Wave on the iPod mini: Home, files, now playing, music, sound and USB DAC">
+
+The same style, redrawn for the mini's small black and white screen. [More about this version](iPod%20mini%201G/README.md)
+
 </div>
 
 Screens come from the Rockbox simulator, with invented artists and albums.

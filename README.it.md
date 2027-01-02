@@ -112,6 +112,12 @@ Provato con Windows. Un utente segnala che funziona senza interruzioni anche con
 
 <img src="Immagini/schermate-it.png" width="860" alt="Home, album, impostazioni, riproduzione, equalizzatore e copertine">
 
+### iPod mini (1ª generazione)
+
+<img src="iPod%20mini%201G/schermate-en.png" width="700" alt="NYX Wave su iPod mini: Home, file, in riproduzione, musica, audio e DAC USB">
+
+Lo stesso stile, ridisegnato per il piccolo schermo in bianco e nero del mini. [Altro su questa versione](iPod%20mini%201G/README.it.md)
+
 </div>
 
 Le schermate vengono dal simulatore di Rockbox, con artisti e album inventati.
