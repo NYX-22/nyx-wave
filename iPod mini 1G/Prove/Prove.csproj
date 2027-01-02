@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NYXWave.Tests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Installer\Engine\*.cs" LinkBase="Engine" />
+    <Compile Include="..\..\Installer\Codice\Engine\*.cs" Exclude="..\..\Installer\Codice\Engine\Firmware.cs;..\..\Installer\Codice\Engine\Installer.cs;..\..\Installer\Codice\Engine\Windows.cs" LinkBase="Comune" />
+    <Compile Include="..\..\Installer\Codice\Engine\Windows.cs;..\..\Installer\Prove\Vhd.cs" />
+  </ItemGroup>
+</Project>

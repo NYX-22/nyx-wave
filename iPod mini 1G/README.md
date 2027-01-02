@@ -1,0 +1,44 @@
+# NYX Wave for the iPod mini (1st generation)
+
+[Italiano](README.it.md) · [Main page](../README.md)
+
+<img src="schermate-en.png" width="860" alt="NYX Wave on the iPod mini: Home, files, now playing, sound and USB DAC">
+
+Only for the **1st generation iPod mini** (4 GB, 2004). The 2nd generation needs different firmware: the installer recognises it and stops.
+
+## What changes from the iPod Video version
+
+- No equalizer, no bass and treble: **15 ready-made presets** instead
+- **Folders** in the Home bar
+- Volume **from 0 to 100**
+- Four greys and a 138×110 screen, so the theme is drawn for it
+- The USB DAC page asks what you connect to
+
+## Install
+
+Download **NYX-Wave-Installer-iPod-mini-1G** from the [iPod mini release](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) (Windows 10 or 11, 64-bit), connect the iPod and press the install button. If the iPod is formatted for Mac it has to be converted: **this erases the music**, so the program asks first.
+
+To open Apple's system, hold **Menu** while the iPod starts up.
+
+## USB sound card
+
+1. Open **Audio → USB DAC** and set **Use with** to **PC** or **Android**.
+2. Turn the USB DAC on and connect the cable. A phone needs a USB OTG adapter.
+3. Set the volume with the wheel. Turn on **Bit-perfect** if you want no processing at all.
+
+Turn it off before copying music: while it is on, the computer does not see the iPod as a disk.
+
+## Tested
+
+Playback and the USB DAC on one real iPod mini, with a Windows PC and an Android phone. The installer also on simulated iPods. Battery life has not been measured.
+
+## Build it yourself
+
+| File | Contents |
+|---|---|
+| `nyx-wave-mini-modifiche.patch` | Changes to Rockbox |
+| `compila.sh`, `Tema/` | Build script and theme generators |
+| `nyx-wave-ipodmini1g.zip` | Ready package |
+| `bootloader-ufficiale.ipod` | Rockbox 4.0 bootloader, not modified |
+| `Installer/` | Windows installer, with the engine shared with `../Installer` |
+| `Prove/`, `ProveLinux/` | Tests on simulated iPods |

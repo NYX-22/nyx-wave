@@ -2,7 +2,7 @@
 
 # NYX Wave
 
-**A modern, music-only firmware for the iPod Video — with a one-click installer for Windows and Linux.**
+**A modern, music-only firmware for the iPod Video, iPod mini 1G and iPod Classic — each with its own installer.**
 
 [Italiano](README.it.md) · [Discord](https://discord.gg/zj2XMYexh8) · Based on [Rockbox](https://www.rockbox.org) · GPL v2 or later
 
@@ -10,9 +10,26 @@
 
 </div>
 
+## Compatibility
+
+Each model has **its own installer**. Pick the one for your iPod: they are not interchangeable.
+
+| iPod | Download | Computer | Tried on a real iPod? |
+|---|---|---|---|
+| **iPod Video** 5th and 5.5th generation (30, 60, 80 GB) | [NYX Wave 1.4.1](https://github.com/NYX-22/nyx-wave/releases/tag/v1.4.1) | Windows, Linux | ✅ Yes, on a 30 GB one |
+| **iPod mini** 1st generation (4 GB) | [NYX Wave for iPod mini 1G](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) · [guide](iPod%20mini%201G/README.md) | Windows | ✅ Playback and USB DAC. The final package only on simulated iPods |
+| **iPod Classic** 6th, 6.5 and 7th generation | [NYX Wave for iPod Classic, beta](https://github.com/NYX-22/nyx-wave/releases/tag/classic-v1.4.1-beta) · [guide](iPod%20Classic/README.md) | Windows | ⚠️ **No, never** |
+
+> [!WARNING]
+> **The iPod Classic version has never been tried on a real iPod**, only in a simulator. It may have problems, and in the worst case the iPod has to be restored with iTunes, which erases the music. Install it only if you accept this, and keep a copy of your music.
+
+**Not supported:** iPod mini 2nd generation, every iPod nano, shuffle and touch, and the 1st to 4th generation iPod (including iPod photo).
+
+The rest of this page describes the iPod Video version. The Classic has the same screens and features; the mini has a smaller screen and sound presets instead of the equalizer.
+
 ## What it is
 
-NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that feels current, without giving up what makes Rockbox great: it plays FLAC, ALAC, Opus, Ogg, MP3, AAC and [more](#supported-audio-formats), and you copy music by drag and drop, no iTunes needed.
+NYX Wave turns your iPod into a music player that feels current, without giving up what makes Rockbox great: it plays FLAC, ALAC, Opus, Ogg, MP3, AAC and [more](#supported-audio-formats), and you copy music by drag and drop, no iTunes needed.
 
 - **Home with recent albums** — pick up exactly where you left off
 - **Light and dark themes**, one consistent design across the menus
@@ -22,11 +39,12 @@ NYX Wave turns a 5th or 5.5th generation iPod Video into a music player that fee
 - **Shuffle by album**: random albums, each one whole and in order
 - **USB sound card**: use the iPod as the headphone output of your computer, with [its own page](#usb-sound-card)
 - **Library that builds and updates itself**, grouped by album artist
+- **Volume from 0 to 100** instead of decibels (on the Classic it is still in dB)
 - **Quick controls while playing**: shuffle, repeat, favourites, sound, queue
 - **Menu twice** takes you Home from anywhere
 - **Apple's original firmware stays** on the iPod: [how to open it](#open-apples-system)
 
-Rockbox does much more. NYX Wave is for people who only want music, with a simpler interface: it does not play videos, and for those you can still open Apple's system. It was designed for an iPod Video that is really used to listen to music, and it keeps getting fixes and improvements.
+Rockbox does much more. NYX Wave is for people who only want music, with a simpler interface: it does not play videos, and for those you can still open Apple's system. It was born on an iPod Video that is really used to listen to music, and it keeps getting fixes and improvements.
 
 ## Supported audio formats
 
@@ -46,7 +64,7 @@ Rockbox does much more. NYX Wave is for people who only want music, with a simpl
 |  | Opus | `.opus` |
 |  | WMA and WMA Pro | `.wma` `.asf` |
 
-Files above 48 kHz or 16 bits are converted: the output is 16-bit, up to 48 kHz, because the iPod's audio chip (Wolfson WM8758) cannot go above 48 kHz. They use more battery and space with no gain in quality, and 96 and 192 kHz files have not been tested on a real iPod. The best choice is **16-bit FLAC at 44.1 or 48 kHz**, with bit-perfect mode on if you want no processing at all. DRM-protected files cannot be played.
+Files above 48 kHz or 16 bits are converted: the output is 16-bit, up to 48 kHz, because the iPod Video's audio chip (Wolfson WM8758) cannot go above 48 kHz. They use more battery and space with no gain in quality, and 96 and 192 kHz files have not been tested on a real iPod. The best choice is **16-bit FLAC at 44.1 or 48 kHz**, with bit-perfect mode on if you want no processing at all. DRM-protected files cannot be played.
 
 ## Add your music
 
@@ -75,14 +93,14 @@ The computer's audio comes out of the iPod's headphone jack.
 
 1. On the iPod open **Audio → USB DAC** and press the centre button to turn it on. The iPod switches to charging only by itself.
 2. Connect the cable and choose **NYX Wave** as the audio output on the computer.
-3. Set the volume with the wheel. On the same page you also find bit-perfect mode and the volume limit. The equalizer and the other effects keep working unless bit-perfect is on.
+3. Set the volume with the wheel: 94 is the original level (0 dB), and above it loud music can distort. On the same page you also find bit-perfect mode and the volume limit. The equalizer and the other effects keep working unless bit-perfect is on.
 
 > [!IMPORTANT]
 > The USB DAC puts the iPod in charge-only mode by itself, so the computer does not see it as a disk. **Turn it off in Audio → USB DAC** before you copy music or use the installer.
 
 It also turns off by itself when the iPod is switched off, or one minute after you unplug the cable. The sound is 16-bit, up to 48 kHz.
 
-Tested with Windows. A user also reports that it works without interruptions with an Android phone.
+Tested with Windows. A user also reports that it works without interruptions with an Android phone. On the iPod mini the page also asks whether you connect a PC or an Android phone.
 
 ## Tips
 
@@ -103,10 +121,12 @@ Screens come from the Rockbox simulator, with invented artists and albums.
 
 ## Install
 
+These steps are for the **iPod Video**. For the other models see the [iPod mini guide](iPod%20mini%201G/README.md) and the [iPod Classic guide](iPod%20Classic/README.md).
+
 > [!WARNING]
 > Tested on virtual disks and on one real iPod Video (30 GB). Other sizes have not been tried yet, so keep a copy of your music.
 
-1. Download **NYX Wave Installer** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) (Windows 10 or 11, 64-bit). On Linux, see [below](#linux).
+1. Download **NYX Wave Installer** from the [iPod Video release](https://github.com/NYX-22/nyx-wave/releases/tag/v1.4.1) (Windows 10 or 11, 64-bit). On Linux, see [below](#linux).
 2. Connect the iPod and open the installer. If you already have NYX Wave, make sure the [USB DAC](#usb-sound-card) is off, or the installer will not find the iPod.
 3. Press **Install NYX Wave**.
 
@@ -118,15 +138,13 @@ It recognises the iPod, saves a copy of its system partition on the PC, copies N
 
 The installer and the firmware are both in English and Italian. The installer follows the language of your system, and you can switch it at the top of the window.
 
-**Supported:** iPod Video 5th and 5.5th generation (30, 60 and 80 GB). The iPod Classic, nano, mini and older iPods are not supported. The installer runs on Windows and Linux.
-
 **SD card or SSD instead of the original disk:** it should work, because NYX Wave is based on Rockbox, but it has only been tested with the original disk.
 
 ### Linux
 
-For 64-bit PCs (x86-64). There is nothing else to install.
+Only for the iPod Video, on 64-bit PCs (x86-64). There is nothing else to install.
 
-1. Download **NYX-Wave-Installer-Linux-1.4.1.tar.gz** from the [Releases page](https://github.com/NYX-22/nyx-wave/releases) and extract it.
+1. Download **NYX-Wave-Installer-Linux-1.4.1.tar.gz** from the [iPod Video release](https://github.com/NYX-22/nyx-wave/releases/tag/v1.4.1) and extract it.
 2. Open `nyx-wave-installer`. If a double click does nothing, open a terminal in that folder and type `./nyx-wave-installer`.
 3. Connect the iPod, press **Continue** and enter your administrator password when your system asks for it.
 4. Press **Install NYX Wave**.
@@ -138,7 +156,7 @@ The password is needed to write to the iPod. Only the part that works on the iPo
 
 ### Update
 
-Download the latest installer and install again.
+Download the latest installer for your iPod and install again.
 
 ### If you already have Rockbox
 
@@ -149,6 +167,8 @@ You do not lose it: the installer renames its folder to `.rockbox-prima`. To go 
 Open the installer and choose **Remove NYX Wave**: it brings back Apple's original startup. Your music stays on the iPod, so you should not need to sync with iTunes again. Removal has only been tested on virtual disks, so keep a backup.
 
 ## Open Apple's system
+
+On the iPod Video. On the iPod mini and Classic, hold **Menu** while the iPod starts up.
 
 <div align="center">
 
@@ -178,6 +198,8 @@ Join the [NYX HUB Discord server](https://discord.gg/zj2XMYexh8) to talk with ot
 | `Installer/Codice/` | Windows installer (C#, .NET 8, WPF), with the engine shared with Linux |
 | `Installer/Linux/` | Linux installer (C#, .NET 8, Avalonia) |
 | `Installer/Prove/`, `Installer/ProveLinux/` | Tests on simulated iPods |
+| `iPod mini 1G/` | iPod mini version: patch, package, installer, tests |
+| `iPod Classic/` | iPod Classic version: patch, package, installer |
 
 Firmware (Linux or WSL, with the Rockbox ARM toolchain in `PATH`):
 

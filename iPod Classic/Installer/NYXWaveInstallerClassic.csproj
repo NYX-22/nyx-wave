@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest Condition="'$(Configuration)' != 'Debug'">app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\nyx.ico</ApplicationIcon>
+    <AssemblyName>NYXWaveInstallerClassic</AssemblyName>
+    <RootNamespace>NYXWave</RootNamespace>
+    <Version>1.4.1</Version>
+    <Product>NYX Wave Installer (iPod Classic)</Product>
+    <AssemblyTitle>NYX Wave Installer (iPod Classic)</AssemblyTitle>
+    <Copyright>NYX - GNU GPL v2 o successiva. Contiene software del progetto Rockbox.</Copyright>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SatelliteResourceLanguages>en;it</SatelliteResourceLanguages>
+    <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- La parte comune (copia dei file, dischi, lingue) e' quella dell'installatore per iPod Video. -->
+    <Compile Include="..\..\Installer\Codice\Engine\*.cs" LinkBase="Comune" />
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\nyx.ico" />
+    <EmbeddedResource Include="..\nyx-wave-ipodclassic.zip" LogicalName="pacchetto" />
+    <EmbeddedResource Include="..\bootloader-installa.dfu" LogicalName="installa" />
+    <EmbeddedResource Include="..\bootloader-togli.dfu" LogicalName="togli" />
+  </ItemGroup>
+</Project>

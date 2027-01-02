@@ -1,0 +1,61 @@
+<Window x:Class="NYXWave.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NYX Wave - iPod Classic" Width="460" Height="700" ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Bg}" Foreground="{StaticResource Text}" FontFamily="Segoe UI Variable Text, Segoe UI"
+        Icon="Assets/nyx.ico" UseLayoutRounding="True">
+  <WindowChrome.WindowChrome>
+    <WindowChrome CaptionHeight="44" GlassFrameThickness="0" CornerRadius="0" ResizeBorderThickness="0"/>
+  </WindowChrome.WindowChrome>
+  <Grid x:Name="Root" Background="{StaticResource Bg}">
+    <Grid.RowDefinitions><RowDefinition Height="44"/><RowDefinition/></Grid.RowDefinitions>
+    <DockPanel>
+      <Button x:Name="CloseButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="0,4,4,0" Content="&#xE8BB;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10"
+              WindowChrome.IsHitTestVisibleInChrome="True" Click="OnClose"/>
+      <Button x:Name="MinimizeButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="0,4,0,0" Content="&#xE921;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10"
+              WindowChrome.IsHitTestVisibleInChrome="True" Click="OnMinimize"/>
+      <Button x:Name="LangButton" DockPanel.Dock="Right" Style="{StaticResource Quiet}" Margin="0,4,0,0" FontSize="12"
+              WindowChrome.IsHitTestVisibleInChrome="True" Click="OnLanguage"/>
+      <TextBlock x:Name="TitleText" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="20,0"/>
+    </DockPanel>
+
+    <Grid Grid.Row="1" Margin="36,0,36,24">
+      <Grid.RowDefinitions><RowDefinition Height="286"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+
+      <!-- iPod disegnato -->
+      <Viewbox Height="262" VerticalAlignment="Center">
+        <Border x:Name="Pod" Width="210" Height="350" CornerRadius="22" BorderBrush="#3A3A3C" BorderThickness="1.5" Background="#161618">
+          <Grid>
+            <Border VerticalAlignment="Top" Margin="17,17,17,0" Height="131" CornerRadius="6" Background="Black" BorderBrush="#2C2C2E" BorderThickness="1">
+              <Grid>
+                <Image x:Name="PodLogo" Source="Assets/logo.png" Width="58" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <TextBlock x:Name="PodIcon" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <StackPanel x:Name="PodProgress" VerticalAlignment="Center" Visibility="Collapsed">
+                  <TextBlock x:Name="Percent" FontSize="34" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                  <Border Height="5" Width="120" CornerRadius="2.5" Background="#2C2C2E" Margin="0,10,0,0" HorizontalAlignment="Center">
+                    <Border x:Name="Bar" CornerRadius="2.5" Background="{StaticResource Accent}" HorizontalAlignment="Left" Width="0"/>
+                  </Border>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <Grid Width="142" Height="142" VerticalAlignment="Bottom" Margin="0,0,0,27">
+              <Ellipse Fill="#2A2A2C"/>
+              <Ellipse x:Name="Center" Width="52" Height="52" Fill="#161618" StrokeThickness="2"/>
+              <TextBlock x:Name="MenuText" Text="MENU" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,13,0,0" Foreground="#A1A1A8"/>
+            </Grid>
+          </Grid>
+        </Border>
+      </Viewbox>
+
+      <StackPanel Grid.Row="1">
+        <TextBlock x:Name="Heading" FontSize="26" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI" TextAlignment="Center" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+        <TextBlock x:Name="Body" FontSize="15" LineHeight="22" Foreground="{StaticResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,10,0,0"/>
+      </StackPanel>
+
+      <StackPanel Grid.Row="2">
+        <Button x:Name="Main" Style="{StaticResource Primary}" Click="OnMain"/>
+        <Button x:Name="Second" Style="{StaticResource Quiet}" Click="OnSecond" Margin="0,8,0,0" HorizontalAlignment="Center"/>
+        <Button x:Name="Third" Style="{StaticResource Quiet}" Click="OnThird" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

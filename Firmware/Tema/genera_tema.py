@@ -65,7 +65,7 @@ WPS = '''%wd
 %xl(T,binario.bmp,0,0)
 %pb(0,0,296,6,riempi.bmp,backdrop,T)
 %V(14,205,296,15,6)%Vf(@DIM)%Vb(@BG)
-%al%pc%ac%pv dB%ar-%pr
+%al%pc%ac%pv%ar-%pr
 '''
 CFG = '''# Tema NYX @VER
 wps: /.rockbox/wps/NYX-@VER.wps

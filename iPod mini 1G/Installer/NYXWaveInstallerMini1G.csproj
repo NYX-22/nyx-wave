@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest Condition="'$(Configuration)' != 'Debug'">app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\nyx.ico</ApplicationIcon>
+    <AssemblyName>NYXWaveInstallerMini1G</AssemblyName>
+    <RootNamespace>NYXWave</RootNamespace>
+    <Version>1.4.1</Version>
+    <Product>NYX Wave Installer (iPod mini 1G)</Product>
+    <AssemblyTitle>NYX Wave Installer (iPod mini 1G)</AssemblyTitle>
+    <Copyright>NYX - GNU GPL v2 o successiva. Contiene software del progetto Rockbox.</Copyright>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SatelliteResourceLanguages>en;it</SatelliteResourceLanguages>
+    <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Dischi, FAT32 e lingue sono quelli dell'installatore per iPod Video; Firmware.cs e Installer.cs sono adattati al mini. -->
+    <Compile Include="..\..\Installer\Codice\Engine\*.cs" Exclude="..\..\Installer\Codice\Engine\Firmware.cs;..\..\Installer\Codice\Engine\Installer.cs" LinkBase="Comune" />
+    <Resource Include="Assets\logo.png" />
+    <Resource Include="Assets\nyx.ico" />
+    <EmbeddedResource Include="..\nyx-wave-ipodmini1g.zip" LogicalName="pacchetto" />
+    <EmbeddedResource Include="..\bootloader-ufficiale.ipod" LogicalName="bootloader" />
+  </ItemGroup>
+</Project>
