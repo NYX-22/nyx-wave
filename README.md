@@ -196,6 +196,7 @@ dotnet publish Installer/Linux -c Release --self-contained -p:PublishSingleFile=
 
 - **[NYX-22](https://github.com/NYX-22)** — idea, design direction, testing
 - **Claude** (Anthropic) — AI co-author of the code
+- **[MiguelDevTester](https://github.com/MiguelDevTester)** — tester
 - **The Rockbox contributors** — the firmware this is built on
 - **Dave Chapman** — ipodpatcher, on which the installer's firmware logic is based
 - **Rasmus Andersson** — the Inter typeface (SIL Open Font License)
