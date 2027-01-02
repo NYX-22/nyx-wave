@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>nyx-wave-installer-mini1g</AssemblyName>
+    <RootNamespace>NYXWave</RootNamespace>
+    <Version>1.4.1</Version>
+    <Product>NYX Wave Installer (iPod mini 1G)</Product>
+    <Copyright>NYX - GNU GPL v2 o successiva. Contiene software del progetto Rockbox.</Copyright>
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.X11" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Finestra, servizio, dischi, FAT32 e lingue sono quelli dell'installatore per iPod Video; Firmware.cs e Installer.cs sono adattati al mini. -->
+    <Compile Include="..\..\Installer\Linux\*.cs" Exclude="..\..\Installer\Linux\Modello.cs" LinkBase="Comune" />
+    <AvaloniaXaml Include="..\..\Installer\Linux\*.axaml" Link="%(Filename)%(Extension)" />
+    <Compile Include="..\Installer\Engine\*.cs" LinkBase="Engine" />
+    <Compile Include="..\..\Installer\Codice\Engine\*.cs" Exclude="..\..\Installer\Codice\Engine\Firmware.cs;..\..\Installer\Codice\Engine\Installer.cs;..\..\Installer\Codice\Engine\Windows.cs" LinkBase="Engine" />
+    <AvaloniaResource Include="..\..\Installer\Codice\Assets\logo.png" Link="Assets\logo.png" />
+    <EmbeddedResource Include="..\nyx-wave-ipodmini1g.zip" LogicalName="pacchetto" />
+    <EmbeddedResource Include="..\bootloader-ufficiale.ipod" LogicalName="bootloader" />
+  </ItemGroup>
+</Project>

@@ -36,7 +36,7 @@ public partial class MainWindow : Window
     static string BackupFolder()
     {
         string dir = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
-        return Path.Combine(dir == "" ? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) : dir, "NYX Wave", "iPod backups");
+        return Path.Combine(dir == "" ? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) : dir, "NYX Wave", Model.BackupFolder);
     }
 
     void ApplyLanguage()
@@ -123,7 +123,7 @@ public partial class MainWindow : Window
     void ShowSearch()
     {
         _page = ShowSearch;
-        Page(L.T("Collega il tuo iPod", "Connect your iPod"), L.T("Usa il cavo USB e aspetta qualche secondo. \nFunziona con gli iPod Video di quinta generazione.", "Use the USB cable and wait a few seconds. \nWorks with the 5th generation iPod Video."));
+        Page(L.T("Collega il tuo iPod", "Connect your iPod"), L.T("Usa il cavo USB e aspetta qualche secondo.\n", "Use the USB cable and wait a few seconds.\n") + Model.WorksWith);
     }
 
     void ShowIpod()
@@ -145,7 +145,7 @@ public partial class MainWindow : Window
                     "", L.T("Aggiorna NYX Wave", "Update NYX Wave"), () => Install(false), L.T("Altre opzioni", "More options"), ShowOptions);
                 break;
             case var i:
-                Page(L.T("iPod trovato", "iPod found"), L.T($"iPod Video da {i.Capacity}, pronto. La musica resta dov'è e il sistema originale Apple rimane disponibile.", $"{i.Capacity} iPod Video, ready. Your music stays where it is and Apple's original system remains available.")
+                Page(L.T("iPod trovato", "iPod found"), L.T($"{Model.Name} da {i.Capacity}, pronto. La musica resta dov'è e il sistema originale Apple rimane disponibile.", $"{i.Capacity} {Model.Name}, ready. Your music stays where it is and Apple's original system remains available.")
                         + (i.Installed == Installed.OtherRockbox ? L.T("\nIl Rockbox che c'è adesso viene messo da parte.", "\nThe Rockbox that is there now will be set aside.") : ""),
                     "", L.T("Installa NYX Wave", "Install NYX Wave"), () => Install(false), L.T("Altre opzioni", "More options"), ShowOptions);
                 break;
@@ -189,7 +189,7 @@ public partial class MainWindow : Window
     void ShowRestart()
     {
         _page = ShowRestart;
-        Page(L.T("Riavvia l'iPod", "Restart the iPod"), L.T("Stacca il cavo, poi tieni premuti insieme Menu e il tasto centrale finché compare la mela.\nPer aprire il sistema Apple: a iPod spento, tieni premuto il tasto centrale e sposta Hold. Poi rimetti Hold a posto.", "Unplug the cable, then hold Menu and the centre button together until the apple appears.\nTo open Apple's system: with the iPod off, hold the centre button and slide Hold. Then slide Hold back."),
+        Page(L.T("Riavvia l'iPod", "Restart the iPod"), L.T("Stacca il cavo, poi tieni premuti insieme Menu e il tasto centrale finché compare la mela.\n", "Unplug the cable, then hold Menu and the centre button together until the apple appears.\n") + Model.OpenApple,
         "", L.T("Fine", "Done"), Close, L.T("Installa su un altro iPod", "Install on another iPod"), SearchAgain, keys: true);
     }
 
@@ -299,7 +299,7 @@ public partial class MainWindow : Window
         Shot("lavoro", () => ShowWorking(new(L.T("Installo il bootloader", "Installing the bootloader"), 0.62)));
         Shot("riavvia", ShowRestart);
         Shot("opzioni", ShowOptions);
-        Shot("non-adatto", () => As(I(IpodState.Unsupported, p: L.T("NYX Wave funziona solo sugli iPod Video di quinta generazione (30, 60 e 80 GB). Questo è un altro modello.", "NYX Wave only works on the 5th generation iPod Video (30, 60 and 80 GB). This is a different model.")), ShowIpod));
+        Shot("non-adatto", () => As(I(IpodState.Unsupported, p: Model.WorksWith), ShowIpod));
         Shot("togli", ShowRemove);
         Shot("tolto", ShowRemoved);
         Shot("fatto", ShowDone);
@@ -310,14 +310,4 @@ public partial class MainWindow : Window
         app.Shutdown();
     }
 #endif
-}
-
-/// <summary>Icone disegnate in un quadrato di 44: su Linux non c'è un carattere di icone garantito.</summary>
-static class Icons
-{
-    public const string Error = "M22,3 A19,19 0 1 1 21.99,3 Z M22,12 L22,25 M22,32 L22,32.1";
-    public const string Warning = "M22,5 L41,38 L3,38 Z M22,17 L22,27 M22,32 L22,32.1";
-    public const string Done = "M7,23 L18,34 L38,11";
-    public const string Options = "M4,11 L22,11 M32,11 L40,11 M22,11 A5,5 0 1 0 32,11 A5,5 0 1 0 22,11 M4,31 L10,31 M20,31 L40,31 M10,31 A5,5 0 1 0 20,31 A5,5 0 1 0 10,31";
-    public const string Trash = "M6,11 L38,11 M16,11 L16,5 L28,5 L28,11 M10,11 L12,39 L32,39 L34,11 M18,18 L18,31 M26,18 L26,31";
 }

@@ -28,11 +28,13 @@ public static class Classic
             try
             {
                 var info = new DriveInfo(root);
-                if (info is { IsReady: true, DriveFormat: "FAT32" })
+                if (info is { IsReady: true, DriveFormat: "FAT32" or "vfat" or "msdos" })
                     return new IpodInfo { Disk = d, State = IpodState.Ready, Root = root, Installed = Installer.WhatIsInstalled(root) };
                 other |= info.IsReady;
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        if (!OperatingSystem.IsWindows())
+            return Bad(d, L.T("Non riesco a leggere la memoria di questo iPod: forse è formattato per Mac. Ripristinalo con iTunes su Windows (cancella la musica), poi torna qui.", "This iPod's storage can't be read: it may be formatted for Mac. Restore it with iTunes on Windows (this erases the music), then come back here."));
         return Bad(d, other || volumes.Count == 0 || volumes.Any(v => v.Root != null)
             ? L.T("Windows non riesce a leggere la memoria di questo iPod: forse è formattato per Mac. Ripristinalo con iTunes su Windows (cancella la musica), poi torna qui.", "Windows can't read this iPod's storage: it may be formatted for Mac. Restore it with iTunes on Windows (this erases the music), then come back here.")
             : L.T("Windows non ha ancora dato una lettera alla memoria dell'iPod. Aspetta qualche secondo e riprova.", "Windows hasn't given the iPod's storage a drive letter yet. Wait a few seconds and try again."));

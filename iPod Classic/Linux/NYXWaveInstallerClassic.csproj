@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AssemblyName>nyx-wave-installer-classic</AssemblyName>
+    <RootNamespace>NYXWave</RootNamespace>
+    <Version>1.4.1</Version>
+    <Product>NYX Wave Installer (iPod Classic)</Product>
+    <Copyright>NYX - GNU GPL v2 o successiva. Contiene software del progetto Rockbox.</Copyright>
+    <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <EnableCompressionInSingleFile Condition="'$(PublishSingleFile)' == 'true'">true</EnableCompressionInSingleFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.X11" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Skia" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="11.3.24" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="11.3.24" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Aspetto, dischi, lingue e copia dei file sono quelli dell'installatore per iPod Video. -->
+    <Compile Include="..\..\Installer\Linux\Dischi.cs;..\..\Installer\Linux\Cliente.cs;..\..\Installer\Linux\Icone.cs" LinkBase="Comune" />
+    <AvaloniaXaml Include="..\..\Installer\Linux\*.axaml" Link="%(Filename)%(Extension)" />
+    <Compile Include="..\Installer\Engine\*.cs" Exclude="..\Installer\Engine\Usb.cs" LinkBase="Engine" />
+    <Compile Include="..\..\Installer\Codice\Engine\*.cs" Exclude="..\..\Installer\Codice\Engine\Windows.cs" LinkBase="Engine" />
+    <AvaloniaResource Include="..\..\Installer\Codice\Assets\logo.png" Link="Assets\logo.png" />
+    <EmbeddedResource Include="..\nyx-wave-ipodclassic.zip" LogicalName="pacchetto" />
+    <EmbeddedResource Include="..\bootloader-installa.dfu" LogicalName="installa" />
+    <EmbeddedResource Include="..\bootloader-togli.dfu" LogicalName="togli" />
+  </ItemGroup>
+</Project>
