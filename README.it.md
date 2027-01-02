@@ -10,11 +10,11 @@
 
 Ogni modello ha **il suo installer**. Scegli quello del tuo iPod: non sono intercambiabili.
 
-| iPod | Download | Computer | Provato su un iPod vero? |
+| iPod | Download | Guida | Provato su un iPod vero? |
 |---|---|---|---|
-| **iPod Video** di quinta generazione e 5.5 (30, 60, 80 GB) | [NYX Wave 1.4.1](https://github.com/NYX-22/nyx-wave/releases/tag/v1.4.1) | Windows, Linux | ✅ Sì, su uno da 30 GB |
-| **iPod mini** di prima generazione (4 GB) | [NYX Wave per iPod mini 1G](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) · [guida](iPod%20mini%201G/README.it.md) | Windows | ✅ Sì, dal nostro tester [MiguelDevTester](https://github.com/MiguelDevTester) ([dettagli](iPod%20mini%201G/README.it.md#prove-fatte)) |
-| **iPod Classic** di sesta generazione, 6.5 e settima | [NYX Wave per iPod Classic, beta](https://github.com/NYX-22/nyx-wave/releases/tag/classic-v1.4.1-beta) · [guida](iPod%20Classic/README.it.md) | Windows | ⚠️ **No, mai** |
+| **iPod Video** di quinta generazione e 5.5 (30, 60, 80 GB) | [Windows](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Video-1.4.1-Windows.zip) · [Linux](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Video-1.4.1-Linux.tar.gz) | [Guida](#installazione) | ✅ Sì, su uno da 30 GB |
+| **iPod mini** di prima generazione (4 GB) | [Windows](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-mini-1G-1.4.1-Windows.zip) · [Linux](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-mini-1G-1.4.1-Linux.tar.gz) | [Guida](iPod%20mini%201G/README.it.md) | ✅ Sì, dal nostro tester [MiguelDevTester](https://github.com/MiguelDevTester) ([dettagli](iPod%20mini%201G/README.it.md#prove-fatte)) |
+| **iPod Classic** di sesta generazione, 6.5 e settima | [Windows](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Classic-1.4.1-beta-Windows.zip) · [Linux](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Classic-1.4.1-beta-Linux.tar.gz) | [Guida](iPod%20Classic/README.it.md) | ⚠️ **No, mai** |
 
 > [!WARNING]
 > **La versione per iPod Classic non è mai stata provata su un iPod vero**, solo in un simulatore. Potrebbe avere dei problemi, e nel caso peggiore l'iPod va ripristinato con iTunes, che cancella la musica. Installala solo se lo accetti, e tieni una copia della tua musica.
@@ -126,7 +126,7 @@ Le schermate vengono dal simulatore di Rockbox, con artisti e album inventati.
 
 Questi passi sono per **iPod Video**. Per gli altri modelli ci sono la [guida per iPod mini](iPod%20mini%201G/README.it.md) e la [guida per iPod Classic](iPod%20Classic/README.it.md).
 
-1. Scarica **NYX Wave Installer** dalla [release per iPod Video](https://github.com/NYX-22/nyx-wave/releases/tag/v1.4.1) (Windows 10 o 11 a 64 bit). Per Linux vedi [sotto](#linux).
+1. Scarica [NYX-Wave-iPod-Video-1.4.1-Windows.zip](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Video-1.4.1-Windows.zip) (Windows 10 o 11 a 64 bit) ed estrailo. Per Linux vedi [sotto](#linux).
 2. Collega l'iPod e apri il programma. Se hai già NYX Wave, controlla che il [DAC USB](#scheda-audio-usb) sia spento, altrimenti l'installer non trova l'iPod.
 3. Premi **Installa NYX Wave**.
 
@@ -144,17 +144,23 @@ L'installatore e il firmware sono in italiano e in inglese. L'installatore segue
 
 ### Linux
 
-Solo per iPod Video, su PC a 64 bit (x86-64). Non serve installare altro.
+Per PC a 64 bit (x86-64). Non serve installare altro. Ogni iPod ha il suo installatore:
 
-1. Scarica **NYX-Wave-Installer-Linux-1.4.1.tar.gz** dalla [release per iPod Video](https://github.com/NYX-22/nyx-wave/releases/tag/v1.4.1) ed estrailo.
-2. Apri `nyx-wave-installer`. Se il doppio clic non fa niente, apri un terminale in quella cartella e scrivi `./nyx-wave-installer`.
+| Il tuo iPod | File da scaricare | Programma da aprire |
+|---|---|---|
+| iPod Video | [NYX-Wave-iPod-Video-1.4.1-Linux.tar.gz](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Video-1.4.1-Linux.tar.gz) | `nyx-wave-installer` |
+| iPod mini 1G | [NYX-Wave-iPod-mini-1G-1.4.1-Linux.tar.gz](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-mini-1G-1.4.1-Linux.tar.gz) | `nyx-wave-installer-mini1g` |
+| iPod Classic (beta) | [NYX-Wave-iPod-Classic-1.4.1-beta-Linux.tar.gz](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Classic-1.4.1-beta-Linux.tar.gz) | `nyx-wave-installer-classic` |
+
+1. Scarica il file per il tuo iPod ed estrailo.
+2. Apri il programma. Se il doppio clic non fa niente, apri un terminale in quella cartella e scrivi `./` seguito dal suo nome.
 3. Collega l'iPod, premi **Continua** e inserisci la password di amministratore quando il sistema la chiede.
-4. Premi **Installa NYX Wave**.
+4. Premi **Installa NYX Wave**. Sull'iPod Classic c'è un passaggio in più per il bootloader: segui la [guida per iPod Classic](iPod%20Classic/README.it.md#installazione).
 
 La password serve per scrivere sull'iPod. Solo la parte che lavora sull'iPod ha i permessi di amministratore, e apre soltanto dischi USB e FireWire. Se sul tuo sistema manca `pkexec`, avvia il programma con `sudo`.
 
 > [!NOTE]
-> Provato sui dischi virtuali e su un iPod vero da 30 GB, con Ubuntu dentro Windows (WSL). Non è ancora stato provato su un PC con Linux installato, dove la richiesta della password e l'apertura automatica dell'iPod sono diverse. Se lo usi, facci sapere come va.
+> L'installatore per iPod Video è stato provato su dischi virtuali e su un iPod vero da 30 GB. Quelli per iPod mini e iPod Classic solo su iPod simulati. Tutti sono stati provati con Ubuntu dentro Windows (WSL). Non sono ancora stati provati su un PC con Linux installato, dove la richiesta della password e l'apertura automatica dell'iPod sono diverse. Se ne usi uno, facci sapere come va.
 
 ### Aggiornare
 

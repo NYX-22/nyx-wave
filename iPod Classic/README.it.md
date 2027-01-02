@@ -9,23 +9,22 @@ Per **iPod Classic di sesta generazione, 6.5 e settima**.
 
 ## Cosa c'è
 
-Le stesse schermate e funzioni della [versione per iPod Video](../README.it.md): album recenti, tema chiaro e scuro, equalizzatore a 15 bande, correzione cuffie, bit-perfect, scheda audio USB. Cambiano tre cose:
+Le stesse schermate e funzioni della [versione per iPod Video](../README.it.md): album recenti, tema chiaro e scuro, equalizzatore a 15 bande, correzione cuffie, bit-perfect, scheda audio USB. Cambiano due cose:
 
 - Il volume è ancora in dB, non da 0 a 100.
 - Il bootloader è quello di Rockbox, quindi all'avvio compaiono delle scritte.
-- Non c'è un installer per Linux.
 
 ## Installazione
 
-Servono Windows 10 o 11 a 64 bit e un iPod formattato per Windows. Se è formattato per Mac, prima ripristinalo con iTunes su Windows: questo cancella la musica.
+Servono Windows 10 o 11 oppure Linux, a 64 bit, e un iPod formattato per Windows. Se è formattato per Mac, prima ripristinalo con iTunes su Windows: questo cancella la musica.
 
 1. Copia la musica sul computer e carica la batteria.
-2. Scarica **NYX-Wave-Installer-iPod-Classic-1.4.1-beta.zip** dalla [release per iPod Classic](https://github.com/NYX-22/nyx-wave/releases/tag/classic-v1.4.1-beta), estrailo e apri il programma.
+2. Scarica [NYX-Wave-iPod-Classic-1.4.1-beta-Windows.zip](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Classic-1.4.1-beta-Windows.zip), estrailo e apri il programma. Su Linux scarica invece [NYX-Wave-iPod-Classic-1.4.1-beta-Linux.tar.gz](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-Classic-1.4.1-beta-Linux.tar.gz) e apri `nyx-wave-installer-classic`: ti chiede la password di amministratore.
 3. Collega l'iPod e premi **Installa NYX Wave**. Prima vengono copiati i file.
 4. Lascia il cavo collegato e, quando il programma lo chiede, tieni premuti **Menu** e il **tasto centrale** per circa 12 secondi, finché lo schermo resta nero.
 5. Ascolta l'iPod. **Due bip che salgono**: fatto. **Un suono basso**: non è riuscito, e l'iPod è come prima. **Tre suoni bassi**: va ripristinato con iTunes.
 
-Se su Windows manca il driver Apple, il programma ti chiede di installare Dispositivi Apple o iTunes.
+Se su Windows manca il driver Apple, il programma ti chiede di installare Dispositivi Apple o iTunes. Su Linux non serve nessun driver.
 
 ## Da sapere
 

@@ -16,7 +16,7 @@ Solo per **iPod mini di prima generazione** (4 GB, 2004). La seconda generazione
 
 ## Installazione
 
-Scarica **NYX-Wave-Installer-iPod-mini-1G** dalla [release per iPod mini](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) (Windows 10 o 11 a 64 bit), collega l'iPod e premi il pulsante per installare. Se l'iPod è formattato per Mac va convertito: **la musica viene cancellata**, quindi il programma lo chiede prima.
+Scarica [NYX-Wave-iPod-mini-1G-1.4.1-Windows.zip](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-mini-1G-1.4.1-Windows.zip) (Windows 10 o 11 a 64 bit; per Linux vedi [qui](../README.it.md#linux)), collega l'iPod e premi il pulsante per installare. Se l'iPod è formattato per Mac va convertito: **la musica viene cancellata**, quindi il programma lo chiede prima.
 
 Per aprire il sistema Apple tieni premuto **Menu** mentre l'iPod si accende.
 
@@ -32,7 +32,7 @@ Spegnilo prima di copiare la musica: finché è acceso, il computer non vede l'i
 
 ## Prove fatte
 
-Su un iPod mini di prima generazione vero, dal nostro tester [MiguelDevTester](https://github.com/MiguelDevTester): riproduzione e DAC USB, con un PC Windows e un telefono Android. Il pacchetto finale 1.4.1, con le ultime piccole modifiche, è stato controllato su iPod simulati. La durata della batteria non è stata misurata.
+Su un iPod mini di prima generazione vero, dal nostro tester [MiguelDevTester](https://github.com/MiguelDevTester): riproduzione e DAC USB, con un PC Windows e un telefono Android. Il pacchetto finale 1.4.1, con le ultime piccole modifiche, è stato controllato su iPod simulati, e così l'installatore per Linux. La durata della batteria non è stata misurata.
 
 ## Compilarlo da soli
 
@@ -43,4 +43,5 @@ Su un iPod mini di prima generazione vero, dal nostro tester [MiguelDevTester](h
 | `nyx-wave-ipodmini1g.zip` | Pacchetto pronto |
 | `bootloader-ufficiale.ipod` | Bootloader di Rockbox 4.0, non modificato |
 | `Installer/` | Installer per Windows, con il motore condiviso con `../Installer` |
+| `Linux/` | Installatore per Linux |
 | `Prove/`, `ProveLinux/` | Prove su iPod simulati |

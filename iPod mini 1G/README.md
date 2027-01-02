@@ -16,7 +16,7 @@ Only for the **1st generation iPod mini** (4 GB, 2004). The 2nd generation needs
 
 ## Install
 
-Download **NYX-Wave-Installer-iPod-mini-1G** from the [iPod mini release](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) (Windows 10 or 11, 64-bit), connect the iPod and press the install button. If the iPod is formatted for Mac it has to be converted: **this erases the music**, so the program asks first.
+Download [NYX-Wave-iPod-mini-1G-1.4.1-Windows.zip](https://github.com/NYX-22/nyx-wave/releases/download/v1.4.1/NYX-Wave-iPod-mini-1G-1.4.1-Windows.zip) (Windows 10 or 11, 64-bit; for Linux see [here](../README.md#linux)), connect the iPod and press the install button. If the iPod is formatted for Mac it has to be converted: **this erases the music**, so the program asks first.
 
 To open Apple's system, hold **Menu** while the iPod starts up.
 
@@ -32,7 +32,7 @@ Turn it off before copying music: while it is on, the computer does not see the 
 
 ## Tested
 
-On a real 1st generation iPod mini, by our tester [MiguelDevTester](https://github.com/MiguelDevTester): playback and the USB DAC, with a Windows PC and an Android phone. The final 1.4.1 package, with the last small changes, was checked on simulated iPods. Battery life has not been measured.
+On a real 1st generation iPod mini, by our tester [MiguelDevTester](https://github.com/MiguelDevTester): playback and the USB DAC, with a Windows PC and an Android phone. The final 1.4.1 package, with the last small changes, was checked on simulated iPods, and so was the Linux installer. Battery life has not been measured.
 
 ## Build it yourself
 
@@ -43,4 +43,5 @@ On a real 1st generation iPod mini, by our tester [MiguelDevTester](https://gith
 | `nyx-wave-ipodmini1g.zip` | Ready package |
 | `bootloader-ufficiale.ipod` | Rockbox 4.0 bootloader, not modified |
 | `Installer/` | Windows installer, with the engine shared with `../Installer` |
+| `Linux/` | Linux installer |
 | `Prove/`, `ProveLinux/` | Tests on simulated iPods |
