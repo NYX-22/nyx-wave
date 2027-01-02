@@ -25,7 +25,10 @@ Each model has **its own installer**. Pick the one for your iPod: they are not i
 
 **Not supported:** iPod mini 2nd generation, every iPod nano, shuffle and touch, and the 1st to 4th generation iPod (including iPod photo).
 
-The rest of this page describes the iPod Video version. The Classic has the same screens and features; the mini has a smaller screen and sound presets instead of the equalizer.
+The rest of this page describes the iPod Video version. The Classic has the same screens and features. The **iPod mini 1G** is different in two ways:
+
+- **No equalizer, only presets:** there are 15 ready-made sound presets, and no bass and treble controls.
+- **The USB DAC has two modes, PC and Android:** you choose what you connect to before turning it on. On this iPod a PC and an Android phone need different USB settings, so a single mode would not work with both.
 
 ## What it is
 
@@ -100,7 +103,7 @@ The computer's audio comes out of the iPod's headphone jack.
 
 It also turns off by itself when the iPod is switched off, or one minute after you unplug the cable. The sound is 16-bit, up to 48 kHz.
 
-Tested with Windows. A user also reports that it works without interruptions with an Android phone. On the iPod mini the page also asks whether you connect a PC or an Android phone.
+Tested with Windows. A user also reports that it works without interruptions with an Android phone. On the iPod mini 1G you first choose the **PC** or **Android** mode: see [its guide](iPod%20mini%201G/README.md#usb-sound-card).
 
 ## Tips
 

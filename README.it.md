@@ -21,7 +21,10 @@ Ogni modello ha **il suo installer**. Scegli quello del tuo iPod: non sono inter
 
 **Non supportati:** iPod mini di seconda generazione, tutti gli iPod nano, shuffle e touch, e gli iPod dalla prima alla quarta generazione (compreso iPod photo).
 
-Il resto di questa pagina descrive la versione per iPod Video. Il Classic ha le stesse schermate e funzioni; il mini ha uno schermo più piccolo e dei preset sonori al posto dell'equalizzatore.
+Il resto di questa pagina descrive la versione per iPod Video. Il Classic ha le stesse schermate e funzioni. L'**iPod mini 1G** è diverso in due cose:
+
+- **Niente equalizzatore, solo preset:** ci sono 15 preset sonori pronti, senza regolazione di bassi e alti.
+- **Il DAC USB ha due modalità, PC e Android:** scegli a cosa ti colleghi prima di accenderlo. Su questo iPod un PC e un telefono Android hanno bisogno di impostazioni USB diverse, quindi una modalità unica non funzionerebbe con entrambi.
 
 ## Cosa offre
 
@@ -94,7 +97,7 @@ Il suono del computer esce dalle cuffie collegate all'iPod.
 
 Si spegne da solo anche quando spegni l'iPod, o un minuto dopo aver staccato il cavo. L'audio è a 16 bit, fino a 48 kHz.
 
-Provato con Windows. Un utente segnala che funziona senza interruzioni anche con un telefono Android. Sull'iPod mini la pagina chiede anche se colleghi un PC o un telefono Android.
+Provato con Windows. Un utente segnala che funziona senza interruzioni anche con un telefono Android. Sull'iPod mini 1G prima scegli la modalità **PC** o **Android**: vedi la [sua guida](iPod%20mini%201G/README.it.md#scheda-audio-usb).
 
 ## Consigli
 

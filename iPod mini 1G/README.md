@@ -12,7 +12,7 @@ Only for the **1st generation iPod mini** (4 GB, 2004). The 2nd generation needs
 - **Folders** in the Home bar
 - Volume **from 0 to 100**
 - Four greys and a 138×110 screen, so the theme is drawn for it
-- The USB DAC page asks what you connect to
+- The USB DAC has **two modes, PC and Android**, instead of one
 
 ## Install
 
@@ -21,6 +21,8 @@ Download **NYX-Wave-Installer-iPod-mini-1G** from the [iPod mini release](https:
 To open Apple's system, hold **Menu** while the iPod starts up.
 
 ## USB sound card
+
+There are two modes because, on this iPod, a PC and an Android phone need different USB settings: a single mode would not work with both.
 
 1. Open **Audio → USB DAC** and set **Use with** to **PC** or **Android**.
 2. Turn the USB DAC on and connect the cable. A phone needs a USB OTG adapter.
