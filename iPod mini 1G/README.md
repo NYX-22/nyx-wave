@@ -32,7 +32,7 @@ Turn it off before copying music: while it is on, the computer does not see the 
 
 ## Tested
 
-Playback and the USB DAC on one real iPod mini, with a Windows PC and an Android phone. The installer also on simulated iPods. Battery life has not been measured.
+On a real 1st generation iPod mini, by our tester [MiguelDevTester](https://github.com/MiguelDevTester): playback and the USB DAC, with a Windows PC and an Android phone. The final 1.4.1 package, with the last small changes, was checked on simulated iPods. Battery life has not been measured.
 
 ## Build it yourself
 

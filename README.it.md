@@ -13,7 +13,7 @@ Ogni modello ha **il suo installer**. Scegli quello del tuo iPod: non sono inter
 | iPod | Download | Computer | Provato su un iPod vero? |
 |---|---|---|---|
 | **iPod Video** di quinta generazione e 5.5 (30, 60, 80 GB) | [NYX Wave 1.4.1](https://github.com/NYX-22/nyx-wave/releases/tag/v1.4.1) | Windows, Linux | ✅ Sì, su uno da 30 GB |
-| **iPod mini** di prima generazione (4 GB) | [NYX Wave per iPod mini 1G](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) · [guida](iPod%20mini%201G/README.it.md) | Windows | ✅ Riproduzione e DAC USB. Il pacchetto finale solo su iPod simulati |
+| **iPod mini** di prima generazione (4 GB) | [NYX Wave per iPod mini 1G](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) · [guida](iPod%20mini%201G/README.it.md) | Windows | ✅ Sì, dal nostro tester [MiguelDevTester](https://github.com/MiguelDevTester) ([dettagli](iPod%20mini%201G/README.it.md#prove-fatte)) |
 | **iPod Classic** di sesta generazione, 6.5 e settima | [NYX Wave per iPod Classic, beta](https://github.com/NYX-22/nyx-wave/releases/tag/classic-v1.4.1-beta) · [guida](iPod%20Classic/README.it.md) | Windows | ⚠️ **No, mai** |
 
 > [!WARNING]

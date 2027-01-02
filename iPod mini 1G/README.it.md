@@ -32,7 +32,7 @@ Spegnilo prima di copiare la musica: finché è acceso, il computer non vede l'i
 
 ## Prove fatte
 
-Riproduzione e DAC USB su un iPod mini vero, con un PC Windows e un telefono Android. L'installer anche su iPod simulati. La durata della batteria non è stata misurata.
+Su un iPod mini di prima generazione vero, dal nostro tester [MiguelDevTester](https://github.com/MiguelDevTester): riproduzione e DAC USB, con un PC Windows e un telefono Android. Il pacchetto finale 1.4.1, con le ultime piccole modifiche, è stato controllato su iPod simulati. La durata della batteria non è stata misurata.
 
 ## Compilarlo da soli
 

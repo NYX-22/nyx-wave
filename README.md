@@ -17,7 +17,7 @@ Each model has **its own installer**. Pick the one for your iPod: they are not i
 | iPod | Download | Computer | Tried on a real iPod? |
 |---|---|---|---|
 | **iPod Video** 5th and 5.5th generation (30, 60, 80 GB) | [NYX Wave 1.4.1](https://github.com/NYX-22/nyx-wave/releases/tag/v1.4.1) | Windows, Linux | ✅ Yes, on a 30 GB one |
-| **iPod mini** 1st generation (4 GB) | [NYX Wave for iPod mini 1G](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) · [guide](iPod%20mini%201G/README.md) | Windows | ✅ Playback and USB DAC. The final package only on simulated iPods |
+| **iPod mini** 1st generation (4 GB) | [NYX Wave for iPod mini 1G](https://github.com/NYX-22/nyx-wave/releases/tag/mini1g-v1.4.1) · [guide](iPod%20mini%201G/README.md) | Windows | ✅ Yes, by our tester [MiguelDevTester](https://github.com/MiguelDevTester) ([details](iPod%20mini%201G/README.md#tested)) |
 | **iPod Classic** 6th, 6.5 and 7th generation | [NYX Wave for iPod Classic, beta](https://github.com/NYX-22/nyx-wave/releases/tag/classic-v1.4.1-beta) · [guide](iPod%20Classic/README.md) | Windows | ⚠️ **No, never** |
 
 > [!WARNING]
@@ -221,7 +221,7 @@ dotnet publish Installer/Linux -c Release --self-contained -p:PublishSingleFile=
 
 - **[NYX-22](https://github.com/NYX-22)** — idea, design direction, testing
 - **Claude** (Anthropic) — AI co-author of the code
-- **[MiguelDevTester](https://github.com/MiguelDevTester)** — tester
+- **[MiguelDevTester](https://github.com/MiguelDevTester)** — tester, tried the iPod mini 1G version on a real iPod
 - **The Rockbox contributors** — the firmware this is built on
 - **Dave Chapman** — ipodpatcher, on which the installer's firmware logic is based
 - **Rasmus Andersson** — the Inter typeface (SIL Open Font License)
